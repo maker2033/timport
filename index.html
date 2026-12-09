@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Тимур Ефремов — Team Lead · QA · Автоматизация процессов</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Тимур Ефремов — Team Lead · QA · Автоматизация процессов">
+  <meta property="og:description" content="Интерактивное портфолио, реальные кейсы и ИИ-помощник «Январь» для HR.">
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1220;color:#e2e8f0;font:500 15px/1.5 Segoe UI,system-ui,sans-serif}
+    .box{max-width:420px;padding:24px 28px;border-radius:16px;background:rgba(15,23,42,.9);border:1px solid rgba(56,189,248,.35);text-align:center}
+    a{color:#38bdf8;text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div style="font-size:18px;font-weight:700;margin-bottom:8px">Тимур Ефремов</div>
+    <div id="st" style="color:#94a3b8;margin-bottom:14px">Открываю интерактивное портфолио...</div>
+    <a id="go" href="https://royal-plover-5154.a.tuna.free/?src=gh">Перейти вручную →</a>
+  </div>
+  <script>
+  (function(){
+    var p = "https://royal-plover-5154.a.tuna.free/?src=gh";
+    var fb = "https://resoundingly-amazing-vicuna.cloudpub.ru/?src=gh_fb";
+    var done = false;
+    function go(u){ if(!done){ done = true; window.location.replace(u); } }
+    if (!fb) { go(p); return; }
+    var ctrl = new AbortController();
+    setTimeout(function(){ ctrl.abort(); }, 2600);
+    fetch("https://royal-plover-5154.a.tuna.free/", { mode: "no-cors", signal: ctrl.signal })
+      .then(function(){ go(p); })
+      .catch(function(){ document.getElementById("go").href = fb; go(fb); });
+  })();
+  </script>
+</body>
+</html>
