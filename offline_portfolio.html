@@ -330,6 +330,12 @@ body, body.theme-steam_navy, body.theme-emerald_dark, body.theme-cyber_violet, b
 [data-tile-id="quick_links"] h1, [data-tile-id="quick_links"] h2, [data-tile-id="quick_links"] h3, [data-tile-id="quick_links"] .sh-title, [data-tile-id="quick_links"] .sec-title { color: #f8fafc !important; }
 </style>
 
+<meta name="description" content="Тимур Ефремов (24 года, МСК, 100% удалённо) — Team Lead, QA и автоматизация процессов на Python и ИИ. Выход за 1–2 дня.">
+<meta property="og:image" content="https://maker2033.github.io/timport/og_card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style id="v772-mobile-typo">@media (max-width: 600px) { body { font-size: 14px; } p, li, td, a, button, span { font-size: max(12px, 1em); } .v746-hero-facts { font-size: 13px !important; } }</style>
 
 <!-- V654_SITE_VISIBILITY_ACTIVE -->
 <style id="v654-vis-css">#charts-v361-section, #v649ArchShowcase, #v653SkillsMatrix, #v556_roi_section, .v639-case-ask, .v649-ask-btn, .v653-sk-ask, #sec-gallery, .gallery-section, [data-sec='gallery'] { display: none !important; }</style>
@@ -3100,6 +3106,45 @@ body:not(.v674-edit-on) h1::after {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+</script>
+
+
+<script id="v772-chat-chips-js">
+(function(){
+  function addSmartChips(){
+    const inp = document.querySelector('input[placeholder*="Тимур" i], textarea[placeholder*="Тимур" i], input[placeholder*="вопрос" i], textarea[placeholder*="вопрос" i]');
+    if (!inp || document.getElementById('v772-extra-chips')) return;
+    // Ищем существующий контейнер чипсов рядом с полем чата
+    const root = inp.closest('section, .card, div[class*="chat" i], form') || inp.parentElement;
+    if (!root) return;
+    const bar = document.createElement('div');
+    bar.id = 'v772-extra-chips';
+    bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px;';
+    const extra = [
+      {label: '📅 Свободные слоты на созвон', q: 'Какие ближайшие свободные окна у Тимура для созвона по МСК?'},
+      {label: '📤 Как передать ТЗ (Google Диск)', q: 'Как лучше передать Тимуру тестовое задание и в каком формате он присылает решение?'}
+    ];
+    extra.forEach(item => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = item.label;
+      b.style.cssText = 'padding:6px 11px;border-radius:999px;border:1px solid rgba(56,189,248,.42);background:rgba(15,23,42,.82);color:#7dd3fc;font:600 12px Segoe UI,sans-serif;cursor:pointer;';
+      b.onclick = () => {
+        inp.value = item.q;
+        inp.dispatchEvent(new Event('input', {bubbles: true}));
+        const sendBtn = root.querySelector('button[type="submit"], button[id*="send" i], button[class*="send" i]');
+        if (sendBtn) sendBtn.click();
+        else inp.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', code: 'Enter', bubbles: true}));
+      };
+      bar.appendChild(b);
+    });
+    const hostRow = inp.parentElement;
+    if (hostRow && hostRow.parentElement) hostRow.parentElement.insertBefore(bar, hostRow);
+    else root.appendChild(bar);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(addSmartChips, 450));
+  else setTimeout(addSmartChips, 450);
 })();
 </script>
 
