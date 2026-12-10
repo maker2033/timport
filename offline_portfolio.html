@@ -3194,9 +3194,17 @@ body:not(.v674-edit-on) h1::after {
     bar.insertBefore(btn, bar.firstChild);
   }
 
+  function fixTinyMobileFontsV774(){
+    if (window.innerWidth > 600) return;
+    document.querySelectorAll('p, span, a, button, div, label, small, li').forEach(e => {
+      if (!e.offsetParent || e.children.length > 0 || !(e.textContent||'').trim()) return;
+      if (parseFloat(getComputedStyle(e).fontSize) < 11.5) e.style.fontSize = '11.5px';
+    });
+  }
   function initV773(){
     mountLiveSlotPill();
-    setTimeout(addVacancyAnalyzerChip, 700);
+    fixTinyMobileFontsV774();
+    setTimeout(() => { addVacancyAnalyzerChip(); fixTinyMobileFontsV774(); }, 700);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV773);
   else initV773();
