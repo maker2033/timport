@@ -336,6 +336,7 @@ body, body.theme-steam_navy, body.theme-emerald_dark, body.theme-cyber_violet, b
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style id="v772-mobile-typo">@media (max-width: 600px) { body { font-size: 14px; } p, li, td, a, button, span { font-size: max(12px, 1em); } .v746-hero-facts { font-size: 13px !important; } }</style>
+<style id="v773-mob-badges-fix">@media (max-width: 600px) { .ach-badge, .custom-badge-pill, [class*="badge"], [class*="pill"] { font-size: 11.5px !important; line-height: 1.35 !important; } }</style>
 
 <!-- V654_SITE_VISIBILITY_ACTIVE -->
 <style id="v654-vis-css">#charts-v361-section, #v649ArchShowcase, #v653SkillsMatrix, #v556_roi_section, .v639-case-ask, .v649-ask-btn, .v653-sk-ask, #sec-gallery, .gallery-section, [data-sec='gallery'] { display: none !important; }</style>
@@ -3145,6 +3146,60 @@ body:not(.v674-edit-on) h1::after {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(addSmartChips, 450));
   else setTimeout(addSmartChips, 450);
+})();
+</script>
+
+
+<script id="v773-site-ux-js">
+(function(){
+  // 1. Умный предзаполненный старт диалога на кнопках Telegram @wos52
+  const tgPrefill = 'https://t.me/wos52?text=' + encodeURIComponent('Здравствуйте, Тимур! Пишу с вашего сайта-портфолио по поводу вакансии.');
+  document.querySelectorAll('a[href="https://t.me/wos52"], a[href="http://t.me/wos52"]').forEach(a => {
+    a.setAttribute('href', tgPrefill);
+  });
+
+  // 2. Живая плашка «Ближайшее окно на созвон» из Google Calendar (/api/v759/public_slots)
+  function mountLiveSlotPill(){
+    if (document.getElementById('v773-live-slot-pill')) return;
+    const heroBox = document.querySelector('.v746-hero-facts') || document.querySelector('[data-v746-hero]') || document.querySelector('header');
+    if (!heroBox) return;
+    fetch('/api/v759/public_slots', {cache: 'no-store'})
+      .then(r => r.json())
+      .then(d => {
+        const first = (d && d.days && d.days[0]) ? d.days[0] : null;
+        if (!first || !first.slots || !first.slots.length) return;
+        const pill = document.createElement('div');
+        pill.id = 'v773-live-slot-pill';
+        pill.style.cssText = 'margin-top:8px;padding:6px 10px;border-radius:10px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.35);color:#6ee7b7;font:600 12px/1.35 Segoe UI,system-ui,sans-serif;display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;';
+        pill.innerHTML = '<span>📅 Ближайшее окно на созвон:</span><b style="color:#fff;">' + first.label + ', ' + first.slots[0] + ' МСК</b>';
+        heroBox.appendChild(pill);
+      }).catch(() => {});
+  }
+
+  // 3. Чипс «🎯 Разобрать вакансию» — подставляет заготовку в поле чата и ставит фокус (HR сразу вставляет JD)
+  function addVacancyAnalyzerChip(){
+    const bar = document.getElementById('v772-extra-chips');
+    const inp = document.querySelector('input[placeholder*="Тимур" i], textarea[placeholder*="Тимур" i], input[placeholder*="вопрос" i], textarea[placeholder*="вопрос" i]');
+    if (!bar || !inp || document.getElementById('v773-vac-chip')) return;
+    const btn = document.createElement('button');
+    btn.id = 'v773-vac-chip';
+    btn.type = 'button';
+    btn.textContent = '🎯 Разобрать вакансию';
+    btn.style.cssText = 'padding:6px 11px;border-radius:999px;border:1px solid rgba(168,85,247,.55);background:rgba(88,28,135,.42);color:#e9d5ff;font:600 12px Segoe UI,sans-serif;cursor:pointer;';
+    btn.onclick = () => {
+      inp.value = 'Оцени честно, насколько Тимур подходит под эту вакансию (вставьте текст ниже): ';
+      inp.focus();
+      inp.dispatchEvent(new Event('input', {bubbles: true}));
+    };
+    bar.insertBefore(btn, bar.firstChild);
+  }
+
+  function initV773(){
+    mountLiveSlotPill();
+    setTimeout(addVacancyAnalyzerChip, 700);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV773);
+  else initV773();
 })();
 </script>
 
