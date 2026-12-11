@@ -597,6 +597,53 @@ body, body.theme-steam_navy, body.theme-emerald_dark, body.theme-cyber_violet, b
 </style>
 
 
+<style id="v784-mobile-perfect-css">
+@media (max-width: 640px) {
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+  *, *::before, *::after {
+    box-sizing: border-box !important;
+  }
+  #v783-cases-box, .v783-case-grid, .v783-case, .v746-hero-facts, main, section, .container, .wrap {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .v783-case-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  /* Кнопка «Наверх» (#v730-btn-top) стоит аккуратно над правым краем дока — 0 перекрытия с @wos52/Январём! */
+  #v730-btn-top {
+    position: fixed !important;
+    right: 10px !important;
+    left: auto !important;
+    top: auto !important;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    z-index: 9994 !important;
+    border-radius: 12px !important;
+  }
+  /* Защита самого нижнего дока от выхода за ширину 360px */
+  #v783-mobile-dock {
+    left: 6px !important;
+    right: 6px !important;
+    max-width: calc(100vw - 12px) !important;
+    gap: 6px !important;
+    padding: 6px 7px !important;
+  }
+  #v783-mobile-dock #v730-btn-tg {
+    padding: 0 9px !important;
+    font-size: 12px !important;
+  }
+}
+</style>
+
+
 <!-- V654_SITE_VISIBILITY_ACTIVE -->
 <style id="v654-vis-css">#charts-v361-section, #v649ArchShowcase, #v653SkillsMatrix, #v556_roi_section, .v639-case-ask, .v649-ask-btn, .v653-sk-ask, #sec-gallery, .gallery-section, [data-sec='gallery'] { display: none !important; }</style>
 
@@ -3738,6 +3785,42 @@ body:not(.v674-edit-on) h1::after {
   window.addEventListener('resize', () => setTimeout(applyMobileDockV783, 150));
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runV783);
   else runV783();
+})();
+</script>
+
+
+<script id="v784-mobile-perfect-js">
+(function(){
+  function fixTopBtnAndOverflowV784(){
+    if (window.innerWidth > 640) return;
+    // 1. Гарантируем, что #v730-btn-top живёт в body (не внутри скрытого контейнера) и сидит ровно над доком
+    const topBtn = document.getElementById('v730-btn-top');
+    const dock   = document.getElementById('v783-mobile-dock');
+    if (topBtn) {
+      if (topBtn.parentElement !== document.body) document.body.appendChild(topBtn);
+      const dockH = dock ? Math.ceil(dock.getBoundingClientRect().height) : 56;
+      topBtn.style.setProperty('position', 'fixed', 'important');
+      topBtn.style.setProperty('right', '10px', 'important');
+      topBtn.style.setProperty('left', 'auto', 'important');
+      topBtn.style.setProperty('bottom', 'calc(' + (dockH + 18) + 'px + env(safe-area-inset-bottom, 0px))', 'important');
+    }
+    // 2. Любой элемент, вылезающий правее экрана на мобилке, мягко зажимаем в max-width: 100%
+    const vw = window.innerWidth;
+    document.querySelectorAll('div, section, pre, table, input, textarea').forEach(el => {
+      if (el.id === 'v783-mobile-dock' || el.closest('#v783-mobile-dock')) return;
+      const r = el.getBoundingClientRect();
+      if (r.right > vw + 4 && r.width > 40) {
+        el.style.setProperty('max-width', '100%', 'important');
+        if (el.tagName === 'PRE' || el.tagName === 'TABLE') {
+          el.style.setProperty('overflow-x', 'auto', 'important');
+        }
+      }
+    });
+  }
+  window.addEventListener('scroll', () => setTimeout(fixTopBtnAndOverflowV784, 80), {passive: true});
+  window.addEventListener('resize', () => setTimeout(fixTopBtnAndOverflowV784, 120));
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { setTimeout(fixTopBtnAndOverflowV784, 400); setTimeout(fixTopBtnAndOverflowV784, 1400); });
+  else { setTimeout(fixTopBtnAndOverflowV784, 400); setTimeout(fixTopBtnAndOverflowV784, 1400); }
 })();
 </script>
 
