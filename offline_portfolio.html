@@ -916,6 +916,31 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 </style>
 
 
+<style id="v792-tablet-clean-css">
+@media (min-width: 641px) and (max-width: 1024px) {
+  body {
+    padding-bottom: 92px !important;
+  }
+  #v783-top-jules-wrap {
+    display: flex !important;
+    justify-content: flex-end !important;
+    padding: 8px 16px 0 16px !important;
+  }
+  #v746-jules-toggle {
+    position: static !important;
+    inset: auto !important;
+    margin: 0 !important;
+  }
+  #v730-btn-top {
+    position: fixed !important;
+    right: 14px !important;
+    left: auto !important;
+    bottom: 76px !important;
+  }
+}
+</style>
+
+
 <!-- V654_SITE_VISIBILITY_ACTIVE -->
 <style id="v654-vis-css">#charts-v361-section, #v649ArchShowcase, #v653SkillsMatrix, #v556_roi_section, .v639-case-ask, .v649-ask-btn, .v653-sk-ask, #sec-gallery, .gallery-section, [data-sec='gallery'] { display: none !important; }</style>
 
@@ -4553,6 +4578,41 @@ body:not(.v674-edit-on) h1::after {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mountQuickBarV791, 480));
   else setTimeout(mountQuickBarV791, 480);
+})();
+</script>
+
+
+<script id="v792-tablet-clean-js">
+(function(){
+  function fixTabletLayoutV792(){
+    const w = window.innerWidth;
+    if (w <= 640 || w > 1024) return;
+    // 1. На планшете (641..1024px) переносим #v746-jules-toggle в верхний поток, чтобы он никогда не пересекался с нижним баром #v730!
+    const jules = document.getElementById('v746-jules-toggle');
+    if (jules) {
+      let wrap = document.getElementById('v783-top-jules-wrap');
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'v783-top-jules-wrap';
+        const cdnBar = document.getElementById('v769-cdn-bar');
+        if (cdnBar && cdnBar.nextSibling) document.body.insertBefore(wrap, cdnBar.nextSibling);
+        else document.body.insertBefore(wrap, document.body.firstChild);
+      }
+      jules.style.setProperty('position', 'static', 'important');
+      jules.style.setProperty('inset', 'auto', 'important');
+      if (jules.parentElement !== wrap) wrap.appendChild(jules);
+    }
+    // 2. Разводим любые оставшиеся fixed-элементы внизу планшета (например #v730-btn-top над баром)
+    const topBtn = document.getElementById('v730-btn-top');
+    if (topBtn) {
+      topBtn.style.setProperty('position', 'fixed', 'important');
+      topBtn.style.setProperty('right', '14px', 'important');
+      topBtn.style.setProperty('bottom', '78px', 'important');
+    }
+  }
+  window.addEventListener('resize', () => setTimeout(fixTabletLayoutV792, 120));
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { setTimeout(fixTabletLayoutV792, 350); setTimeout(fixTabletLayoutV792, 1200); });
+  else { setTimeout(fixTabletLayoutV792, 350); setTimeout(fixTabletLayoutV792, 1200); }
 })();
 </script>
 
