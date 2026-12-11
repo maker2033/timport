@@ -686,6 +686,104 @@ html { scroll-behavior: smooth; }
 </style>
 
 
+<style id="v786-ux-css">
+#v786-persona-banner {
+  margin: 0 0 12px 0;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(14,165,233,.18), rgba(139,92,246,.18));
+  border: 1px solid rgba(56,189,248,.45);
+  color: #e0f2fe;
+  font: 600 13px/1.4 Segoe UI, system-ui, sans-serif;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#v786-roi-calc {
+  margin: 16px 0;
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(139, 92, 246, 0.36);
+  color: #e2e8f0;
+  font-family: Segoe UI, system-ui, sans-serif;
+}
+#v786-roi-calc h3 {
+  margin: 0 0 10px 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+.v786-roi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+.v786-roi-ctrl label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 5px;
+}
+.v786-roi-ctrl input[type="range"] {
+  width: 100%;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+.v786-roi-out {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.82);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+.v786-roi-num {
+  font-size: 20px;
+  font-weight: 900;
+  color: #34d399;
+  line-height: 1.2;
+}
+.v786-roi-sub {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+#v786-roi-ask {
+  margin-top: 9px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(167, 139, 250, 0.55);
+  background: rgba(109, 40, 217, 0.35);
+  color: #f3e8ff;
+  font: 600 12px Segoe UI, system-ui, sans-serif;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    position: relative !important;
+  }
+  /* Глушим декоративные фоновые слои/свечения, выходящие за ширину экрана */
+  canvas, .bg-glow, .glow, .blob, [class*="orb"], [class*="bg-fx"], [class*="particle"] {
+    max-width: 100vw !important;
+    overflow: hidden !important;
+  }
+  .v786-roi-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #v786-roi-calc, #v786-persona-banner {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+</style>
+
+
 <!-- V654_SITE_VISIBILITY_ACTIVE -->
 <style id="v654-vis-css">#charts-v361-section, #v649ArchShowcase, #v653SkillsMatrix, #v556_roi_section, .v639-case-ask, .v649-ask-btn, .v653-sk-ask, #sec-gallery, .gallery-section, [data-sec='gallery'] { display: none !important; }</style>
 
@@ -3923,6 +4021,132 @@ body:not(.v674-edit-on) h1::after {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mountPitchBtn, 350));
   else setTimeout(mountPitchBtn, 350);
+})();
+</script>
+
+
+<script id="v786-ux-js">
+(function(){
+  // 1. Персональное приветствие, если HR перешёл по именной ссылке ?v=Вакансия
+  function mountPersonaV786(){
+    if (document.getElementById('v786-persona-banner')) return;
+    const params = new URLSearchParams(location.search || '');
+    const vRaw = (params.get('v') || '').trim().slice(0, 90);
+    if (!vRaw || /^(direct|test|check)$/i.test(vRaw)) return;
+    const anchor = document.querySelector('.v746-hero-facts') || document.querySelector('main') || document.body.firstElementChild;
+    if (!anchor || !anchor.parentElement) return;
+    const bn = document.createElement('div');
+    bn.id = 'v786-persona-banner';
+    const ico = document.createElement('span');
+    ico.textContent = '🎯 Персональный профиль под роль:';
+    const roleB = document.createElement('b');
+    roleB.style.color = '#ffffff';
+    roleB.textContent = vRaw;
+    const hint = document.createElement('span');
+    hint.style.cssText = 'font-size:12px;color:#93c5fd;';
+    hint.textContent = '— ИИ-ассистент Январь ниже готов сразу разобрать совпадение по пунктам.';
+    bn.appendChild(ico); bn.appendChild(roleB); bn.appendChild(hint);
+    anchor.parentElement.insertBefore(bn, anchor);
+  }
+
+  // 2. Интерактивный калькулятор экономии от автоматизации и QA-регламентов для HR/тимлида
+  function mountRoiCalcV786(){
+    if (document.getElementById('v786-roi-calc')) return;
+    const anchor = document.getElementById('v783-cases-box') || document.querySelector('.v746-hero-facts');
+    if (!anchor || !anchor.parentElement) return;
+    const sec = document.createElement('section');
+    sec.id = 'v786-roi-calc';
+    sec.innerHTML =
+      '<h3>⚡ Калькулятор эффекта: сколько времени вернёт автоматизация процессов</h3>' +
+      '<div class="v786-roi-grid">' +
+        '<div class="v786-roi-ctrl">' +
+          '<label><span>Сотрудников в отделе</span><b id="v786-team-val">8 чел.</b></label>' +
+          '<input id="v786-team-rng" type="range" min="3" max="30" value="8">' +
+          '<label style="margin-top:10px;"><span>Рутина на человека в неделю</span><b id="v786-hrs-val">6 ч/нед</b></label>' +
+          '<input id="v786-hrs-rng" type="range" min="2" max="15" value="6">' +
+        '</div>' +
+        '<div class="v786-roi-out">' +
+          '<div class="v786-roi-num" id="v786-saved-num">~115 ч / мес</div>' +
+          '<div class="v786-roi-sub" id="v786-saved-sub">≈ 0.72 штатной единицы высвобождается за счёт Python-скриптов, регламентов и QA-чек-листов (оценка ~60% автоматизации рутины).</div>' +
+          '<button id="v786-roi-ask" type="button">🤖 Обсудить этот сценарий с Январём</button>' +
+        '</div>' +
+      '</div>';
+    anchor.parentElement.insertBefore(sec, anchor.nextSibling);
+
+    const rTeam = document.getElementById('v786-team-rng');
+    const rHrs  = document.getElementById('v786-hrs-rng');
+    const vTeam = document.getElementById('v786-team-val');
+    const vHrs  = document.getElementById('v786-hrs-val');
+    const oNum  = document.getElementById('v786-saved-num');
+    const oSub  = document.getElementById('v786-saved-sub');
+    const recalc = () => {
+      const t = parseInt(rTeam.value, 10) || 8;
+      const h = parseInt(rHrs.value, 10) || 6;
+      const savedMo = Math.round(t * h * 4.0 * 0.6);
+      const fte = (savedMo / 160).toFixed(2);
+      vTeam.textContent = t + ' чел.';
+      vHrs.textContent  = h + ' ч/нед';
+      oNum.textContent  = '~' + savedMo + ' ч / мес';
+      oSub.textContent  = '≈ ' + fte + ' FTE высвобождается за счёт Python-скриптов, API-связок и QA-регламентов (~60% рутины).';
+    };
+    rTeam.addEventListener('input', recalc);
+    rHrs.addEventListener('input', recalc);
+    recalc();
+
+    document.getElementById('v786-roi-ask').onclick = () => {
+      const t = rTeam.value, h = rHrs.value;
+      const q = 'У нас команда ' + t + ' чел. и около ' + h + ' часов рутины в неделю на человека. Как Тимур обычно подходит к наведению порядка и автоматизации на Python?';
+      const fab = document.getElementById('january_fab_v559');
+      const inp = document.querySelector('input[placeholder*="Тимур" i], textarea[placeholder*="Тимур" i], input[placeholder*="вопрос" i], textarea[placeholder*="вопрос" i]');
+      if (fab && (!inp || !inp.offsetParent)) fab.click();
+      setTimeout(() => {
+        const i2 = document.querySelector('input[placeholder*="Тимур" i], textarea[placeholder*="Тимур" i], input[placeholder*="вопрос" i], textarea[placeholder*="вопрос" i]');
+        if (i2) {
+          i2.value = q;
+          i2.focus();
+          i2.dispatchEvent(new Event('input', {bubbles: true}));
+          i2.scrollIntoView({behavior: 'smooth', block: 'center'});
+        }
+      }, 260);
+    };
+  }
+
+  // 3. Авто-подрезка любых скрытых виновников scrollWidth > innerWidth на мобилке (<= 640px)
+  function clampMobileOverflowV786(){
+    if (window.innerWidth > 640) return;
+    const vw = window.innerWidth;
+    document.querySelectorAll('body > *, main > *, section, div, pre, table').forEach(el => {
+      if (el.id === 'v783-mobile-dock' || el.id === 'v730-btn-top' || el.closest('#v783-mobile-dock')) return;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none') return;
+      const r = el.getBoundingClientRect();
+      if (r.right > vw + 2 || r.left < -2) {
+        if (cs.position === 'fixed' || cs.position === 'absolute') {
+          if (r.width > vw || r.right > vw + 2) {
+            el.style.setProperty('max-width', '100vw', 'important');
+            el.style.setProperty('right', '0px', 'important');
+            el.style.setProperty('left', 'auto', 'important');
+          }
+        } else {
+          el.style.setProperty('max-width', '100%', 'important');
+          el.style.setProperty('overflow-x', 'hidden', 'important');
+          el.style.setProperty('margin-left', '0px', 'important');
+          el.style.setProperty('margin-right', '0px', 'important');
+        }
+      }
+    });
+  }
+
+  function runV786(){
+    mountPersonaV786();
+    mountRoiCalcV786();
+    clampMobileOverflowV786();
+    setTimeout(() => { mountRoiCalcV786(); clampMobileOverflowV786(); }, 550);
+    setTimeout(clampMobileOverflowV786, 1300);
+  }
+  window.addEventListener('resize', () => setTimeout(clampMobileOverflowV786, 150));
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runV786);
+  else runV786();
 })();
 </script>
 
