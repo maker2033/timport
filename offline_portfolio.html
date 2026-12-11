@@ -384,6 +384,68 @@ body, body.theme-steam_navy, body.theme-emerald_dark, body.theme-cyber_violet, b
 </style>
 
 
+<style id="v782-mobile-zero-css">
+@media (max-width: 640px) {
+  html, body {
+    overflow-x: hidden !important;
+    padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  /* Кнопка стиля Jules на мобилке переезжает в нормальный поток шапки — никогда не накрывает нижний бар @wos52/тема/сравнение! */
+  #v746-jules-toggle {
+    position: static !important;
+    inset: auto !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    margin: 0 0 10px 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 38px !important;
+    z-index: 2 !important;
+  }
+  /* Единая плавающая строка для кнопок Января (🔄 Новая тема + 🤖 Январь) строго НАД нижним баром v730 */
+  #v782-january-mobile-row {
+    position: fixed !important;
+    right: 10px !important;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 9985 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    max-width: calc(100vw - 20px) !important;
+    pointer-events: none !important;
+  }
+  #v782-january-mobile-row > * {
+    position: static !important;
+    inset: auto !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    min-height: 38px !important;
+  }
+  /* Скрываем старый док V781 если он пустой, чтобы не мешался */
+  #v781-mobile-fab-dock:empty { display: none !important; }
+  /* Кнопки нижнего бара v730 аккуратно распределяются без слипания */
+  #v730-btn-tg, #v731-btn-theme, #v733-btn-fit {
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+}
+</style>
+
+
 <!-- V654_SITE_VISIBILITY_ACTIVE -->
 <style id="v654-vis-css">#charts-v361-section, #v649ArchShowcase, #v653SkillsMatrix, #v556_roi_section, .v639-case-ask, .v649-ask-btn, .v653-sk-ask, #sec-gallery, .gallery-section, [data-sec='gallery'] { display: none !important; }</style>
 
@@ -3327,6 +3389,85 @@ body:not(.v674-edit-on) h1::after {
   window.addEventListener('resize', () => setTimeout(resolveMobileOverlapsV781, 150));
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runAll);
   else runAll();
+})();
+</script>
+
+
+<script id="v782-mobile-zero-js">
+(function(){
+  function layoutMobileCleanV782(){
+    if (window.innerWidth > 640) return;
+
+    // 1. Переносим #v746-jules-toggle в верхнюю часть блока кандидата (нормальный поток, 0 перекрытия с нижним баром v730!)
+    const jules = document.getElementById('v746-jules-toggle');
+    if (jules) {
+      const targetHost = document.querySelector('.v746-hero-facts') || document.querySelector('header') || document.body;
+      if (targetHost && !jules.dataset.v782Docked) {
+        jules.dataset.v782Docked = '1';
+        jules.style.setProperty('position', 'static', 'important');
+        jules.style.setProperty('inset', 'auto', 'important');
+        jules.style.setProperty('margin', '0 0 8px 0', 'important');
+        if (targetHost.parentElement && targetHost.classList.contains('v746-hero-facts')) {
+          let row = document.getElementById('v782-top-tools-row');
+          if (!row) {
+            row = document.createElement('div');
+            row.id = 'v782-top-tools-row';
+            row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px 0;';
+            targetHost.parentElement.insertBefore(row, targetHost);
+          }
+          row.appendChild(jules);
+        } else {
+          targetHost.insertBefore(jules, targetHost.firstChild);
+        }
+      }
+    }
+
+    // 2. Разводим #january_reset_v659 и #january_fab_v559 в чистый горизонтальный контейнер строго НАД нижним баром v730!
+    const jReset = document.getElementById('january_reset_v659');
+    const jFab   = document.getElementById('january_fab_v559');
+    if (jReset || jFab) {
+      let jRow = document.getElementById('v782-january-mobile-row');
+      if (!jRow) {
+        jRow = document.createElement('div');
+        jRow.id = 'v782-january-mobile-row';
+        document.body.appendChild(jRow);
+      }
+      // Вычисляем реальную высоту нижнего бара v730 (если он есть), чтобы строка Января гарантированно стояла ВЫШЕ на 12px!
+      const tgBtn = document.getElementById('v730-btn-tg');
+      let barH = 54;
+      if (tgBtn) {
+        const barEl = tgBtn.parentElement;
+        if (barEl) {
+          const br = barEl.getBoundingClientRect();
+          if (br.height > 20 && br.height < 120) barH = Math.ceil(br.height);
+        }
+      }
+      jRow.style.setProperty('bottom', 'calc(' + (barH + 14) + 'px + env(safe-area-inset-bottom, 0px))', 'important');
+
+      [jReset, jFab].forEach(el => {
+        if (!el) return;
+        el.style.setProperty('position', 'static', 'important');
+        el.style.setProperty('inset', 'auto', 'important');
+        el.style.setProperty('margin', '0', 'important');
+        el.style.setProperty('transform', 'none', 'important');
+        if (el.parentElement !== jRow) jRow.appendChild(el);
+      });
+    }
+
+    // 3. Финальная проверка любых случайных пересечений оставшихся кнопок (кроме закреплённой нижней строки)
+    const oldDock = document.getElementById('v781-mobile-fab-dock');
+    if (oldDock && oldDock.children.length === 0) oldDock.remove();
+  }
+
+  function run782(){
+    layoutMobileCleanV782();
+    setTimeout(layoutMobileCleanV782, 300);
+    setTimeout(layoutMobileCleanV782, 900);
+    setTimeout(layoutMobileCleanV782, 1600);
+  }
+  window.addEventListener('resize', () => setTimeout(layoutMobileCleanV782, 120));
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run782);
+  else run782();
 })();
 </script>
 
