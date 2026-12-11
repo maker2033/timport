@@ -862,6 +862,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 </style>
 
 
+<style id="v790-desktop-img-css">
+@media (min-width: 641px) {
+  #january_reset_v659 {
+    margin-right: 12px !important;
+  }
+  #january_fab_v559 {
+    margin-left: 4px !important;
+  }
+}
+</style>
+
+
 <!-- V654_SITE_VISIBILITY_ACTIVE -->
 <style id="v654-vis-css">#charts-v361-section, #v649ArchShowcase, #v653SkillsMatrix, #v556_roi_section, .v639-case-ask, .v649-ask-btn, .v653-sk-ask, #sec-gallery, .gallery-section, [data-sec='gallery'] { display: none !important; }</style>
 
@@ -4388,6 +4400,66 @@ body:not(.v674-edit-on) h1::after {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mountSkillsStripV789, 500));
   else setTimeout(mountSkillsStripV789, 500);
+})();
+</script>
+
+
+<script id="v790-desktop-img-js">
+(function(){
+  // 1. Разводим пару #january_reset_v659 и #january_fab_v559 на десктопе (>640px), чтобы их прямоугольники никогда не касались
+  function fixDesktopJanuaryGap(){
+    if (window.innerWidth <= 640) return;
+    const rst = document.getElementById('january_reset_v659');
+    const fab = document.getElementById('january_fab_v559');
+    if (!rst || !fab) return;
+    const par = fab.parentElement;
+    if (par && par === rst.parentElement) {
+      par.style.setProperty('display', 'inline-flex', 'important');
+      par.style.setProperty('align-items', 'center', 'important');
+      par.style.setProperty('gap', '12px', 'important');
+      rst.style.setProperty('position', 'static', 'important');
+      fab.style.setProperty('position', 'static', 'important');
+      rst.style.setProperty('margin', '0', 'important');
+      fab.style.setProperty('margin', '0', 'important');
+    } else {
+      const ra = rst.getBoundingClientRect(), rb = fab.getBoundingClientRect();
+      const ix = Math.max(0, Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left));
+      const iy = Math.max(0, Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top));
+      if (ix > 0 && iy > 0) {
+        rst.style.setProperty('margin-right', (Math.ceil(ix) + 14) + 'px', 'important');
+        rst.style.setProperty('transform', 'translateX(-' + (Math.ceil(ix) + 12) + 'px)', 'important');
+      }
+    }
+  }
+
+  // 2. Гарантируем 0 битых <img loading="lazy" alt="Скриншот проекта портфолио Тимура Ефремова #3">: ленивым переводим в eager, а реально битые 404/0x0 (например, внешний QR без сети) аккуратно скрываем
+  function guardBrokenImagesV790(){
+    document.querySelectorAll('img').forEach(im => {
+      if (im.getAttribute('loading') === 'lazy') {
+        im.setAttribute('loading', 'eager');
+        if (!im.complete && im.src) {
+          const s = im.src;
+          im.src = s;
+        }
+      }
+      im.addEventListener('error', () => {
+        im.style.setProperty('display', 'none', 'important');
+      }, {once: true});
+      if (im.complete && im.naturalWidth === 0) {
+        im.style.setProperty('display', 'none', 'important');
+      }
+    });
+  }
+
+  function run790(){
+    fixDesktopJanuaryGap();
+    guardBrokenImagesV790();
+    setTimeout(() => { fixDesktopJanuaryGap(); guardBrokenImagesV790(); }, 600);
+    setTimeout(guardBrokenImagesV790, 1400);
+  }
+  window.addEventListener('resize', () => setTimeout(fixDesktopJanuaryGap, 120));
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run790);
+  else run790();
 })();
 </script>
 
