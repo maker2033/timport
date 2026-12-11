@@ -805,6 +805,63 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 </style>
 
 
+<style id="v789-print-skills-css">
+#v789-skills-strip {
+  margin: 12px 0 4px 0;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+#v789-skills-strip .v789-sk-head {
+  font: 700 12.5px Segoe UI, system-ui, sans-serif;
+  color: #93c5fd;
+  margin-bottom: 7px;
+}
+.v789-sk-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.v789-sk-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  font: 600 12px Segoe UI, system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.v789-sk-btn:hover {
+  border-color: #38bdf8;
+  background: rgba(14, 165, 233, 0.2);
+}
+/* Чистая A4-вёрстка при Ctrl+P / Сохранить как PDF для HR */
+@media print {
+  * {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  #v783-mobile-dock, #v730-btn-top, #v746-jules-toggle, #v785-read-progress,
+  #v786-roi-calc, #v789-skills-strip, #v769-cdn-bar, #january_fab_v559,
+  #january_reset_v659, #v555_cmdk_open_btn, .v663-orb, canvas, button {
+    display: none !important;
+  }
+  details.v783-case {
+    break-inside: avoid;
+    border: 1px solid #cbd5e1 !important;
+    margin-bottom: 8px !important;
+  }
+  a::after {
+    content: "";
+  }
+}
+</style>
+
+
 <!-- V654_SITE_VISIBILITY_ACTIVE -->
 <style id="v654-vis-css">#charts-v361-section, #v649ArchShowcase, #v653SkillsMatrix, #v556_roi_section, .v639-case-ask, .v649-ask-btn, .v653-sk-ask, #sec-gallery, .gallery-section, [data-sec='gallery'] { display: none !important; }</style>
 
@@ -4282,6 +4339,55 @@ body:not(.v674-edit-on) h1::after {
   setTimeout(lockDock4V788, 900);
   setTimeout(lockDock4V788, 1900);
   window.addEventListener('resize', () => setTimeout(lockDock4V788, 120));
+})();
+</script>
+
+
+<script id="v789-skills-js">
+(function(){
+  function mountSkillsStripV789(){
+    if (document.getElementById('v789-skills-strip')) return;
+    const anchor = document.getElementById('v783-cases-box') || document.querySelector('.v746-hero-facts');
+    if (!anchor || !anchor.parentElement) return;
+    const wrap = document.createElement('div');
+    wrap.id = 'v789-skills-strip';
+    const items = [
+      ['🐍 Python + REST API', 'Расскажи на конкретных примерах, какие задачи Тимур автоматизировал на Python и REST API за последние 6 месяцев?'],
+      ['🎭 Playwright + Парсеры', 'Как Тимур использует Playwright и автотесты в повседневных рабочих задачах?'],
+      ['🛡️ QA · 0 ошибок', 'Как Тимур выстроил контроль качества с показателем 0 ошибок QA в команде?'],
+      ['👥 Team Lead · до 15 чел.', 'Какой у Тимура реальный опыт управления командой до 15 человек и онбординга новичков?'],
+      ['🤖 ИИ / LLM-связки', 'Какие практические ИИ-инструменты и ботов Тимур внедрил в продакшн?']
+    ];
+    wrap.innerHTML = '<div class="v789-sk-head">💡 Нажмите на навык — «Январь» сразу приведёт реальный пример из практики Тимура:</div><div class="v789-sk-row"></div>';
+    const row = wrap.querySelector('.v789-sk-row');
+    items.forEach(([lbl, q]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'v789-sk-btn';
+      b.textContent = lbl;
+      b.onclick = () => {
+        const fab = document.getElementById('january_fab_v559');
+        const inp = document.querySelector('input[placeholder*="Тимур" i], textarea[placeholder*="Тимур" i], input[placeholder*="вопрос" i], textarea[placeholder*="вопрос" i]');
+        if (fab && (!inp || !inp.offsetParent)) fab.click();
+        setTimeout(() => {
+          const i2 = document.querySelector('input[placeholder*="Тимур" i], textarea[placeholder*="Тимур" i], input[placeholder*="вопрос" i], textarea[placeholder*="вопрос" i]');
+          if (i2) {
+            i2.value = q;
+            i2.focus();
+            i2.dispatchEvent(new Event('input', {bubbles: true}));
+            i2.scrollIntoView({behavior: 'smooth', block: 'center'});
+            const root = i2.closest('section, .card, div[class*="chat" i], form') || i2.parentElement;
+            const sendBtn = root ? root.querySelector('button[type="submit"], button[id*="send" i], button[class*="send" i]') : null;
+            if (sendBtn) sendBtn.click();
+          }
+        }, 260);
+      };
+      row.appendChild(b);
+    });
+    anchor.parentElement.insertBefore(wrap, anchor);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mountSkillsStripV789, 500));
+  else setTimeout(mountSkillsStripV789, 500);
 })();
 </script>
 
