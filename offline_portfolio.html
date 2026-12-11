@@ -941,6 +941,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 </style>
 
 
+<script id="v793-jsonld-person" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Тимур Ефремов",
+  "alternateName": "Timur Efremov",
+  "jobTitle": "Team Lead, QA & Python Process Automation Specialist",
+  "url": "https://maker2033.github.io/timport/",
+  "sameAs": ["https://t.me/wos52"],
+  "knowsAbout": ["Quality Assurance", "Team Leadership", "Python Automation", "Playwright", "REST API", "SQLite", "AI/LLM Workflows"]
+}
+</script>
+
+
 <!-- V654_SITE_VISIBILITY_ACTIVE -->
 <style id="v654-vis-css">#charts-v361-section, #v649ArchShowcase, #v653SkillsMatrix, #v556_roi_section, .v639-case-ask, .v649-ask-btn, .v653-sk-ask, #sec-gallery, .gallery-section, [data-sec='gallery'] { display: none !important; }</style>
 
@@ -978,7 +992,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   else bootFx();
 })();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Тимур Ефремов","jobTitle":"Team Lead, IT-операции, QA и автоматизация процессов на Python","address":{"@type":"PostalAddress","addressLocality":"Ставрополь","addressCountry":"RU"},"sameAs":["https://t.me/wos52"],"email":"mailto:hotline.21@yahoo.com","knowsAbout":["Python","REST API","Playwright","QA","IT Operations","AI Automation"]}</script></head>
+</head>
 <body class="theme-emerald_dark layout-bento_pro smooth-on fx-orbs_and_cards">
 
 <div id="v769-cdn-bar" style="position:sticky;top:0;z-index:9999;padding:7px 14px;background:rgba(15,23,42,.96);border-bottom:1px solid rgba(56,189,248,.4);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;font:600 12.5px Segoe UI,system-ui,sans-serif;color:#e2e8f0;">
@@ -4613,6 +4627,37 @@ body:not(.v674-edit-on) h1::after {
   window.addEventListener('resize', () => setTimeout(fixTabletLayoutV792, 120));
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { setTimeout(fixTabletLayoutV792, 350); setTimeout(fixTabletLayoutV792, 1200); });
   else { setTimeout(fixTabletLayoutV792, 350); setTimeout(fixTabletLayoutV792, 1200); }
+})();
+</script>
+
+
+<script id="v793-msk-clock-js">
+(function(){
+  function mountMskClockV793(){
+    const hero = document.querySelector('.v746-hero-facts');
+    if (!hero || document.getElementById('v793-msk-pill')) return;
+    const pill = document.createElement('div');
+    pill.id = 'v793-msk-pill';
+    pill.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.35);color:#a7f3d0;font:600 12px Segoe UI,system-ui,sans-serif;';
+    const upd = () => {
+      try {
+        const now = new Date();
+        const hm = new Intl.DateTimeFormat('ru-RU', {timeZone:'Europe/Moscow', hour:'2-digit', minute:'2-digit'}).format(now);
+        const h  = parseInt(hm.split(':')[0], 10);
+        const online = (h >= 10 && h < 21);
+        pill.textContent = (online ? '🟢 Сейчас в МСК ' : '🌙 Сейчас в МСК ') + hm + (online ? ' · на связи (отвечу в TG @wos52)' : ' · «Январь» на связи 24/7, Тимур ответит с 10:00');
+      } catch(e) {
+        pill.textContent = '🟢 Часовой пояс: МСК (UTC+3) · 100% удалённо';
+      }
+    };
+    upd();
+    setInterval(upd, 60000);
+    const qbar = document.getElementById('v791-hr-quickbar');
+    if (qbar && qbar.parentElement === hero) hero.insertBefore(pill, qbar);
+    else hero.appendChild(pill);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mountMskClockV793, 550));
+  else setTimeout(mountMskClockV793, 550);
 })();
 </script>
 
