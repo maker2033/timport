@@ -4151,6 +4151,61 @@ body:not(.v674-edit-on) h1::after {
 </script>
 
 
+<script id="v787-persona-dock-js">
+(function(){
+  // 1. Если открыли по именной ссылке ?v=Вакансия — ставим в чат Января персональный чипс на 1-е место
+  function mountPersonaChatChip(){
+    const params = new URLSearchParams(location.search || '');
+    const vRaw = (params.get('v') || '').trim().slice(0, 70);
+    if (!vRaw || /^(direct|test|check)$/i.test(vRaw)) return;
+    const bar = document.getElementById('v772-extra-chips');
+    const inp = document.querySelector('input[placeholder*="Тимур" i], textarea[placeholder*="Тимур" i], input[placeholder*="вопрос" i], textarea[placeholder*="вопрос" i]');
+    if (!bar || !inp || document.getElementById('v787-persona-chip')) return;
+    const b = document.createElement('button');
+    b.id = 'v787-persona-chip';
+    b.type = 'button';
+    b.textContent = '✨ Совпадение под «' + vRaw.slice(0, 32) + '»';
+    b.style.cssText = 'padding:6px 11px;border-radius:999px;border:1px solid rgba(52,211,153,.6);background:rgba(5,150,105,.28);color:#d1fae5;font:700 12px Segoe UI,sans-serif;cursor:pointer;';
+    b.onclick = () => {
+      inp.value = 'Оцени честно, насколько опыт Тимура подходит под вакансию «' + vRaw + '»: где прямое совпадение, чем усилит команду и есть ли ограничения?';
+      inp.focus();
+      inp.dispatchEvent(new Event('input', {bubbles: true}));
+      const root = inp.closest('section, .card, div[class*="chat" i], form') || inp.parentElement;
+      const sendBtn = root ? root.querySelector('button[type="submit"], button[id*="send" i], button[class*="send" i]') : null;
+      if (sendBtn) sendBtn.click();
+    };
+    bar.insertBefore(b, bar.firstChild);
+  }
+
+  // 2. Гарантируем попадание всех 4 мобильных кнопок в единый #v783-mobile-dock (даже если одна из них создалась поздно!)
+  function ensureAll4DockBtns(){
+    if (window.innerWidth > 640) return;
+    let dock = document.getElementById('v783-mobile-dock');
+    if (!dock) return;
+    const ids = ['v730-btn-tg', 'january_fab_v559', 'v733-btn-fit', 'v731-btn-theme'];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (id === 'january_fab_v559') el.textContent = '🤖 Январь';
+      el.style.setProperty('display', 'inline-flex', 'important');
+      el.style.setProperty('position', 'static', 'important');
+      el.style.setProperty('inset', 'auto', 'important');
+      el.style.setProperty('margin', '0', 'important');
+      if (el.parentElement !== dock) dock.appendChild(el);
+    });
+  }
+
+  let _tries = 0;
+  const _iv = setInterval(() => {
+    mountPersonaChatChip();
+    ensureAll4DockBtns();
+    if (++_tries > 20) clearInterval(_iv);
+  }, 250);
+  window.addEventListener('resize', () => setTimeout(ensureAll4DockBtns, 120));
+})();
+</script>
+
+
 <!-- V663_VISUAL_FX_PARALLAX_MINISITES -->
 <style id="v663-fx-css">
 :root {
