@@ -784,6 +784,27 @@ html { scroll-behavior: smooth; }
 </style>
 
 
+<style id="v788-a11y-css">
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid #38bdf8 !important;
+  outline-offset: 2px !important;
+}
+.v783-case {
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.v783-case:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+}
+@media (max-width: 640px) {
+  #v783-mobile-dock #january_fab_v559 {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+</style>
+
+
 <!-- V654_SITE_VISIBILITY_ACTIVE -->
 <style id="v654-vis-css">#charts-v361-section, #v649ArchShowcase, #v653SkillsMatrix, #v556_roi_section, .v639-case-ask, .v649-ask-btn, .v653-sk-ask, #sec-gallery, .gallery-section, [data-sec='gallery'] { display: none !important; }</style>
 
@@ -823,6 +844,15 @@ html { scroll-behavior: smooth; }
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Тимур Ефремов","jobTitle":"Team Lead, IT-операции, QA и автоматизация процессов на Python","address":{"@type":"PostalAddress","addressLocality":"Ставрополь","addressCountry":"RU"},"sameAs":["https://t.me/wos52"],"email":"mailto:hotline.21@yahoo.com","knowsAbout":["Python","REST API","Playwright","QA","IT Operations","AI Automation"]}</script></head>
 <body class="theme-emerald_dark layout-bento_pro smooth-on fx-orbs_and_cards">
+
+<div id="v769-cdn-bar" style="position:sticky;top:0;z-index:9999;padding:7px 14px;background:rgba(15,23,42,.96);border-bottom:1px solid rgba(56,189,248,.4);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;font:600 12.5px Segoe UI,system-ui,sans-serif;color:#e2e8f0;">
+  <span>⚡ Стабильная CDN-версия портфолио (работает всегда — с VPN и без VPN)</span>
+  <a href="https://t.me/wos52" target="_blank" style="padding:3px 9px;border-radius:7px;background:#0284c7;color:#fff;text-decoration:none;">✉️ Telegram @wos52</a>
+  <a href="https://t.me/jantimbot" target="_blank" style="padding:3px 9px;border-radius:7px;background:#6d28d9;color:#fff;text-decoration:none;">🤖 Бот Январь</a>
+  <a href="./index.html" style="padding:3px 9px;border-radius:7px;border:1px solid rgba(56,189,248,.45);color:#7dd3fc;text-decoration:none;">🔄 Живая версия</a>
+</div>
+
+
 <div id="bg-layer" class=""><canvas id="v540-cv" data-mode="particles" style="width:100%;height:100%;display:block;"></canvas></div><div class="v544-orbs"><div class="v544-orb o1"></div><div class="v544-orb o2"></div><div class="v544-orb o3"></div></div><div id="v547-spot"></div>
 <div class="page">
   <header class="steam-hdr" style="background-image:linear-gradient(120deg,rgba(8,14,20,0.84),rgba(12,24,34,0.78)),url('/media/banner_nb_1796132144_51300b.svg');background-size:cover;background-position:center;">
@@ -3788,7 +3818,7 @@ body:not(.v674-edit-on) h1::after {
         el.style.setProperty('inset', 'auto', 'important');
         el.style.setProperty('margin', '0', 'important');
         el.style.setProperty('transform', 'none', 'important');
-        if (el.parentElement !== jRow) jRow.appendChild(el);
+        if (false && el.parentElement !== jRow) jRow.appendChild(el); /* V788: убран конфликт с #v783-mobile-dock */
       });
     }
 
@@ -4202,6 +4232,56 @@ body:not(.v674-edit-on) h1::after {
     if (++_tries > 20) clearInterval(_iv);
   }, 250);
   window.addEventListener('resize', () => setTimeout(ensureAll4DockBtns, 120));
+})();
+</script>
+
+
+<script id="v788-dock4-a11y-js">
+(function(){
+  function lockDock4V788(){
+    if (window.innerWidth > 640) return;
+    const oldRow = document.getElementById('v782-january-mobile-row');
+    let dock = document.getElementById('v783-mobile-dock');
+    if (!dock) {
+      dock = document.createElement('div');
+      dock.id = 'v783-mobile-dock';
+      document.body.appendChild(dock);
+    }
+    const order = ['v730-btn-tg', 'january_fab_v559', 'v733-btn-fit', 'v731-btn-theme'];
+    order.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (id === 'january_fab_v559') el.textContent = '🤖 Январь';
+      el.style.setProperty('display', 'inline-flex', 'important');
+      el.style.setProperty('visibility', 'visible', 'important');
+      el.style.setProperty('position', 'static', 'important');
+      el.style.setProperty('inset', 'auto', 'important');
+      el.style.setProperty('margin', '0', 'important');
+      if (el.parentElement !== dock) dock.appendChild(el);
+    });
+    if (oldRow && oldRow.children.length === 0) oldRow.remove();
+  }
+
+  // Клавиатурная доступность: Escape закрывает открытый чат Января / модалку сравнения
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('[id*="close" i], button[aria-label*="закрыть" i], button[aria-label*="close" i]').forEach(btn => {
+      if (btn.offsetParent) btn.click();
+    });
+  });
+
+  const obs = new MutationObserver(() => {
+    if (window.innerWidth <= 640) {
+      const d = document.getElementById('v783-mobile-dock');
+      const jf = document.getElementById('january_fab_v559');
+      if (d && jf && jf.parentElement !== d) lockDock4V788();
+    }
+  });
+  if (document.body) obs.observe(document.body, {childList: true, subtree: true});
+  setTimeout(lockDock4V788, 200);
+  setTimeout(lockDock4V788, 900);
+  setTimeout(lockDock4V788, 1900);
+  window.addEventListener('resize', () => setTimeout(lockDock4V788, 120));
 })();
 </script>
 
