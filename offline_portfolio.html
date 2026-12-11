@@ -446,6 +446,157 @@ body, body.theme-steam_navy, body.theme-emerald_dark, body.theme-cyber_violet, b
 </style>
 
 
+<style id="v783-ux-css">
+/* Блок реальных кейсов «Задача -> Решение -> Цифры» */
+#v783-cases-box {
+  margin: 18px 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+#v783-cases-box h3 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.v783-case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+.v783-case {
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  padding: 11px 13px;
+}
+.v783-case summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.v783-case summary::-webkit-details-marker { display: none; }
+.v783-kpi {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.v783-case-body {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #cbd5e1;
+}
+.v783-case-body p { margin: 4px 0; }
+
+/* Мобильная версия <= 640px: 1 чистая нижняя панель, верхняя не sticky, 0 перекрытий! */
+@media (max-width: 640px) {
+  html, body {
+    overflow-x: hidden !important;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  /* Убираем залипание верхней шапки при скролле и десктопный Ctrl+K на телефонах */
+  header, nav, .topbar, .sticky-bar, [class*="topbar"], [class*="navbar"], [class*="header-bar"] {
+    position: static !important;
+    top: auto !important;
+  }
+  #v555_cmdk_open_btn {
+    display: none !important;
+  }
+  /* На мобилке скрываем #january_reset_v659 с главного экрана (не висит вторым этажом поверх текста) */
+  #january_reset_v659 {
+    display: none !important;
+  }
+  /* Старые промежуточные мобильные контейнеры V781/V782 не отображаем */
+  #v781-mobile-fab-dock, #v782-january-mobile-row {
+    display: none !important;
+  }
+  /* #v746-jules-toggle — строго в самом верху страницы, никогда не касается низа */
+  #v783-top-jules-wrap {
+    display: flex !important;
+    justify-content: flex-end !important;
+    padding: 8px 12px 0 12px !important;
+    margin: 0 !important;
+  }
+  #v746-jules-toggle {
+    position: static !important;
+    inset: auto !important;
+    margin: 0 !important;
+    min-height: 36px !important;
+  }
+  /* ЕДИНЫЙ мобильный Bottom Dock (ровно 1 нижняя панель, 0 наслоений!) */
+  #v783-mobile-dock {
+    position: fixed !important;
+    left: 8px !important;
+    right: 8px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 9995 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 7px 9px !important;
+    border-radius: 16px !important;
+    background: rgba(11, 16, 32, 0.94) !important;
+    backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(56, 189, 248, 0.35) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55) !important;
+    box-sizing: border-box !important;
+  }
+  #v783-mobile-dock > * {
+    position: static !important;
+    inset: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    min-height: 40px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #v783-mobile-dock #january_fab_v559 {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    padding: 0 10px !important;
+    font-size: 12.5px !important;
+  }
+  #v783-mobile-dock #v730-btn-tg {
+    padding: 0 11px !important;
+    font-size: 12.5px !important;
+  }
+  #v783-mobile-dock #v731-btn-theme,
+  #v783-mobile-dock #v733-btn-fit {
+    min-width: 40px !important;
+    padding: 0 9px !important;
+  }
+}
+</style>
+
+
 <!-- V654_SITE_VISIBILITY_ACTIVE -->
 <style id="v654-vis-css">#charts-v361-section, #v649ArchShowcase, #v653SkillsMatrix, #v556_roi_section, .v639-case-ask, .v649-ask-btn, .v653-sk-ask, #sec-gallery, .gallery-section, [data-sec='gallery'] { display: none !important; }</style>
 
@@ -3468,6 +3619,125 @@ body:not(.v674-edit-on) h1::after {
   window.addEventListener('resize', () => setTimeout(layoutMobileCleanV782, 120));
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run782);
   else run782();
+})();
+</script>
+
+
+<script id="v783-ux-js">
+(function(){
+  // 1. Встраиваем современный блок кейсов «Проблема -> Решение -> Цифры» строго по SSOT
+  function mountCasesV783(){
+    if (document.getElementById('v783-cases-box')) return;
+    const anchor = document.querySelector('.v746-hero-facts') || document.querySelector('main') || document.querySelector('section');
+    if (!anchor || !anchor.parentElement) return;
+    const box = document.createElement('section');
+    box.id = 'v783-cases-box';
+    box.innerHTML =
+      '<h3>📊 Ключевые кейсы в цифрах (Проблема → Решение → Результат)</h3>' +
+      '<div class="v783-case-grid">' +
+        '<details class="v783-case" open>' +
+          '<summary><span>1. Контроль качества и рост до Team Lead</span><span>▾</span></summary>' +
+          '<span class="v783-kpi">0 ошибок QA · команда до 15 чел. · ~300 сотр.</span>' +
+          '<div class="v783-case-body">' +
+            '<p><b>Задача:</b> высокий поток обращений и риск снижения качества при росте команды (NDA IT-стартап).</p>' +
+            '<p><b>Решение:</b> выстроил регламенты, базу знаний, чек-листы проверок и обучение новичков; вырос от модератора (ТОП 1–2) до контролёра качества и тимлида.</p>' +
+            '<p><b>Итог:</b> 0 ошибок QA, стабильная работа смены до 15 человек и снижение Bus Factor.</p>' +
+          '</div>' +
+        '</details>' +
+        '<details class="v783-case">' +
+          '<summary><span>2. Автоматизация рутины отдела на Python</span><span>▾</span></summary>' +
+          '<span class="v783-kpi">6 мес. практики · Python · REST API · Playwright</span>' +
+          '<div class="v783-case-body">' +
+            '<p><b>Задача:</b> сотрудники тратили часы на однотипные проверки, сверку таблиц и сбор отчётов.</p>' +
+            '<p><b>Решение:</b> написал внутренние Python-скрипты, парсеры на Playwright, интеграции с API, SQLite и Telegram-ботами.</p>' +
+            '<p><b>Итог:</b> рутинные операции переведены в авторежим с понятными логами и контролем ошибок.</p>' +
+          '</div>' +
+        '</details>' +
+        '<details class="v783-case">' +
+          '<summary><span>3. ИИ-ассистент «Январь» и 24/7 инфраструктура</span><span>▾</span></summary>' +
+          '<span class="v783-kpi">3-слойный CDN · GCal + GDrive · Red-Team 10/10</span>' +
+          '<div class="v783-case-body">' +
+            '<p><b>Задача:</b> сделать портфолио, которое само отвечает HR 24/7, не фантазирует и открывается с VPN и без VPN.</p>' +
+            '<p><b>Решение:</b> развернул сервер с 3-уровневым щитом рамок LLM, синхронизацией слотов Google Calendar, автовыгрузкой ТЗ на Google Диск и автопереключением каналов.</p>' +
+            '<p><b>Итог:</b> 0 утечек, 0 выдуманного стека и мгновенный доступ с любого устройства.</p>' +
+          '</div>' +
+        '</details>' +
+      '</div>';
+    anchor.parentElement.insertBefore(box, anchor.nextSibling);
+  }
+
+  // 2. Мобильный Bottom Dock 2.0: собираем все плавающие элементы в 1 чистую нижнюю панель, а Jules поднимаем в самый верх!
+  function applyMobileDockV783(){
+    if (window.innerWidth > 640) return;
+
+    // 2a. Снимаем position: sticky / fixed со всех верхних панелей (кроме нашего нижнего дока и верхнего CDN-бара)
+    document.querySelectorAll('div, header, nav, section').forEach(el => {
+      if (el.id === 'v783-mobile-dock' || el.id === 'v769-cdn-bar' || el.closest('#v783-mobile-dock')) return;
+      const cs = getComputedStyle(el);
+      if (cs.position === 'sticky' || (cs.position === 'fixed' && el.getBoundingClientRect().top < 140)) {
+        el.style.setProperty('position', 'static', 'important');
+        el.style.setProperty('top', 'auto', 'important');
+      }
+    });
+
+    // 2b. Кнопку Jules переносим в самый верх страницы (до первого контента — 0 контакта с нижним доком даже на 360x800!)
+    const jules = document.getElementById('v746-jules-toggle');
+    if (jules) {
+      let wrap = document.getElementById('v783-top-jules-wrap');
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'v783-top-jules-wrap';
+        const cdnBar = document.getElementById('v769-cdn-bar');
+        if (cdnBar && cdnBar.nextSibling) document.body.insertBefore(wrap, cdnBar.nextSibling);
+        else document.body.insertBefore(wrap, document.body.firstChild);
+      }
+      if (jules.parentElement !== wrap) wrap.appendChild(jules);
+    }
+
+    // 2c. Единый нижний док #v783-mobile-dock: [@wos52] [🤖 Январь] [⚖️] [🎨]
+    const btnTg    = document.getElementById('v730-btn-tg');
+    const btnJan   = document.getElementById('january_fab_v559');
+    const btnFit   = document.getElementById('v733-btn-fit');
+    const btnTheme = document.getElementById('v731-btn-theme');
+    if (btnTg || btnJan || btnFit || btnTheme) {
+      let dock = document.getElementById('v783-mobile-dock');
+      if (!dock) {
+        dock = document.createElement('div');
+        dock.id = 'v783-mobile-dock';
+        document.body.appendChild(dock);
+      }
+      if (btnJan && !btnJan.dataset.v783Short) {
+        btnJan.dataset.v783Short = '1';
+        btnJan.textContent = '🤖 Январь';
+      }
+      const oldParents = new Set();
+      [btnTg, btnJan, btnFit, btnTheme].forEach(el => {
+        if (!el) return;
+        if (el.parentElement && el.parentElement !== dock) oldParents.add(el.parentElement);
+        el.style.setProperty('position', 'static', 'important');
+        el.style.setProperty('inset', 'auto', 'important');
+        el.style.setProperty('margin', '0', 'important');
+        if (el.parentElement !== dock) dock.appendChild(el);
+      });
+      // Прячем опустевший старый бар #v730, чтобы не оставлять пустую fixed-плашку
+      oldParents.forEach(p => {
+        if (p !== document.body && p.children.length === 0) {
+          p.style.setProperty('display', 'none', 'important');
+        }
+      });
+    }
+  }
+
+  function runV783(){
+    mountCasesV783();
+    applyMobileDockV783();
+    setTimeout(applyMobileDockV783, 350);
+    setTimeout(applyMobileDockV783, 1000);
+    setTimeout(applyMobileDockV783, 1800);
+  }
+  window.addEventListener('resize', () => setTimeout(applyMobileDockV783, 150));
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runV783);
+  else runV783();
 })();
 </script>
 
