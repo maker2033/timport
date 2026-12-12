@@ -414,6 +414,41 @@ body, body.theme-steam_navy, body.theme-emerald_dark, body.theme-cyber_violet, b
 </style>
 
 
+<style id="v809-compact-wide-css">
+@media (min-width: 1200px) {
+  .wrap, .container, main, .page-wrap, .bento-wrap, #app, .content-wrap {
+    max-width: 1420px !important;
+    width: 92vw !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  body {
+    font-size: 15.5px !important;
+    line-height: 1.52 !important;
+  }
+  p, li, td, .fact-val, .card p {
+    font-size: 14.5px !important;
+  }
+  .v746-hero-facts {
+    min-width: 280px !important;
+  }
+  /* Разводим плавающие кнопки в правом нижнем углу, чтобы «@wos52» и «AI Пульт» не наезжали друг на друга */
+  #v730-bar, .v730-bar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    right: 16px !important;
+    bottom: 14px !important;
+  }
+  #v730-bar > *, .v730-bar > * {
+    position: static !important;
+    margin: 0 !important;
+  }
+}
+</style>
+
+
 <!-- V654_SITE_VISIBILITY_ACTIVE -->
 <style id="v654-vis-css">#charts-v361-section, #v649ArchShowcase, #v653SkillsMatrix, #v556_roi_section, .v639-case-ask, .v649-ask-btn, .v653-sk-ask, #sec-gallery, .gallery-section, [data-sec='gallery'] { display: none !important; }</style>
 
@@ -3322,6 +3357,41 @@ body:not(.v674-edit-on) h1::after {
   setTimeout(applyMobileOnlyV805, 950);
   setTimeout(applyMobileOnlyV805, 1800);
   window.addEventListener('resize', function(){ setTimeout(applyMobileOnlyV805, 120); });
+})();
+</script>
+
+
+<script id="v809-desktop-dock-fix-js">
+(function(){
+  function fixRightBottomDesktop809(){
+    if (window.innerWidth < 769) return;
+    // Если фиксированные кнопки в правом нижнем углу пересекаются — аккуратно сдвигаем их в ряд с gap 8px
+    var fixedBtns = Array.from(document.querySelectorAll('button, a')).filter(function(el){
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+      var cur = el, isF = false;
+      while (cur && cur !== document.body) { if (getComputedStyle(cur).position === 'fixed') { isF = true; break; } cur = cur.parentElement; }
+      if (!isF) return false;
+      var r = el.getBoundingClientRect();
+      return r.bottom > window.innerHeight - 90 && r.right > window.innerWidth - 460 && r.width > 20;
+    });
+    if (fixedBtns.length < 2) return;
+    // Проверяем пересечение по X
+    fixedBtns.sort(function(a, b){ return b.getBoundingClientRect().right - a.getBoundingClientRect().right; });
+    for (var i = 1; i < fixedBtns.length; i++) {
+      var prevR = fixedBtns[i-1].getBoundingClientRect();
+      var curR  = fixedBtns[i].getBoundingClientRect();
+      if (curR.right > prevR.left - 8 && Math.abs(curR.top - prevR.top) < 35) {
+        var shift = Math.ceil(curR.right - prevR.left + 10);
+        var oldRight = parseFloat(getComputedStyle(fixedBtns[i]).right) || 16;
+        fixedBtns[i].style.setProperty('right', (oldRight + shift) + 'px', 'important');
+        fixedBtns[i].style.setProperty('left', 'auto', 'important');
+      }
+    }
+  }
+  setTimeout(fixRightBottomDesktop809, 500);
+  setTimeout(fixRightBottomDesktop809, 1400);
+  window.addEventListener('resize', function(){ setTimeout(fixRightBottomDesktop809, 150); });
 })();
 </script>
 
