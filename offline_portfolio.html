@@ -3402,6 +3402,28 @@ body:not(.v674-edit-on) h1::after {
 </script>
 
 
+<script id="v815-broken-img-guard-js">
+(function(){
+  function cleanBrokenImgs815(){
+    document.querySelectorAll('img').forEach(function(im){
+      var s = (im.getAttribute('src') || '').trim();
+      if (!s || s === '#' || (im.complete && im.naturalWidth === 0)) {
+        im.style.setProperty('display', 'none', 'important');
+      }
+      if (!im.dataset.v815Err) {
+        im.dataset.v815Err = '1';
+        im.addEventListener('error', function(){ im.style.setProperty('display', 'none', 'important'); });
+      }
+    });
+  }
+  cleanBrokenImgs815();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', cleanBrokenImgs815);
+  setTimeout(cleanBrokenImgs815, 400);
+  setTimeout(cleanBrokenImgs815, 1100);
+})();
+</script>
+
+
 <!-- V663_VISUAL_FX_PARALLAX_MINISITES -->
 <style id="v663-fx-css">
 :root {
