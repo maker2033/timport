@@ -1,229 +1,240 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ru"><head>
+<script id="v841-gh-api-bridge">
+(function(){
+  const BASE = "https://resoundingly-amazing-vicuna.cloudpub.ru";
+  if (location.hostname.indexOf("github.io") === -1) return;
+  const _of = window.fetch;
+  window.fetch = function(input, init){
+    if (typeof input === "string" && input.startsWith("/api/")) input = BASE + input;
+    return _of.call(this, input, init);
+  };
+})();
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Тимур Ефремов - Интерактивный профиль и портфолио</title>
 <style id="v537-fx-style">
-  :root { --bg:#121a24; --card:rgba(27,40,56,0.88); --card2:rgba(16,25,36,0.86); --acc:#66c0f4; --acc2:#10b981; --txt:#e5f1fb; --mut:#8f98a0; --brd:rgba(102,192,244,0.24); }
-  body.theme-emerald_dark { --bg:#080e0c; --card:rgba(16,26,22,0.88); --card2:rgba(10,18,15,0.86); --acc:#10b981; --acc2:#38bdf8; --txt:#ecfdf5; --mut:#94a3b8; --brd:rgba(52,211,153,0.22); }
-  body.theme-cyber_violet { --bg:#0d0a18; --card:rgba(24,18,44,0.88); --card2:rgba(15,11,30,0.86); --acc:#a855f7; --acc2:#38bdf8; --txt:#f3e8ff; --mut:#a5b4fc; --brd:rgba(168,85,247,0.28); }
-  body.theme-light_exec { --bg:#f1f5f9; --card:#ffffff; --card2:#f8fafc; --acc:#0f766e; --acc2:#0284c7; --txt:#0f172a; --mut:#475569; --brd:rgba(15,23,42,0.14); }
-  body.layout-cyber_terminal { font-family:"JetBrains Mono",Consolas,Inter,monospace; }
-  * { box-sizing:border-box; }
-  /* V660_UNIFORM_HOVER_AND_COMPACT */
+ :root { --bg:#121a24; --card:rgba(27,40,56,0.88); --card2:rgba(16,25,36,0.86); --acc:#66c0f4; --acc2:#10b981; --txt:#e5f1fb; --mut:#8f98a0; --brd:rgba(102,192,244,0.24); }
+ body.theme-emerald_dark { --bg:#080e0c; --card:rgba(16,26,22,0.88); --card2:rgba(10,18,15,0.86); --acc:#10b981; --acc2:#38bdf8; --txt:#ecfdf5; --mut:#94a3b8; --brd:rgba(52,211,153,0.22); }
+ body.theme-cyber_violet { --bg:#0d0a18; --card:rgba(24,18,44,0.88); --card2:rgba(15,11,30,0.86); --acc:#a855f7; --acc2:#38bdf8; --txt:#f3e8ff; --mut:#a5b4fc; --brd:rgba(168,85,247,0.28); }
+ body.theme-light_exec { --bg:#f1f5f9; --card:#ffffff; --card2:#f8fafc; --acc:#0f766e; --acc2:#0284c7; --txt:#0f172a; --mut:#475569; --brd:rgba(15,23,42,0.14); }
+ body.layout-cyber_terminal { font-family:"JetBrains Mono",Consolas,Inter,monospace; }
+ * { box-sizing:border-box; }
+ /* V660_UNIFORM_HOVER_AND_COMPACT */
 .bento-with-side-v660 { display:grid; grid-template-columns: minmax(0,1fr) 310px; gap:18px; align-items:start; }
 .bento-with-side-v660 .steam-right { display:grid; gap:14px; position:sticky; top:16px; }
 @media (max-width:1080px) { .bento-with-side-v660 { grid-template-columns: 1fr; } .bento-with-side-v660 .steam-right { position:static; } }
 .showcase, .side-box, #v639-role-lens, #v649ArchShowcase, #v653SkillsMatrix, #v556_roi_section {
-  transition: border-color .24s ease, box-shadow .28s ease, transform .24s ease !important;
+ transition: border-color .24s ease, box-shadow .28s ease, transform .24s ease !important;
 }
 .showcase:hover, .side-box:hover, #v639-role-lens:hover, #v649ArchShowcase:hover, #v653SkillsMatrix:hover, #v556_roi_section:hover {
-  border-color: rgba(56, 189, 248, 0.52) !important;
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.24), 0 12px 32px rgba(2, 6, 23, 0.42) !important;
+ border-color: rgba(56, 189, 248, 0.52) !important;
+ box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.24), 0 12px 32px rgba(2, 6, 23, 0.42) !important;
 }
 .sc-compact, .scale-compact, .bento-compact { padding: 12px 15px !important; font-size: 92% !important; }
 .sc-compact .sc-hdr, .scale-compact .sc-hdr { margin-bottom: 8px !important; padding-bottom: 6px !important; }
 body { margin:0; background:var(--bg); color:var(--txt); font-family:Inter,Segoe UI,system-ui,sans-serif; line-height:1.5; overflow-x:hidden; }
-  #bg-layer { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
-  .bg-aurora::before, .bg-aurora::after { content:""; position:absolute; width:62vw; height:62vw; border-radius:50%; filter:blur(115px); opacity:0.22; animation:fl 17s ease-in-out infinite alternate; }
-  .bg-aurora::before { background:radial-gradient(circle,var(--acc),transparent 68%); top:-18vw; left:-10vw; }
-  .bg-aurora::after { background:radial-gradient(circle,var(--acc2),transparent 68%); bottom:-22vw; right:-12vw; animation-delay:-6s; }
-  .bg-mesh { background:radial-gradient(at 15% 18%,rgba(16,185,129,0.18),transparent 50%),radial-gradient(at 85% 15%,rgba(56,189,248,0.18),transparent 52%),radial-gradient(at 50% 85%,rgba(168,85,247,0.12),transparent 55%); }
-  @keyframes fl { 0%{transform:translate(0,0) scale(1);} 100%{transform:translate(7vw,4vh) scale(1.12);} }
-  .page { position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:22px 16px 60px; }
-  .steam-hdr { display:grid; grid-template-columns:132px 1fr 270px; gap:20px; align-items:center; background:var(--card); backdrop-filter:blur(14px); border:1px solid var(--brd); border-radius:18px; padding:22px; margin-bottom:20px; box-shadow:0 18px 46px rgba(0,0,0,0.28); }
-  .av-wrap { width:126px; height:126px; border-radius:16px; padding:4px; }
-  .av-wrap img, .av-fallback { width:100%; height:100%; object-fit:cover; border-radius:13px; display:flex; align-items:center; justify-content:center; background:var(--card2); font-size:38px; font-weight:800; color:var(--acc); }
-  .frame-emerald_pulse { background:linear-gradient(135deg,#10b981,#34d399,#059669); box-shadow:0 0 26px rgba(16,185,129,0.45); animation:glow 3.2s ease-in-out infinite alternate; }
-  .frame-cyber_cyan { background:linear-gradient(135deg,#38bdf8,#818cf8,#10b981); box-shadow:0 0 26px rgba(56,189,248,0.45); }
-  .frame-gold_ring { background:linear-gradient(135deg,#fbbf24,#f59e0b,#fde68a); box-shadow:0 0 26px rgba(245,158,11,0.42); }
-  .frame-clean { background:rgba(148,163,184,0.3); }
-  @keyframes glow { 0%{box-shadow:0 0 18px rgba(16,185,129,0.35);} 100%{box-shadow:0 0 32px rgba(52,211,153,0.65);} }
-  .hdr-name { margin:0; font-size:30px; letter-spacing:-0.02em; }
-  .hdr-status { display:inline-flex; align-items:center; gap:7px; margin:6px 0 8px; font-size:13px; color:var(--acc2); font-weight:700; }
-  .hdr-tag { margin:0 0 14px; font-size:14.5px; color:var(--mut); }
-  .hdr-btns { display:flex; flex-wrap:wrap; gap:8px; }
-  .btn-main { background:linear-gradient(135deg,var(--acc),var(--acc2)); color:#041a14; border:none; border-radius:10px; padding:10px 16px; font-weight:800; font-size:13.5px; cursor:pointer; text-decoration:none; display:inline-block; transition:transform .2s, box-shadow .2s; }
-  .btn-main:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(16,185,129,0.3); }
-  .btn-sub { background:var(--card2); color:var(--txt); border:1px solid var(--brd); border-radius:10px; padding:9px 14px; font-weight:600; font-size:13.5px; cursor:pointer; text-decoration:none; display:inline-block; transition:all .2s; }
-  .btn-sub:hover { border-color:var(--acc); transform:translateY(-1px); }
-  .lvl-box { background:var(--card2); border:1px solid var(--brd); border-radius:14px; padding:14px; }
-  .lvl-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
-  .lvl-ring { border:2px solid var(--acc); border-radius:999px; padding:4px 12px; font-weight:800; font-size:13px; color:var(--acc); }
-  .fb-box { background:rgba(102,192,244,0.1); border:1px solid var(--brd); border-radius:10px; padding:10px; }
-  .fb-box b { display:block; font-size:13.5px; color:var(--txt); }
-  .fb-box span { font-size:12px; color:var(--mut); }
-  .vac-pill { margin-top:10px; display:inline-block; font-size:12px; padding:4px 10px; border-radius:999px; background:rgba(56,189,248,0.16); color:var(--acc); border:1px solid var(--brd); }
-  .steam-body { display:grid; grid-template-columns:1fr 330px; gap:18px; align-items:start; }
-  .layout-bento_pro-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
-  .layout-bento_pro-grid .bento-full { grid-column:1 / -1; }
-  .layout-bento_pro-grid .bento-half { grid-column:span 1; }
-  .layout-classic_exec-grid { max-width:920px; margin:0 auto; display:grid; grid-template-columns:1fr; gap:16px; }
-  .showcase, .side-box { background:var(--card); backdrop-filter:blur(12px); border:1px solid var(--brd); border-radius:16px; padding:18px; margin-bottom:14px; }
-  .layout-bento_pro-grid .showcase, .layout-bento_pro-grid .side-box { margin-bottom:0; height:100%; }
-  .sc-hdr { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid var(--brd); font-size:16.5px; font-weight:800; }
-  .sc-meta { font-size:12px; color:var(--mut); font-weight:600; }
-  .ach-grid, .c-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); gap:12px; }
-  .ach-card, .case-item { background:var(--card2); border:1px solid var(--brd); border-radius:12px; padding:14px; transition:transform .24s, border-color .24s; }
-  .smooth-on .ach-card:hover, .smooth-on .case-item:hover { transform:translateY(-3px); border-color:var(--acc); }
-  .ach-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
-  .ach-badge { font-size:10.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--acc); }
-  .ach-pct { font-size:11px; color:var(--acc2); font-weight:700; }
-  .ach-title { font-weight:700; font-size:15px; color:var(--txt); margin-bottom:6px; }
-  .ach-desc { font-size:13.3px; color:var(--mut); }
-  .kpi-big { font-size:24px; font-weight:900; color:var(--acc); margin-bottom:4px; }
-  .ach-bar { height:4px; border-radius:99px; background:rgba(148,163,184,0.18); margin-top:10px; overflow:hidden; }
-  .ach-bar div { height:100%; background:linear-gradient(90deg,var(--acc),var(--acc2)); }
-  .ch-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
-  .ch-row { display:grid; grid-template-columns:140px 1fr 48px; gap:8px; align-items:center; font-size:12.5px; color:var(--txt); }
-  .ch-track { height:8px; border-radius:99px; background:rgba(148,163,184,0.18); overflow:hidden; }
-  .ch-fill { height:100%; border-radius:99px; background:linear-gradient(90deg,var(--acc),var(--acc2)); }
-  .sc-tabs { display:flex; gap:5px; flex-wrap:wrap; }
-  .stab { background:var(--card2); color:var(--mut); border:1px solid var(--brd); border-radius:999px; padding:4px 10px; font-size:12px; cursor:pointer; }
-  .stab.on { background:var(--acc); color:#041a14; border-color:var(--acc); font-weight:700; }
-  .case-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
-  .case-item { cursor:pointer; }
-  .case-more { display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--brd); font-size:13px; color:var(--acc2); }
-  .case-item.open .case-more { display:block; }
-  .gal-hero { position:relative; border-radius:12px; overflow:hidden; cursor:pointer; border:1px solid var(--brd); }
-  .gal-hero img { width:100%; max-height:310px; object-fit:cover; display:block; transition:transform .35s; }
-  .gal-hero:hover img { transform:scale(1.03); }
-  .gal-cap { position:absolute; left:0; right:0; bottom:0; padding:10px 14px; background:linear-gradient(transparent,rgba(2,6,23,0.88)); font-size:13px; color:#f8fafc; }
-  .gal-thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px; margin-top:10px; }
-  .gal-thumb { background:var(--card2); border-radius:10px; overflow:hidden; cursor:pointer; border:1px solid var(--brd); }
-  .gal-thumb img { width:100%; height:90px; object-fit:cover; display:block; }
-  .gal-thumb span { display:block; padding:6px 8px; font-size:11.5px; color:var(--mut); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .tl-box { display:grid; gap:12px; border-left:2px solid var(--acc); margin-left:8px; padding-left:18px; }
-  .tl-row { position:relative; background:var(--card2); border:1px solid var(--brd); border-radius:11px; padding:12px 14px; }
-  .tl-dot { position:absolute; left:-25px; top:16px; width:11px; height:11px; border-radius:50%; background:var(--acc); box-shadow:0 0 10px var(--acc); }
-  .side-ttl { font-size:14px; font-weight:800; color:var(--acc); margin-bottom:10px; text-transform:uppercase; letter-spacing:.04em; }
-  .kv { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--brd); font-size:12.8px; }
-  .kv span { color:var(--mut); } .kv b { text-align:right; color:var(--txt); }
-  .sk-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .sk-badge { display:flex; gap:8px; align-items:center; background:var(--card2); border:1px solid var(--brd); border-radius:10px; padding:8px; }
-  .sk-ic { font-size:18px; }
-  .sk-badge b { display:block; font-size:12px; color:var(--txt); }
-  .sk-badge span { display:block; font-size:10.5px; color:var(--mut); }
-  .pc-row { padding:7px 0; border-bottom:1px solid var(--brd); }
-  .pc-row span { display:block; font-size:11px; color:var(--acc); text-transform:uppercase; font-weight:700; }
-  .pc-row b { display:block; font-size:12.8px; color:var(--txt); font-weight:500; margin-top:2px; }
-  .s-link { display:block; padding:9px 11px; margin-bottom:6px; border-radius:9px; background:var(--card2); border:1px solid var(--brd); color:var(--txt); text-decoration:none; font-size:13px; font-weight:600; transition:all .2s; }
-  .s-link:hover { border-color:var(--acc); color:var(--acc); transform:translateX(3px); }
-  .ai-intro { font-size:13.5px; color:var(--mut); margin-bottom:10px; }
-  .q-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
-  .q-chip { background:var(--card2); color:var(--txt); border:1px solid var(--brd); border-radius:999px; padding:6px 11px; font-size:12px; cursor:pointer; transition:all .2s; }
-  .q-chip:hover { border-color:var(--acc); color:var(--acc); }
-  .chat-log { max-height:310px; overflow-y:auto; display:grid; gap:8px; margin-bottom:10px; }
-  .cmsg { padding:10px 12px; border-radius:11px; font-size:13.5px; line-height:1.5; white-space:pre-wrap; }
-  .cmsg.u { background:rgba(56,189,248,0.14); border:1px solid var(--brd); margin-left:36px; }
-  .cmsg.a { background:var(--card2); border:1px solid var(--brd); margin-right:20px; }
-  .chat-bar { display:flex; gap:8px; }
-  .chat-bar input, .jm-ta { width:100%; background:var(--card2); color:var(--txt); border:1px solid var(--brd); border-radius:10px; padding:11px 13px; font-size:13.5px; font-family:inherit; }
-  .jm-ta { min-height:74px; resize:vertical; }
-  .jm-out { margin-top:10px; background:var(--card2); border:1px solid var(--acc); border-radius:10px; padding:12px; font-size:13.5px; color:var(--txt); white-space:pre-wrap; }
-  #lb { display:none; position:fixed; inset:0; z-index:9999; background:rgba(2,6,23,0.92); align-items:center; justify-content:center; flex-direction:column; padding:20px; }
-  #lb img { max-width:92vw; max-height:80vh; border-radius:12px; }
-  #lb p { color:#e2e8f0; margin-top:10px; font-size:14px; }
-  .v540-reveal { opacity:1; transform:none; transition:opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
-  .smooth-on .v540-reveal.pre { opacity:0; transform:translateY(14px); }
-  @media (max-width:920px) { .steam-hdr { grid-template-columns:1fr; text-align:center; justify-items:center; } .hdr-btns { justify-content:center; } .steam-body, .layout-bento_pro-grid { grid-template-columns:1fr; } .layout-bento_pro-grid .bento-full, .layout-bento_pro-grid .bento-half { grid-column:span 1; } }
-  @media print { #bg-layer, #ai-showcase, #job-match-box, .hdr-btns { display:none !important; } body { background:#fff; color:#111; } .steam-hdr, .showcase, .side-box, .ach-card { background:#fff; border-color:#ccc; box-shadow:none; color:#111; } }
+ #bg-layer { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+ .bg-aurora::before, .bg-aurora::after { content:""; position:absolute; width:62vw; height:62vw; border-radius:50%; filter:blur(115px); opacity:0.22; animation:fl 17s ease-in-out infinite alternate; }
+ .bg-aurora::before { background:radial-gradient(circle,var(--acc),transparent 68%); top:-18vw; left:-10vw; }
+ .bg-aurora::after { background:radial-gradient(circle,var(--acc2),transparent 68%); bottom:-22vw; right:-12vw; animation-delay:-6s; }
+ .bg-mesh { background:radial-gradient(at 15% 18%,rgba(16,185,129,0.18),transparent 50%),radial-gradient(at 85% 15%,rgba(56,189,248,0.18),transparent 52%),radial-gradient(at 50% 85%,rgba(168,85,247,0.12),transparent 55%); }
+ @keyframes fl { 0%{transform:translate(0,0) scale(1);} 100%{transform:translate(7vw,4vh) scale(1.12);} }
+ .page { position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:22px 16px 60px; }
+ .steam-hdr { display:grid; grid-template-columns:132px 1fr 270px; gap:20px; align-items:center; background:var(--card); backdrop-filter:blur(14px); border:1px solid var(--brd); border-radius:18px; padding:22px; margin-bottom:20px; box-shadow:0 18px 46px rgba(0,0,0,0.28); }
+ .av-wrap { width:126px; height:126px; border-radius:16px; padding:4px; }
+ .av-wrap img, .av-fallback { width:100%; height:100%; object-fit:cover; border-radius:13px; display:flex; align-items:center; justify-content:center; background:var(--card2); font-size:38px; font-weight:800; color:var(--acc); }
+ .frame-emerald_pulse { background:linear-gradient(135deg,#10b981,#34d399,#059669); box-shadow:0 0 26px rgba(16,185,129,0.45); animation:glow 3.2s ease-in-out infinite alternate; }
+ .frame-cyber_cyan { background:linear-gradient(135deg,#38bdf8,#818cf8,#10b981); box-shadow:0 0 26px rgba(56,189,248,0.45); }
+ .frame-gold_ring { background:linear-gradient(135deg,#fbbf24,#f59e0b,#fde68a); box-shadow:0 0 26px rgba(245,158,11,0.42); }
+ .frame-clean { background:rgba(148,163,184,0.3); }
+ @keyframes glow { 0%{box-shadow:0 0 18px rgba(16,185,129,0.35);} 100%{box-shadow:0 0 32px rgba(52,211,153,0.65);} }
+ .hdr-name { margin:0; font-size:30px; letter-spacing:-0.02em; }
+ .hdr-status { display:inline-flex; align-items:center; gap:7px; margin:6px 0 8px; font-size:13px; color:var(--acc2); font-weight:700; }
+ .hdr-tag { margin:0 0 14px; font-size:14.5px; color:var(--mut); }
+ .hdr-btns { display:flex; flex-wrap:wrap; gap:8px; }
+ .btn-main { background:linear-gradient(135deg,var(--acc),var(--acc2)); color:#041a14; border:none; border-radius:10px; padding:10px 16px; font-weight:800; font-size:13.5px; cursor:pointer; text-decoration:none; display:inline-block; transition:transform .2s, box-shadow .2s; }
+ .btn-main:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(16,185,129,0.3); }
+ .btn-sub { background:var(--card2); color:var(--txt); border:1px solid var(--brd); border-radius:10px; padding:9px 14px; font-weight:600; font-size:13.5px; cursor:pointer; text-decoration:none; display:inline-block; transition:all .2s; }
+ .btn-sub:hover { border-color:var(--acc); transform:translateY(-1px); }
+ .lvl-box { background:var(--card2); border:1px solid var(--brd); border-radius:14px; padding:14px; }
+ .lvl-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+ .lvl-ring { border:2px solid var(--acc); border-radius:999px; padding:4px 12px; font-weight:800; font-size:13px; color:var(--acc); }
+ .fb-box { background:rgba(102,192,244,0.1); border:1px solid var(--brd); border-radius:10px; padding:10px; }
+ .fb-box b { display:block; font-size:13.5px; color:var(--txt); }
+ .fb-box span { font-size:12px; color:var(--mut); }
+ .vac-pill { margin-top:10px; display:inline-block; font-size:12px; padding:4px 10px; border-radius:999px; background:rgba(56,189,248,0.16); color:var(--acc); border:1px solid var(--brd); }
+ .steam-body { display:grid; grid-template-columns:1fr 330px; gap:18px; align-items:start; }
+ .layout-bento_pro-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+ .layout-bento_pro-grid .bento-full { grid-column:1 / -1; }
+ .layout-bento_pro-grid .bento-half { grid-column:span 1; }
+ .layout-classic_exec-grid { max-width:920px; margin:0 auto; display:grid; grid-template-columns:1fr; gap:16px; }
+ .showcase, .side-box { background:var(--card); backdrop-filter:blur(12px); border:1px solid var(--brd); border-radius:16px; padding:18px; margin-bottom:14px; }
+ .layout-bento_pro-grid .showcase, .layout-bento_pro-grid .side-box { margin-bottom:0; height:100%; }
+ .sc-hdr { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid var(--brd); font-size:16.5px; font-weight:800; }
+ .sc-meta { font-size:12px; color:var(--mut); font-weight:600; }
+ .ach-grid, .c-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); gap:12px; }
+ .ach-card, .case-item { background:var(--card2); border:1px solid var(--brd); border-radius:12px; padding:14px; transition:transform .24s, border-color .24s; }
+ .smooth-on .ach-card:hover, .smooth-on .case-item:hover { transform:translateY(-3px); border-color:var(--acc); }
+ .ach-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+ .ach-badge { font-size:10.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--acc); }
+ .ach-pct { font-size:11px; color:var(--acc2); font-weight:700; }
+ .ach-title { font-weight:700; font-size:15px; color:var(--txt); margin-bottom:6px; }
+ .ach-desc { font-size:13.3px; color:var(--mut); }
+ .kpi-big { font-size:24px; font-weight:900; color:var(--acc); margin-bottom:4px; }
+ .ach-bar { height:4px; border-radius:99px; background:rgba(148,163,184,0.18); margin-top:10px; overflow:hidden; }
+ .ach-bar div { height:100%; background:linear-gradient(90deg,var(--acc),var(--acc2)); }
+ .ch-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+ .ch-row { display:grid; grid-template-columns:140px 1fr 48px; gap:8px; align-items:center; font-size:12.5px; color:var(--txt); }
+ .ch-track { height:8px; border-radius:99px; background:rgba(148,163,184,0.18); overflow:hidden; }
+ .ch-fill { height:100%; border-radius:99px; background:linear-gradient(90deg,var(--acc),var(--acc2)); }
+ .sc-tabs { display:flex; gap:5px; flex-wrap:wrap; }
+ .stab { background:var(--card2); color:var(--mut); border:1px solid var(--brd); border-radius:999px; padding:4px 10px; font-size:12px; cursor:pointer; }
+ .stab.on { background:var(--acc); color:#041a14; border-color:var(--acc); font-weight:700; }
+ .case-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+ .case-item { cursor:pointer; }
+ .case-more { display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--brd); font-size:13px; color:var(--acc2); }
+ .case-item.open .case-more { display:block; }
+ .gal-hero { position:relative; border-radius:12px; overflow:hidden; cursor:pointer; border:1px solid var(--brd); }
+ .gal-hero img { width:100%; max-height:310px; object-fit:cover; display:block; transition:transform .35s; }
+ .gal-hero:hover img { transform:scale(1.03); }
+ .gal-cap { position:absolute; left:0; right:0; bottom:0; padding:10px 14px; background:linear-gradient(transparent,rgba(2,6,23,0.88)); font-size:13px; color:#f8fafc; }
+ .gal-thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px; margin-top:10px; }
+ .gal-thumb { background:var(--card2); border-radius:10px; overflow:hidden; cursor:pointer; border:1px solid var(--brd); }
+ .gal-thumb img { width:100%; height:90px; object-fit:cover; display:block; }
+ .gal-thumb span { display:block; padding:6px 8px; font-size:11.5px; color:var(--mut); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+ .tl-box { display:grid; gap:12px; border-left:2px solid var(--acc); margin-left:8px; padding-left:18px; }
+ .tl-row { position:relative; background:var(--card2); border:1px solid var(--brd); border-radius:11px; padding:12px 14px; }
+ .tl-dot { position:absolute; left:-25px; top:16px; width:11px; height:11px; border-radius:50%; background:var(--acc); box-shadow:0 0 10px var(--acc); }
+ .side-ttl { font-size:14px; font-weight:800; color:var(--acc); margin-bottom:10px; text-transform:uppercase; letter-spacing:.04em; }
+ .kv { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--brd); font-size:12.8px; }
+ .kv span { color:var(--mut); } .kv b { text-align:right; color:var(--txt); }
+ .sk-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+ .sk-badge { display:flex; gap:8px; align-items:center; background:var(--card2); border:1px solid var(--brd); border-radius:10px; padding:8px; }
+ .sk-ic { font-size:18px; }
+ .sk-badge b { display:block; font-size:12px; color:var(--txt); }
+ .sk-badge span { display:block; font-size:10.5px; color:var(--mut); }
+ .pc-row { padding:7px 0; border-bottom:1px solid var(--brd); }
+ .pc-row span { display:block; font-size:11px; color:var(--acc); text-transform:uppercase; font-weight:700; }
+ .pc-row b { display:block; font-size:12.8px; color:var(--txt); font-weight:500; margin-top:2px; }
+ .s-link { display:block; padding:9px 11px; margin-bottom:6px; border-radius:9px; background:var(--card2); border:1px solid var(--brd); color:var(--txt); text-decoration:none; font-size:13px; font-weight:600; transition:all .2s; }
+ .s-link:hover { border-color:var(--acc); color:var(--acc); transform:translateX(3px); }
+ .ai-intro { font-size:13.5px; color:var(--mut); margin-bottom:10px; }
+ .q-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+ .q-chip { background:var(--card2); color:var(--txt); border:1px solid var(--brd); border-radius:999px; padding:6px 11px; font-size:12px; cursor:pointer; transition:all .2s; }
+ .q-chip:hover { border-color:var(--acc); color:var(--acc); }
+ .chat-log { max-height:310px; overflow-y:auto; display:grid; gap:8px; margin-bottom:10px; }
+ .cmsg { padding:10px 12px; border-radius:11px; font-size:13.5px; line-height:1.5; white-space:pre-wrap; }
+ .cmsg.u { background:rgba(56,189,248,0.14); border:1px solid var(--brd); margin-left:36px; }
+ .cmsg.a { background:var(--card2); border:1px solid var(--brd); margin-right:20px; }
+ .chat-bar { display:flex; gap:8px; }
+ .chat-bar input, .jm-ta { width:100%; background:var(--card2); color:var(--txt); border:1px solid var(--brd); border-radius:10px; padding:11px 13px; font-size:13.5px; font-family:inherit; }
+ .jm-ta { min-height:74px; resize:vertical; }
+ .jm-out { margin-top:10px; background:var(--card2); border:1px solid var(--acc); border-radius:10px; padding:12px; font-size:13.5px; color:var(--txt); white-space:pre-wrap; }
+ #lb { display:none; position:fixed; inset:0; z-index:9999; background:rgba(2,6,23,0.92); align-items:center; justify-content:center; flex-direction:column; padding:20px; }
+ #lb img { max-width:92vw; max-height:80vh; border-radius:12px; }
+ #lb p { color:#e2e8f0; margin-top:10px; font-size:14px; }
+ .v540-reveal { opacity:1; transform:none; transition:opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+ .smooth-on .v540-reveal.pre { opacity:0; transform:translateY(14px); }
+ @media (max-width:920px) { .steam-hdr { grid-template-columns:1fr; text-align:center; justify-items:center; } .hdr-btns { justify-content:center; } .steam-body, .layout-bento_pro-grid { grid-template-columns:1fr; } .layout-bento_pro-grid .bento-full, .layout-bento_pro-grid .bento-half { grid-column:span 1; } }
+ @media print { #bg-layer, #ai-showcase, #job-match-box, .hdr-btns { display:none !important; } body { background:#fff; color:#111; } .steam-hdr, .showcase, .side-box, .ach-card { background:#fff; border-color:#ccc; box-shadow:none; color:#111; } }
 
-  /* === V544: 12-колоночная сетка размеров + Подсветки важных разделов + Плавающие анимации === */
-  .layout-bento_pro-grid { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
-  .layout-bento_pro-grid .w-100, .layout-bento_pro-grid .bento-full { grid-column: span 12; }
-  .layout-bento_pro-grid .w-66 { grid-column: span 8; }
-  .layout-bento_pro-grid .w-50, .layout-bento_pro-grid .bento-half { grid-column: span 6; }
-  .layout-bento_pro-grid .w-33 { grid-column: span 4; }
-  @media (max-width:920px) { .layout-bento_pro-grid .w-100, .layout-bento_pro-grid .w-66, .layout-bento_pro-grid .w-50, .layout-bento_pro-grid .w-33, .layout-bento_pro-grid .bento-full, .layout-bento_pro-grid .bento-half { grid-column: span 12 !important; } }
+ /* === V544: 12-колоночная сетка размеров + Подсветки важных разделов + Плавающие анимации === */
+ .layout-bento_pro-grid { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
+ .layout-bento_pro-grid .w-100, .layout-bento_pro-grid .bento-full { grid-column: span 12; }
+ .layout-bento_pro-grid .w-66 { grid-column: span 8; }
+ .layout-bento_pro-grid .w-50, .layout-bento_pro-grid .bento-half { grid-column: span 6; }
+ .layout-bento_pro-grid .w-33 { grid-column: span 4; }
+ @media (max-width:920px) { .layout-bento_pro-grid .w-100, .layout-bento_pro-grid .w-66, .layout-bento_pro-grid .w-50, .layout-bento_pro-grid .w-33, .layout-bento_pro-grid .bento-full, .layout-bento_pro-grid .bento-half { grid-column: span 12 !important; } }
 
-  .sz-compact { padding: 12px 14px !important; }
-  .sz-compact .sc-hdr { margin-bottom: 9px; padding-bottom: 8px; font-size: 14.5px; }
-  .sz-large { padding: 24px 22px !important; }
-  .sz-large .sc-hdr { font-size: 18.5px; }
+ .sz-compact { padding: 12px 14px !important; }
+ .sz-compact .sc-hdr { margin-bottom: 9px; padding-bottom: 8px; font-size: 14.5px; }
+ .sz-large { padding: 24px 22px !important; }
+ .sz-large .sc-hdr { font-size: 18.5px; }
 
-  .hl-gold { border: 1.5px solid rgba(251,191,36,0.62) !important; box-shadow: 0 0 28px rgba(245,158,11,0.16), inset 0 1px 0 rgba(254,243,199,0.22); position: relative; }
-  .hl-gold::after { content: "★ ВАЖНОЕ"; position: absolute; top: -10px; right: 16px; background: linear-gradient(135deg,#fbbf24,#f59e0b); color: #1f1300; font-size: 10px; font-weight: 900; padding: 2px 9px; border-radius: 999px; letter-spacing: .06em; box-shadow: 0 4px 12px rgba(245,158,11,0.35); }
-  .hl-neon { border: 1.5px solid var(--acc) !important; box-shadow: 0 0 26px rgba(56,189,248,0.22), 0 0 12px rgba(16,185,129,0.18); animation: v544NeonPulse 3.6s ease-in-out infinite alternate; }
-  .hl-glass { border-left: 4px solid var(--acc) !important; background: linear-gradient(135deg, rgba(102,192,244,0.12), var(--card)) !important; }
+ .hl-gold { border: 1.5px solid rgba(251,191,36,0.62) !important; box-shadow: 0 0 28px rgba(245,158,11,0.16), inset 0 1px 0 rgba(254,243,199,0.22); position: relative; }
+ .hl-gold::after { content: "★ ВАЖНОЕ"; position: absolute; top: -10px; right: 16px; background: linear-gradient(135deg,#fbbf24,#f59e0b); color: #1f1300; font-size: 10px; font-weight: 900; padding: 2px 9px; border-radius: 999px; letter-spacing: .06em; box-shadow: 0 4px 12px rgba(245,158,11,0.35); }
+ .hl-neon { border: 1.5px solid var(--acc) !important; box-shadow: 0 0 26px rgba(56,189,248,0.22), 0 0 12px rgba(16,185,129,0.18); animation: v544NeonPulse 3.6s ease-in-out infinite alternate; }
+ .hl-glass { border-left: 4px solid var(--acc) !important; background: linear-gradient(135deg, rgba(102,192,244,0.12), var(--card)) !important; }
 
-  @keyframes v544NeonPulse { 0% { box-shadow: 0 0 16px rgba(56,189,248,0.16); } 100% { box-shadow: 0 0 32px rgba(16,185,129,0.34); } }
-  @keyframes v544OrbDrift1 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(45px,-35px) scale(1.12); } 100% { transform: translate(-25px,28px) scale(0.96); } }
-  @keyframes v544OrbDrift2 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-50px,30px) scale(1.15); } 100% { transform: translate(30px,-22px) scale(0.95); } }
-  @keyframes v544CardFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+ @keyframes v544NeonPulse { 0% { box-shadow: 0 0 16px rgba(56,189,248,0.16); } 100% { box-shadow: 0 0 32px rgba(16,185,129,0.34); } }
+ @keyframes v544OrbDrift1 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(45px,-35px) scale(1.12); } 100% { transform: translate(-25px,28px) scale(0.96); } }
+ @keyframes v544OrbDrift2 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-50px,30px) scale(1.15); } 100% { transform: translate(30px,-22px) scale(0.95); } }
+ @keyframes v544CardFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
 
-  .v544-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-  .v544-orb { position: absolute; border-radius: 50%; filter: blur(65px); opacity: 0.22; }
-  .v544-orb.o1 { width: 260px; height: 260px; background: var(--acc); top: 14%; left: 6%; animation: v544OrbDrift1 14s ease-in-out infinite; }
-  .v544-orb.o2 { width: 310px; height: 310px; background: var(--acc2); top: 58%; right: 6%; animation: v544OrbDrift2 18s ease-in-out infinite; }
-  .v544-orb.o3 { width: 200px; height: 200px; background: #a855f7; bottom: 8%; left: 38%; animation: v544OrbDrift1 20s ease-in-out infinite reverse; }
+ .v544-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+ .v544-orb { position: absolute; border-radius: 50%; filter: blur(65px); opacity: 0.22; }
+ .v544-orb.o1 { width: 260px; height: 260px; background: var(--acc); top: 14%; left: 6%; animation: v544OrbDrift1 14s ease-in-out infinite; }
+ .v544-orb.o2 { width: 310px; height: 310px; background: var(--acc2); top: 58%; right: 6%; animation: v544OrbDrift2 18s ease-in-out infinite; }
+ .v544-orb.o3 { width: 200px; height: 200px; background: #a855f7; bottom: 8%; left: 38%; animation: v544OrbDrift1 20s ease-in-out infinite reverse; }
 
-  body.fx-orbs_and_cards .hl-gold, body.fx-orbs_and_cards .hl-neon { animation: v544CardFloat 5.2s ease-in-out infinite; }
-  body.fx-cyber_pulse .showcase:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(0,0,0,0.35), 0 0 22px rgba(102,192,244,0.2); }
+ body.fx-orbs_and_cards .hl-gold, body.fx-orbs_and_cards .hl-neon { animation: v544CardFloat 5.2s ease-in-out infinite; }
+ body.fx-cyber_pulse .showcase:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(0,0,0,0.35), 0 0 22px rgba(102,192,244,0.2); }
 
 
-  /* V552 Liquid Glass (Apple VisionOS / Linear specular glass) */
-  body.glass-liquid_glass .showcase,
-  body.glass-liquid_glass .hero-card,
-  body.glass-liquid_glass .side-card,
-  body.glass-liquid_glass .ach-card,
-  body.glass-liquid_glass .case-card {
-    background: linear-gradient(135deg, color-mix(in srgb, var(--card) 72%, rgba(255,255,255,0.10)), color-mix(in srgb, var(--card) 58%, rgba(255,255,255,0.02))) !important;
-    backdrop-filter: blur(22px) saturate(185%) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
-    border: 1px solid rgba(255,255,255,0.16) !important;
-    box-shadow: 0 18px 42px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.24), inset 0 -1px 0 rgba(255,255,255,0.05) !important;
-    position: relative;
-    transition: transform .26s cubic-bezier(.22,1,.36,1), box-shadow .26s ease, border-color .26s ease !important;
-  }
-  body.glass-liquid_glass .showcase::after,
-  body.glass-liquid_glass .hero-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(380px circle at var(--cx, 50%) var(--cy, 0%), rgba(255,255,255,0.13), transparent 58%);
-    opacity: 0;
-    transition: opacity .25s ease;
-  }
-  body.glass-liquid_glass .showcase:hover::after,
-  body.glass-liquid_glass .hero-card:hover::after { opacity: 1; }
-  body.glass-liquid_glass .showcase:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--acc) 48%, rgba(255,255,255,0.28)) !important; }
+ /* V552 Liquid Glass (Apple VisionOS / Linear specular glass) */
+ body.glass-liquid_glass .showcase,
+ body.glass-liquid_glass .hero-card,
+ body.glass-liquid_glass .side-card,
+ body.glass-liquid_glass .ach-card,
+ body.glass-liquid_glass .case-card {
+ background: linear-gradient(135deg, color-mix(in srgb, var(--card) 72%, rgba(255,255,255,0.10)), color-mix(in srgb, var(--card) 58%, rgba(255,255,255,0.02))) !important;
+ backdrop-filter: blur(22px) saturate(185%) !important;
+ -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+ border: 1px solid rgba(255,255,255,0.16) !important;
+ box-shadow: 0 18px 42px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.24), inset 0 -1px 0 rgba(255,255,255,0.05) !important;
+ position: relative;
+ transition: transform .26s cubic-bezier(.22,1,.36,1), box-shadow .26s ease, border-color .26s ease !important;
+ }
+ body.glass-liquid_glass .showcase::after,
+ body.glass-liquid_glass .hero-card::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ border-radius: inherit;
+ pointer-events: none;
+ background: radial-gradient(380px circle at var(--cx, 50%) var(--cy, 0%), rgba(255,255,255,0.13), transparent 58%);
+ opacity: 0;
+ transition: opacity .25s ease;
+ }
+ body.glass-liquid_glass .showcase:hover::after,
+ body.glass-liquid_glass .hero-card:hover::after { opacity: 1; }
+ body.glass-liquid_glass .showcase:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--acc) 48%, rgba(255,255,255,0.28)) !important; }
 
-  /* Кастомные рамки и живые подписи-бейджи (как ★ ВАЖНОЕ, но с любым текстом и цветом) */
-  .hl-emerald { border: 1.5px solid #10b981 !important; box-shadow: 0 0 26px rgba(16,185,129,0.22), inset 0 1px 0 rgba(52,211,153,0.3) !important; }
-  .hl-ruby    { border: 1.5px solid #f43f5e !important; box-shadow: 0 0 26px rgba(244,63,94,0.22), inset 0 1px 0 rgba(251,113,133,0.3) !important; }
-  .hl-liquid  {
-    border: 1.5px solid transparent !important;
-    background-image: linear-gradient(135deg, color-mix(in srgb, var(--card) 82%, transparent), color-mix(in srgb, var(--card) 68%, transparent)), linear-gradient(125deg, var(--acc), var(--acc2), #a855f7, var(--acc)) !important;
-    background-origin: border-box !important;
-    background-clip: padding-box, border-box !important;
-    box-shadow: 0 12px 34px rgba(56,189,248,0.18) !important;
-  }
-  .custom-badge-pill {
-    position: absolute;
-    top: -11px;
-    right: 16px;
-    z-index: 4;
-    padding: 3px 11px;
-    border-radius: 999px;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: .05em;
-    text-transform: uppercase;
-    color: #0b1120;
-    background: linear-gradient(90deg, var(--acc), var(--acc2));
-    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-    pointer-events: none;
-  }
-  .hl-gold > .custom-badge-pill { background: linear-gradient(90deg, #f59e0b, #fde047); color: #1c1917; }
-  .hl-ruby > .custom-badge-pill { background: linear-gradient(90deg, #f43f5e, #fb7185); color: #fff; }
-  .hl-emerald > .custom-badge-pill { background: linear-gradient(90deg, #10b981, #34d399); color: #022c22; }
-  .hl-neon > .custom-badge-pill { background: linear-gradient(90deg, #a855f7, #38bdf8); color: #fff; }
-  .hl-liquid > .custom-badge-pill { background: linear-gradient(90deg, #38bdf8, #a855f7, #10b981); color: #fff; }
-  .sc-wide { padding: 28px !important; }
+ /* Кастомные рамки и живые подписи-бейджи (как ★ ВАЖНОЕ, но с любым текстом и цветом) */
+ .hl-emerald { border: 1.5px solid #10b981 !important; box-shadow: 0 0 26px rgba(16,185,129,0.22), inset 0 1px 0 rgba(52,211,153,0.3) !important; }
+ .hl-ruby { border: 1.5px solid #f43f5e !important; box-shadow: 0 0 26px rgba(244,63,94,0.22), inset 0 1px 0 rgba(251,113,133,0.3) !important; }
+ .hl-liquid {
+ border: 1.5px solid transparent !important;
+ background-image: linear-gradient(135deg, color-mix(in srgb, var(--card) 82%, transparent), color-mix(in srgb, var(--card) 68%, transparent)), linear-gradient(125deg, var(--acc), var(--acc2), #a855f7, var(--acc)) !important;
+ background-origin: border-box !important;
+ background-clip: padding-box, border-box !important;
+ box-shadow: 0 12px 34px rgba(56,189,248,0.18) !important;
+ }
+ .custom-badge-pill {
+ position: absolute;
+ top: -11px;
+ right: 16px;
+ z-index: 4;
+ padding: 3px 11px;
+ border-radius: 999px;
+ font-size: 10.5px;
+ font-weight: 800;
+ letter-spacing: .05em;
+ text-transform: uppercase;
+ color: #0b1120;
+ background: linear-gradient(90deg, var(--acc), var(--acc2));
+ box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+ pointer-events: none;
+ }
+ .hl-gold > .custom-badge-pill { background: linear-gradient(90deg, #f59e0b, #fde047); color: #1c1917; }
+ .hl-ruby > .custom-badge-pill { background: linear-gradient(90deg, #f43f5e, #fb7185); color: #fff; }
+ .hl-emerald > .custom-badge-pill { background: linear-gradient(90deg, #10b981, #34d399); color: #022c22; }
+ .hl-neon > .custom-badge-pill { background: linear-gradient(90deg, #a855f7, #38bdf8); color: #fff; }
+ .hl-liquid > .custom-badge-pill { background: linear-gradient(90deg, #38bdf8, #a855f7, #10b981); color: #fff; }
+ .sc-wide { padding: 28px !important; }
 
 body, body.theme-steam_navy, body.theme-emerald_dark, body.theme-cyber_violet, body.theme-light_exec { --bg:#0b0f13 !important; --card:#131a22 !important; --card2:color-mix(in srgb, #131a22 78%, #0b0f13) !important; --acc:#10b981 !important; --acc2:#38bdf8 !important; --txt:#f1f5f9 !important; --mut:#94a3b8 !important; --brd:color-mix(in srgb, #10b981 28%, transparent) !important; }
-  body::before { content:''; position:fixed; inset:0; z-index:0; pointer-events:none; background-image:linear-gradient(rgba(148,163,184,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.045) 1px, transparent 1px); background-size:44px 44px; mask-image:radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 100%); }
-  #v547-spot { position:fixed; inset:0; z-index:1; pointer-events:none; background:radial-gradient(520px circle at var(--mx,50%) var(--my,20%), rgba(102,192,244,0.085), transparent 65%); }
+ body::before { content:''; position:fixed; inset:0; z-index:0; pointer-events:none; background-image:linear-gradient(rgba(148,163,184,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.045) 1px, transparent 1px); background-size:44px 44px; mask-image:radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 100%); }
+ #v547-spot { position:fixed; inset:0; z-index:1; pointer-events:none; background:radial-gradient(520px circle at var(--mx,50%) var(--my,20%), rgba(102,192,244,0.085), transparent 65%); }
 </style>
 <style id='v693-bento-right-css'>.v660-bento-wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start;}.v660-bento-side{position:sticky;top:20px;display:flex;flex-direction:column;gap:14px;}.v660-bento-side .card,.v660-bento-side .v542-card,.v660-bento-side section{border:1px solid rgba(56,189,248,.28);box-shadow:0 10px 28px rgba(2,6,23,.35);}@media(max-width:1040px){.v660-bento-wrap{grid-template-columns:1fr;}.v660-bento-side{position:static;}}</style>
 <meta name="theme-color" content="#0b1120">
@@ -492,138 +503,236 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
   else bootFx();
 })();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Тимур Ефремов","jobTitle":"Team Lead, IT-операции, QA и автоматизация процессов на Python","address":{"@type":"PostalAddress","addressLocality":"Ставрополь","addressCountry":"RU"},"sameAs":["https://t.me/wos52"],"email":"mailto:hotline.21@yahoo.com","knowsAbout":["Python","REST API","Playwright","QA","IT Operations","AI Automation"]}</script></head>
-<body class="theme-emerald_dark layout-bento_pro smooth-on fx-orbs_and_cards">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Тимур Ефремов","jobTitle":"Team Lead, IT-операции, QA и автоматизация процессов на Python","address":{"@type":"PostalAddress","addressLocality":"Ставрополь","addressCountry":"RU"},"sameAs":["https://t.me/wos52"],"email":"mailto:hotline.21@yahoo.com","knowsAbout":["Python","REST API","Playwright","QA","IT Operations","AI Automation"]}</script>
+<style id="v834-gap-fix-css">
 
-<div id="v769-cdn-bar" style="position:sticky;top:0;z-index:9999;padding:7px 14px;background:rgba(15,23,42,.96);border-bottom:1px solid rgba(56,189,248,.4);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;font:600 12.5px Segoe UI,system-ui,sans-serif;color:#e2e8f0;">
-  <span>⚡ Стабильная CDN-версия портфолио (работает всегда — с VPN и без VPN)</span>
-  <a href="https://t.me/wos52" target="_blank" style="padding:3px 9px;border-radius:7px;background:#0284c7;color:#fff;text-decoration:none;">✉️ Telegram @wos52</a>
-  <a href="https://t.me/jantimbot" target="_blank" style="padding:3px 9px;border-radius:7px;background:#6d28d9;color:#fff;text-decoration:none;">🤖 Бот Январь</a>
-  <a href="./index.html" style="padding:3px 9px;border-radius:7px;border:1px solid rgba(56,189,248,.45);color:#7dd3fc;text-decoration:none;">🔄 Живая версия</a>
-</div>
+  .v540-reveal, .side-box.v540-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  .layout-bento_pro-grid {
+    align-items: start !important;
+  }
+  .layout-bento_pro-grid > [data-tile-id] {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .steam-right:empty,
+  .steam-right > *:empty {
+    display: none !important;
+  }
+  @media (max-width: 980px) {
+    .steam-layout,
+    .steam-main,
+    .steam-right {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 14px !important;
+      min-height: 0 !important;
+      height: auto !important;
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+    .steam-right > section,
+    .steam-right > div {
+      min-height: 0 !important;
+      height: auto !important;
+      margin-top: 0 !important;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .steam-right > *:not(#sec-quick-links):not([data-tile-id="quick_links"]) {
+      min-height: 0 !important;
+    }
+    .steam-right [style*="visibility: hidden"],
+    .steam-right [style*="visibility:hidden"],
+    .steam-right .v540-card:empty,
+    .steam-right .hl-glass:empty {
+      display: none !important;
+    }
+  }
+
+</style>
+
+<script id="v835-mob-collapse">
+(function(){
+  function compactRight(){
+    if (window.innerWidth > 980) return;
+    document.querySelectorAll('.steam-right > *').forEach(function(el){
+      if (el.id === 'sec-quick-links' || el.querySelector('[data-tile-id="quick_links"]')) return;
+      var txt = (el.innerText || '').trim();
+      var hasMedia = el.querySelector('img,svg,canvas,iframe,input,button,a');
+      if (!txt && !hasMedia) el.style.setProperty('display', 'none', 'important');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', compactRight);
+  else compactRight();
+  setTimeout(compactRight, 600);
+  window.addEventListener('resize', compactRight);
+})();
+</script>
 
 
+
+<style id="v841-header-nav-css">
+  /* Фикс обрезки правой карточки «Кратко о кандидате» в шапке */
+  .steam-hdr {
+    grid-template-columns: 132px minmax(0, 1fr) minmax(300px, 345px) !important;
+    gap: 18px !important;
+  }
+  .steam-hdr > *, .steam-hdr .mini-card, .steam-hdr .kv, .steam-hdr .kv-row {
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  .steam-hdr .kv-v, .steam-hdr td, .steam-hdr span {
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+  @media (max-width: 1080px) {
+    .steam-hdr {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  /* Режим скрытия плавающих навигационных кнопок сайта (управляется тумблером в админке) */
+  body.v841-hide-nav #v540-dock,
+  body.v841-hide-nav .v540-dock,
+  body.v841-hide-nav #jules-style-btn,
+  body.v841-hide-nav [id*="jules"],
+  body.v841-hide-nav [id*="ai-pult"],
+  body.v841-hide-nav [id*="pult-fab"],
+  body.v841-hide-nav .v650-top-nav,
+  body.v841-hide-nav .top-quick-bar,
+  body.v841-hide-nav .floating-nav-pill {
+    display: none !important;
+  }
+</style>
+
+</head>
+<body class="v841-hide-nav theme-emerald_dark layout-bento_pro smooth-on fx-orbs_and_cards">
 <div id="bg-layer" class=""><canvas id="v540-cv" data-mode="particles" style="width:100%;height:100%;display:block;"></canvas></div><div class="v544-orbs"><div class="v544-orb o1"></div><div class="v544-orb o2"></div><div class="v544-orb o3"></div></div><div id="v547-spot"></div>
 <div class="page">
-  <header class="steam-hdr" style="background-image:linear-gradient(120deg,rgba(8,14,20,0.84),rgba(12,24,34,0.78)),url('/media/banner_nb_1796132144_51300b.svg');background-size:cover;background-position:center;">
-    <div class="av-wrap frame-emerald_pulse"><img src="/media/avatar_1795549930_6ce2ae_909413127.jpg" class="avatar-img" alt="Тимур Ефремов"/></div>
-    <div>
-      <h1 class="hdr-name">Тимур Ефремов</h1>
-      <div class="hdr-status">● Свободен (уже уволился) - активно ищу стабильную удалённую работу (МСК, выход 1-2 дня)</div>
-      <p class="hdr-tag">Team Lead, IT-операции, контроль качества (ОКК/QA), аналитика и автоматизация процессов на Python + API + ИИ</p>
-      <div class="hdr-btns">
-        <a class="btn-main" href="https://t.me/wos52" target="_blank">Написать в Telegram (@wos52)</a>
-        <button class="btn-sub" onclick="document.getElementById('ai-showcase')?.scrollIntoView({behavior:'smooth'})">🤖 Спросить «Января»</button>
-        <a class="btn-sub" href="https://hh.ru/resume/29465173ff10fde4210039ed1f55664f334c36" target="_blank">Резюме на HH.ru</a>
-        <a class="btn-sub" href="mailto:hotline.21@yahoo.com">hotline.21@yahoo.com</a>
-      </div>
-      
-    </div>
-    <div class="lvl-box">
-      <div class="lvl-row"><span style="font-size:11.5px;color:var(--mut);font-weight:700;letter-spacing:.04em;">КЛЮЧЕВОЙ ПРОФИЛЬ</span><span class="lvl-ring" style="font-size:11.5px;">100% REMOTE · МСК</span></div>
-      <div class="fb-box"><b>🏅 ТОП 1-2 отдела · 0 ошибок QA</b><span>Крупный IT-стартап (~300 чел., NDA)</span></div>
-    </div>
-  </header>
-  <main><style id='v697-flex-grid-css'>.bento-with-side-v660{display:grid !important;grid-template-columns:minmax(0,1fr) 350px !important;gap:18px !important;align-items:start !important;}.bento-with-side-v660 > .steam-right{position:sticky;top:18px;display:flex;flex-direction:column;gap:14px;min-width:0;}.bento-with-side-v660 > .steam-right > *{width:100% !important;max-width:100% !important;margin:0 !important;box-sizing:border-box;}@media(max-width:1060px){.bento-with-side-v660{grid-template-columns:1fr !important;}.bento-with-side-v660 > .steam-right{position:static;}}</style><div class="steam-body bento-with-side-v660"><div class="layout-bento_pro-grid"><section class="showcase v540-reveal hl-neon  tile-sid-ai_assistant w-100" id="ai-showcase" data-v697-id="ai_assistant" data-tile-id="ai_assistant"><div class="sc-hdr"><span>🤖 ИИ-помощник «Январь»</span><span class="sc-meta">От 3-го лица · Знает опыт и NDA</span></div><div class="ai-intro">Я личный ИИ-помощник «Январь» Ефремова. Задайте любой вопрос по опыту, масштабу компании, инструментам или условиям - помогу понять кандидата без лишнего созвона.</div><div class="q-row"><button class="q-chip" onclick="askPreset(this.textContent)">Чем Тимур усилит команду в первые 2 недели?</button><button class="q-chip" onclick="askPreset(this.textContent)">Как он создаёт ботов и автоматизации?</button><button class="q-chip" onclick="askPreset(this.textContent)">Какой масштаб прошлого проекта и рекомендации?</button><button class="q-chip" onclick="askPreset(this.textContent)">График, формат и ограничения по задачам?</button></div><div class="chat-log" id="chat_log"></div><div class="chat-bar"><input id="chat_inp" type="text" placeholder="Спросите про Тимура..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn-main" onclick="sendChat()">Спросить</button></div></section><section class="showcase v540-reveal hl-gold sz-large  tile-sid-achievements w-100" data-v697-id="achievements" data-tile-id="achievements"><span class="custom-badge-pill">★ ВАЖНОЕ</span><div class="sc-hdr"><span>🏆 Витрина достижений</span><span class="sc-meta">6 открыто</span></div><div class="ach-grid"><div class="ach-card v540-reveal"><div class="ach-top"><span class="ach-badge">ТОП 1-2 · 0 ОШИБОК QA</span><span class="ach-pct">98%</span></div><div class="ach-title">Быстрый рост в крупном IT-стартапе (~300 сотрудников)</div><div class="ach-desc">Стартовал модератором (~6 мес., стабильно 1-2 места недели и месяца) и последовательно вырос до старшего специалиста, аналитика, Feature Owner и Team Lead смены (~15 чел.). Из-за высокой личной эффективности вопрос о сокращении даже не стоял.</div><div class="ach-bar"><div style="width:98%"></div></div></div><div class="ach-card v540-reveal"><div class="ach-top"><span class="ach-badge">АВТОМАТИЗАЦИЯ · 6 МЕСЯЦЕВ</span><span class="ach-pct">96%</span></div><div class="ach-title">Боты и рабочие инструменты на скриптах + API + ИИ</div><div class="ach-desc">Последние полгода плотно переводил рутину отдела на систему Python-скриптов, API-связок и ИИ-инструментов (Claude, Gemini, GPT), кратно сократив ручной труд команды.</div><div class="ach-bar"><div style="width:96%"></div></div></div><div class="ach-card v540-reveal"><div class="ach-top"><span class="ach-badge">ПРОЦЕССЫ И BUS FACTOR</span><span class="ach-pct">94%</span></div><div class="ach-title">Нормирование отдела на 40 человек и База знаний с нуля</div><div class="ach-desc">Оцифровал реальные пределы выработки команды, задокументировал аналитические таблицы и инструкции передачи дел - умел подменить любой участок отдела и устранил Bus Factor.</div><div class="ach-bar"><div style="width:94%"></div></div></div><div class="ach-card v540-reveal"><div class="ach-top"><span class="ach-badge">FEATURE OWNER</span><span class="ach-pct">92%</span></div><div class="ach-title">100% доведённых до релиза технических заданий</div><div class="ach-desc">Ставил понятные ТЗ другим сотрудникам и смежным командам разработки: все задания успешно внедрялись и измеримо улучшали пользовательский опыт.</div><div class="ach-bar"><div style="width:92%"></div></div></div><div class="ach-card v540-reveal"><div class="ach-top"><span class="ach-badge">МЕДИА · 4 ГОДА</span><span class="ach-pct">90%</span></div><div class="ach-title">Шеф-редактор регионального радио</div><div class="ach-desc">Написание и редактура текстов, строгий фактчекинг, координация авторов и выпуск материалов в жёсткие дедлайны.</div><div class="ach-bar"><div style="width:90%"></div></div></div><div class="ach-card v540-reveal"><div class="ach-top"><span class="ach-badge">ОБРАЗОВАНИЕ</span><span class="ach-pct">88%</span></div><div class="ach-title">Высшее юридическое (2026) + СПО (2021)</div><div class="ach-desc">Полностью завершённое образование (не студент), английский B1 (рабочая документация и базовая переписка), выход на задачи за 1-2 рабочих дня.</div><div class="ach-bar"><div style="width:88%"></div></div></div></div></section><section class="showcase v540-reveal hl-glass  tile-sid-timeline w-50" data-v697-id="timeline" data-tile-id="timeline"><span class="custom-badge-pill">💼 3+ ГОДА В IT</span><div class="sc-hdr"><span>💼 Дорожная карта опыта и работы (NDA)</span><span class="sc-meta">Модератор -> Team Lead -> Автоматизация</span></div><div class="tl-box"><div class="tl-row"><div class="tl-dot"></div><div><div class="ach-badge">4 года · Медиа и редакция</div><div class="ach-title" style="margin:3px 0;">Шеф-редактор регионального радио</div><div class="ach-desc">Написание и редактура материалов, строгий фактчекинг, координация авторов и выпуск эфиров в дедлайны.</div></div></div><div class="tl-row"><div class="tl-dot"></div><div><div class="ach-badge">Старт в IT (~6 мес.)</div><div class="ach-title" style="margin:3px 0;">Модератор контента · Крупный IT-стартап (~300 чел., NDA)</div><div class="ach-desc">Стабильно ТОП 1-2 отдела по скорости недели и месяца при 0 ошибок по проверкам качества (QA/ОКК).</div></div></div><div class="tl-row"><div class="tl-dot"></div><div><div class="ach-badge">Системный рост</div><div class="ach-title" style="margin:3px 0;">Старший специалист, аналитик и тренер онбординга</div><div class="ach-desc">Создал с нуля Базу знаний, регламенты и документацию аналитических таблиц. Закрывал любой участок отдела, устранив Bus Factor.</div></div></div><div class="tl-row"><div class="tl-dot"></div><div><div class="ach-badge">Управление и продукт</div><div class="ach-title" style="margin:3px 0;">Team Lead смены (~15 чел.) и Feature Owner</div><div class="ach-desc">Провёл нормирование выработки отдела до 40 человек. 100% поставленных смежным командам ТЗ доведены до релиза. Вопрос о сокращении не стоял.</div></div></div><div class="tl-row"><div class="tl-dot"></div><div><div class="ach-badge">Последние 6 месяцев</div><div class="ach-title" style="margin:3px 0;">Внутренняя автоматизация операций (Python + API + ИИ)</div><div class="ach-desc">Переводил рутину отдела на систему скриптов, API-связок и ИИ-инструментов (Claude, Gemini, GPT), кратно сократив ручной труд.</div></div></div></div></section><section class="showcase v540-reveal  tile-sid-education w-50" data-v697-id="education" data-tile-id="education"><span class="custom-badge-pill">🎓 ДИПЛОМ 2026</span><div class="sc-hdr"><span>🎓 Дорожная карта обучения и развития</span><span class="sc-meta">СПО 2021 · Высшее 2026 · English B1 · IT-стек</span></div><div class="tl-box" style="border-left-color:var(--acc2);"><div class="tl-row"><div class="tl-dot" style="background:var(--acc2);box-shadow:0 0 10px var(--acc2);"></div><div><div class="ach-badge" style="color:var(--acc2);">2021 · База</div><div class="ach-title" style="margin:3px 0;">Среднее профессиональное образование (СПО)</div><div class="ach-desc">Завершённое базовое профессиональное образование и старт системной практической работы.</div></div></div><div class="tl-row"><div class="tl-dot" style="background:var(--acc2);box-shadow:0 0 10px var(--acc2);"></div><div><div class="ach-badge" style="color:var(--acc2);">2026 · Диплом</div><div class="ach-title" style="margin:3px 0;">Высшее юридическое образование (окончено)</div><div class="ach-desc">Полностью завершённое высшее образование (не студент). Сильная база по работе с регламентами, договорами, SLA и защитой данных (NDA).</div></div></div><div class="tl-row"><div class="tl-dot" style="background:var(--acc2);box-shadow:0 0 10px var(--acc2);"></div><div><div class="ach-badge" style="color:var(--acc2);">Языки · B1</div><div class="ach-title" style="margin:3px 0;">Английский язык (Intermediate, B1)</div><div class="ach-desc">Свободное чтение технической документации, интерфейсов админ-панелей, логов и деловая рабочая переписка.</div></div></div><div class="tl-row"><div class="tl-dot" style="background:var(--acc2);box-shadow:0 0 10px var(--acc2);"></div><div><div class="ach-badge" style="color:var(--acc2);">2024-2026 · Прикладной IT-стек</div><div class="ach-title" style="margin:3px 0;">Самостоятельная практика: Python, API, SQL, DataLens, ИИ</div><div class="ach-desc">Построение автономных систем на Python + Playwright + REST API + LLM, сводных таблиц Google Sheets/Excel и операционных дашбордов.</div></div></div></div></section><section class="showcase v540-reveal hl-glass  tile-sid-custom_kpi_v544 w-100" data-v697-id="custom_kpi_v544" data-tile-id="custom_kpi_v544"><div class="sc-hdr"><span>📌 Резюме в цифрах за 10 секунд</span><span class="sc-meta">КЛЮЧЕВЫЕ ФАКТЫ</span></div><div class="ch-grid"><div class="ach-card"><div class="kpi-big">~300 чел.</div><div class="ach-desc">Масштаб IT-стартапа (NDA)</div></div><div class="ach-card"><div class="kpi-big">ТОП 1-2</div><div class="ach-desc">Личная скорость при 0 ошибок QA</div></div><div class="ach-card"><div class="kpi-big">15 / 40</div><div class="ach-desc">Смена ~15 чел., нормирование 40 чел.</div></div><div class="ach-card"><div class="kpi-big">6 мес.</div><div class="ach-desc">Боты на Python + API + ИИ</div></div><div class="ach-card"><div class="kpi-big">1-2 дня</div><div class="ach-desc">Готовность выйти на задачи</div></div><div class="ach-card"><div class="kpi-big">аалдалалалала</div><div class="ach-desc"></div></div></div></section><section class="showcase v540-reveal  tile-sid-custom_hobby_1 w-100" data-v697-id="custom_hobby_1" data-tile-id="custom_hobby_1"><div class="sc-hdr"><span>🎮 Вне работы и пет-проекты</span><span class="sc-meta">ХОББИ И ИНТЕРЕСЫ</span></div><div class="c-cards"><div class="ach-card"><div class="ach-desc" style="color:var(--txt);">Прикладная ИИ-автоматизация и вайбкодинг (Python-скрипты, боты, веб-панели)</div></div><div class="ach-card"><div class="ach-desc" style="color:var(--txt);">Видеоигры и системный геймдизайн</div></div><div class="ach-card"><div class="ach-desc" style="color:var(--txt);">Покер (аналитика вероятностей, дисциплина и решения на дистанции)</div></div><div class="ach-card"><div class="ach-desc" style="color:var(--txt);">печтать</div></div></div></section><section class="showcase v540-reveal hl-glass  tile-sid-references w-100" style="border-color:rgba(56,189,248,0.34);" data-v697-id="references" data-tile-id="references"><div class="sc-hdr"><span>🤝 Подход к работе и рекомендации (NDA)</span><span class="sc-meta" style="color:var(--acc);">Контакт руководителя IT-отдела - по запросу</span></div><div class="ach-desc" style="font-size:14px;color:var(--txt);">Открыт к разбору внутренних процессов, наведению порядка в рутине и быстрому освоению новых систем - настроен приносить измеримую пользу компании. Название и закрытые данные прошлого работодателя (крупный IT-стартап ~300 сотрудников) защищены NDA, однако при необходимости могу передать прямой контакт руководителя IT-отдела для рекомендаций.</div></section></div><aside class="steam-right"><div class="side-box v540-reveal bento-half" data-v697-id="status_card" style="grid-column:1/-1;width:100%;box-sizing:border-box"><div class="side-ttl">⚡ Готовность и условия</div><div class="kv"><span>Статус</span><b style="color:#34d399;">Свободен (выход 1-2 дня)</b></div><div class="kv"><span>Формат</span><b>100% удалённо (МСК)</b></div><div class="kv"><span>График</span><b>5/2, 2/2, гибкий (без ночных)</b></div><div class="kv"><span>Оформление</span><b>ТК РФ / ГПХ / Самозанятый</b></div><div class="kv"><span>Исключено</span><b>Звонки, продажи, офис</b></div></div><div class="side-box v540-reveal bento-half" data-v697-id="pc_specs" style="grid-column:1/-1;width:100%;box-sizing:border-box"><div class="side-ttl">💻 Рабочее место и характеристики ПК</div><div class="pc-row"><span>Процессор</span><b>AMD Ryzen 7 5700X (8 ядер / 16 потоков)</b></div><div class="pc-row"><span>Оперативная память</span><b>48 ГБ RAM - без тормозов при десятках вкладок, CRM и AI</b></div><div class="pc-row"><span>Видеокарта</span><b>NVIDIA GeForce RTX 4060 (ускорение AI и графики)</b></div><div class="pc-row"><span>Интернет и связь</span><b>Стабильный проводной высокоскоростной интернет + резерв, чистый микрофон</b></div><div class="pc-row"><span>Формат и среда</span><b>100% удалённо (г. Ставрополь, МСК), тихая рабочая обстановка</b></div><div class="pc-row"><span>График и выход</span><b>5/2, 2/2 или гибкий - быстрый выход на задачи</b></div></div><section id="sec-quick-links" class="showcase v540-reveal w-100 tile-sid-quick_links" data-v697-id="quick_links" style="grid-column:1/-1;width:100%;box-sizing:border-box" data-tile-id="quick_links"><div class="sc-hdr"><span>🔗 Связь и профили</span><span class="sc-meta">Прямые контакты</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;"><a class="s-link" href="https://t.me/wos52" target="_blank">✈️ Telegram (@wos52)</a><a class="s-link" href="https://hh.ru/resume/29465173ff10fde4210039ed1f55664f334c36" target="_blank">📄 Резюме на HH.ru</a><a class="s-link" href="mailto:hotline.21@yahoo.com">📧 hotline.21@yahoo.com</a><a class="s-link" href="javascript:window.print()">🖨️ Сохранить страницу в PDF</a></div></section><div class="side-box v540-reveal bento-half" data-v697-id="skill_badges" style="grid-column:1/-1;width:100%;box-sizing:border-box"><div class="side-ttl">🎖️ Значки и стек (8)</div><div class="sk-grid"><div class="sk-badge"><span class="sk-ic">🐍</span><div><b>Python + API</b><span>Скрипты и боты</span></div></div><div class="sk-badge"><span class="sk-ic">🤖</span><div><b>ИИ / LLM</b><span>Claude, Gemini, GPT</span></div></div><div class="sk-badge"><span class="sk-ic">📊</span><div><b>Таблицы / SQL</b><span>Excel, DataLens</span></div></div><div class="sk-badge"><span class="sk-ic">👥</span><div><b>Team Lead</b><span>Смена ~15 чел.</span></div></div><div class="sk-badge"><span class="sk-ic">🛡️</span><div><b>ОКК / QA</b><span>0 ошибок качества</span></div></div><div class="sk-badge"><span class="sk-ic">⚖️</span><div><b>Юрист 2026</b><span>Высшее + СПО 2021</span></div></div><div class="sk-badge"><span class="sk-ic">🌐</span><div><b>English B1</b><span>Документация / чат</span></div></div><div class="sk-badge"><span class="sk-ic">📝</span><div><b>Редактура</b><span>4 года шеф-редактор</span></div></div></div></div></aside></div></main>
+ <header class="steam-hdr" style="background-image:linear-gradient(120deg,rgba(8,14,20,0.84),rgba(12,24,34,0.78)),url('/media/banner_nb_1796132144_51300b.svg');background-size:cover;background-position:center;">
+ <div class="av-wrap frame-emerald_pulse"><img src="/media/avatar_1795549930_6ce2ae_909413127.jpg" class="avatar-img" alt="Тимур Ефремов"/></div>
+ <div>
+ <h1 class="hdr-name">Тимур Ефремов</h1>
+ <div class="hdr-status">● Свободен (уже уволился) - активно ищу стабильную удалённую работу (МСК, выход 1-2 дня)</div>
+ <p class="hdr-tag">Team Lead, IT-операции, контроль качества (ОКК/QA), аналитика и автоматизация процессов на Python + API + ИИ</p>
+ <div class="hdr-btns">
+ <a class="btn-main" href="https://t.me/wos52" target="_blank">Написать в Telegram (@wos52)</a>
+ <button class="btn-sub" onclick="document.getElementById('ai-showcase')?.scrollIntoView({behavior:'smooth'})">🤖 Спросить «Января»</button>
+ <a class="btn-sub" href="https://hh.ru/resume/29465173ff10fde4210039ed1f55664f334c36" target="_blank">Резюме на HH.ru</a>
+ <a class="btn-sub" href="mailto:hotline.21@yahoo.com">hotline.21@yahoo.com</a>
+ </div>
+ 
+ </div>
+ <div class="lvl-box">
+ <div class="lvl-row"><span style="font-size:11.5px;color:var(--mut);font-weight:700;letter-spacing:.04em;">КЛЮЧЕВОЙ ПРОФИЛЬ</span><span class="lvl-ring" style="font-size:11.5px;">100% REMOTE · МСК</span></div>
+ <div class="fb-box"><b>🏅 ТОП 1-2 отдела · 0 ошибок QA</b><span>Крупный IT-стартап (~300 чел., NDA)</span></div>
+ </div>
+ </header>
+ <main><style id='v697-flex-grid-css'>.bento-with-side-v660{display:grid !important;grid-template-columns:minmax(0,1fr) 350px !important;gap:18px !important;align-items:start !important;}.bento-with-side-v660 > .steam-right{position:sticky;top:18px;display:flex;flex-direction:column;gap:14px;min-width:0;}.bento-with-side-v660 > .steam-right > *{width:100% !important;max-width:100% !important;margin:0 !important;box-sizing:border-box;}@media(max-width:1060px){.bento-with-side-v660{grid-template-columns:1fr !important;}.bento-with-side-v660 > .steam-right{position:static;}}</style><div class="steam-body bento-with-side-v660"><div class="layout-bento_pro-grid"><section class="showcase v540-reveal hl-neon tile-sid-ai_assistant w-100" id="ai-showcase" data-v697-id="ai_assistant" data-tile-id="ai_assistant"><div class="sc-hdr"><span>🤖 ИИ-помощник «Январь»</span><span class="sc-meta">От 3-го лица · Знает опыт и NDA</span></div><div class="ai-intro">Я личный ИИ-помощник «Январь» Ефремова. Задайте любой вопрос по опыту, масштабу компании, инструментам или условиям - помогу понять кандидата без лишнего созвона.</div><div class="q-row"><button class="q-chip" onclick="askPreset(this.textContent)">Чем Тимур усилит команду в первые 2 недели?</button><button class="q-chip" onclick="askPreset(this.textContent)">Как он создаёт ботов и автоматизации?</button><button class="q-chip" onclick="askPreset(this.textContent)">Какой масштаб прошлого проекта и рекомендации?</button><button class="q-chip" onclick="askPreset(this.textContent)">График, формат и ограничения по задачам?</button></div><div class="chat-log" id="chat_log"></div><div class="chat-bar"><input id="chat_inp" type="text" placeholder="Спросите про Тимура..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn-main" onclick="sendChat()">Спросить</button></div></section><section class="showcase v540-reveal hl-gold sz-large tile-sid-achievements w-100" data-v697-id="achievements" data-tile-id="achievements"><span class="custom-badge-pill">★ ВАЖНОЕ</span><div class="sc-hdr"><span>🏆 Витрина достижений</span><span class="sc-meta">6 открыто</span></div><div class="ach-grid"><div class="ach-card v540-reveal"><div class="ach-top"><span class="ach-badge">ТОП 1-2 · 0 ОШИБОК QA</span><span class="ach-pct">98%</span></div><div class="ach-title">Быстрый рост в крупном IT-стартапе (~300 сотрудников)</div><div class="ach-desc">Стартовал модератором (~6 мес., стабильно 1-2 места недели и месяца) и последовательно вырос до старшего специалиста, аналитика, Feature Owner и Team Lead смены (~15 чел.). Из-за высокой личной эффективности вопрос о сокращении даже не стоял.</div><div class="ach-bar"><div style="width:98%"></div></div></div><div class="ach-card v540-reveal"><div class="ach-top"><span class="ach-badge">АВТОМАТИЗАЦИЯ · 6 МЕСЯЦЕВ</span><span class="ach-pct">96%</span></div><div class="ach-title">Боты и рабочие инструменты на скриптах + API + ИИ</div><div class="ach-desc">Последние полгода плотно переводил рутину отдела на систему Python-скриптов, API-связок и ИИ-инструментов (Claude, Gemini, GPT), кратно сократив ручной труд команды.</div><div class="ach-bar"><div style="width:96%"></div></div></div><div class="ach-card v540-reveal"><div class="ach-top"><span class="ach-badge">ПРОЦЕССЫ И BUS FACTOR</span><span class="ach-pct">94%</span></div><div class="ach-title">Нормирование отдела на 40 человек и База знаний с нуля</div><div class="ach-desc">Оцифровал реальные пределы выработки команды, задокументировал аналитические таблицы и инструкции передачи дел - умел подменить любой участок отдела и устранил Bus Factor.</div><div class="ach-bar"><div style="width:94%"></div></div></div><div class="ach-card v540-reveal"><div class="ach-top"><span class="ach-badge">FEATURE OWNER</span><span class="ach-pct">92%</span></div><div class="ach-title">100% доведённых до релиза технических заданий</div><div class="ach-desc">Ставил понятные ТЗ другим сотрудникам и смежным командам разработки: все задания успешно внедрялись и измеримо улучшали пользовательский опыт.</div><div class="ach-bar"><div style="width:92%"></div></div></div><div class="ach-card v540-reveal"><div class="ach-top"><span class="ach-badge">МЕДИА · 4 ГОДА</span><span class="ach-pct">90%</span></div><div class="ach-title">Шеф-редактор регионального радио</div><div class="ach-desc">Написание и редактура текстов, строгий фактчекинг, координация авторов и выпуск материалов в жёсткие дедлайны.</div><div class="ach-bar"><div style="width:90%"></div></div></div><div class="ach-card v540-reveal"><div class="ach-top"><span class="ach-badge">ОБРАЗОВАНИЕ</span><span class="ach-pct">88%</span></div><div class="ach-title">Высшее юридическое (2026) + СПО (2021)</div><div class="ach-desc">Полностью завершённое образование (не студент), английский B1 (рабочая документация и базовая переписка), выход на задачи за 1-2 рабочих дня.</div><div class="ach-bar"><div style="width:88%"></div></div></div></div></section><section class="showcase v540-reveal hl-glass tile-sid-timeline w-50" data-v697-id="timeline" data-tile-id="timeline"><span class="custom-badge-pill">💼 3+ ГОДА В IT</span><div class="sc-hdr"><span>💼 Дорожная карта опыта и работы (NDA)</span><span class="sc-meta">Модератор -> Team Lead -> Автоматизация</span></div><div class="tl-box"><div class="tl-row"><div class="tl-dot"></div><div><div class="ach-badge">4 года · Медиа и редакция</div><div class="ach-title" style="margin:3px 0;">Шеф-редактор регионального радио</div><div class="ach-desc">Написание и редактура материалов, строгий фактчекинг, координация авторов и выпуск эфиров в дедлайны.</div></div></div><div class="tl-row"><div class="tl-dot"></div><div><div class="ach-badge">Старт в IT (~6 мес.)</div><div class="ach-title" style="margin:3px 0;">Модератор контента · Крупный IT-стартап (~300 чел., NDA)</div><div class="ach-desc">Стабильно ТОП 1-2 отдела по скорости недели и месяца при 0 ошибок по проверкам качества (QA/ОКК).</div></div></div><div class="tl-row"><div class="tl-dot"></div><div><div class="ach-badge">Системный рост</div><div class="ach-title" style="margin:3px 0;">Старший специалист, аналитик и тренер онбординга</div><div class="ach-desc">Создал с нуля Базу знаний, регламенты и документацию аналитических таблиц. Закрывал любой участок отдела, устранив Bus Factor.</div></div></div><div class="tl-row"><div class="tl-dot"></div><div><div class="ach-badge">Управление и продукт</div><div class="ach-title" style="margin:3px 0;">Team Lead смены (~15 чел.) и Feature Owner</div><div class="ach-desc">Провёл нормирование выработки отдела до 40 человек. 100% поставленных смежным командам ТЗ доведены до релиза. Вопрос о сокращении не стоял.</div></div></div><div class="tl-row"><div class="tl-dot"></div><div><div class="ach-badge">Последние 6 месяцев</div><div class="ach-title" style="margin:3px 0;">Внутренняя автоматизация операций (Python + API + ИИ)</div><div class="ach-desc">Переводил рутину отдела на систему скриптов, API-связок и ИИ-инструментов (Claude, Gemini, GPT), кратно сократив ручной труд.</div></div></div></div></section><section class="showcase v540-reveal tile-sid-education w-50" data-v697-id="education" data-tile-id="education"><span class="custom-badge-pill">🎓 ДИПЛОМ 2026</span><div class="sc-hdr"><span>🎓 Дорожная карта обучения и развития</span><span class="sc-meta">СПО 2021 · Высшее 2026 · English B1 · IT-стек</span></div><div class="tl-box" style="border-left-color:var(--acc2);"><div class="tl-row"><div class="tl-dot" style="background:var(--acc2);box-shadow:0 0 10px var(--acc2);"></div><div><div class="ach-badge" style="color:var(--acc2);">2021 · База</div><div class="ach-title" style="margin:3px 0;">Среднее профессиональное образование (СПО)</div><div class="ach-desc">Завершённое базовое профессиональное образование и старт системной практической работы.</div></div></div><div class="tl-row"><div class="tl-dot" style="background:var(--acc2);box-shadow:0 0 10px var(--acc2);"></div><div><div class="ach-badge" style="color:var(--acc2);">2026 · Диплом</div><div class="ach-title" style="margin:3px 0;">Высшее юридическое образование (окончено)</div><div class="ach-desc">Полностью завершённое высшее образование (не студент). Сильная база по работе с регламентами, договорами, SLA и защитой данных (NDA).</div></div></div><div class="tl-row"><div class="tl-dot" style="background:var(--acc2);box-shadow:0 0 10px var(--acc2);"></div><div><div class="ach-badge" style="color:var(--acc2);">Языки · B1</div><div class="ach-title" style="margin:3px 0;">Английский язык (Intermediate, B1)</div><div class="ach-desc">Свободное чтение технической документации, интерфейсов админ-панелей, логов и деловая рабочая переписка.</div></div></div><div class="tl-row"><div class="tl-dot" style="background:var(--acc2);box-shadow:0 0 10px var(--acc2);"></div><div><div class="ach-badge" style="color:var(--acc2);">2024-2026 · Прикладной IT-стек</div><div class="ach-title" style="margin:3px 0;">Самостоятельная практика: Python, API, SQL, DataLens, ИИ</div><div class="ach-desc">Построение автономных систем на Python + Playwright + REST API + LLM, сводных таблиц Google Sheets/Excel и операционных дашбордов.</div></div></div></div></section><section class="showcase v540-reveal hl-glass tile-sid-custom_kpi_v544 w-100" data-v697-id="custom_kpi_v544" data-tile-id="custom_kpi_v544"><div class="sc-hdr"><span>📌 Резюме в цифрах за 10 секунд</span><span class="sc-meta">КЛЮЧЕВЫЕ ФАКТЫ</span></div><div class="ch-grid"><div class="ach-card"><div class="kpi-big">~300 чел.</div><div class="ach-desc">Масштаб IT-стартапа (NDA)</div></div><div class="ach-card"><div class="kpi-big">ТОП 1-2</div><div class="ach-desc">Личная скорость при 0 ошибок QA</div></div><div class="ach-card"><div class="kpi-big">15 / 40</div><div class="ach-desc">Смена ~15 чел., нормирование 40 чел.</div></div><div class="ach-card"><div class="kpi-big">6 мес.</div><div class="ach-desc">Боты на Python + API + ИИ</div></div><div class="ach-card"><div class="kpi-big">1-2 дня</div><div class="ach-desc">Готовность выйти на задачи</div></div></div></section><section class="showcase v540-reveal tile-sid-custom_hobby_1 w-100" data-v697-id="custom_hobby_1" data-tile-id="custom_hobby_1"><div class="sc-hdr"><span>🎮 Вне работы и пет-проекты</span><span class="sc-meta">ХОББИ И ИНТЕРЕСЫ</span></div><div class="c-cards"><div class="ach-card"><div class="ach-desc" style="color:var(--txt);">Прикладная ИИ-автоматизация и вайбкодинг (Python-скрипты, боты, веб-панели)</div></div><div class="ach-card"><div class="ach-desc" style="color:var(--txt);">Видеоигры и системный геймдизайн</div></div><div class="ach-card"><div class="ach-desc" style="color:var(--txt);">Печать на фотополимерном 3D принтере</div></div><div class="ach-card"><div class="ach-desc" style="color:var(--txt);">Игра в стратегические настольные игры</div></div></div></section><section class="showcase v540-reveal hl-glass tile-sid-references w-100" style="border-color:rgba(56,189,248,0.34);" data-v697-id="references" data-tile-id="references"><div class="sc-hdr"><span>🤝 Подход к работе и рекомендации (NDA)</span><span class="sc-meta" style="color:var(--acc);">Контакт руководителя IT-отдела - по запросу</span></div><div class="ach-desc" style="font-size:14px;color:var(--txt);">Открыт к разбору внутренних процессов, наведению порядка в рутине и быстрому освоению новых систем - настроен приносить измеримую пользу компании. Название и закрытые данные прошлого работодателя (крупный IT-стартап ~300 сотрудников) защищены NDA, однако при необходимости могу передать прямой контакт руководителя IT-отдела для рекомендаций.</div></section></div><aside class="steam-right"><div class="side-box v540-reveal bento-half" data-v697-id="status_card" style="grid-column:1/-1;width:100%;box-sizing:border-box"><div class="side-ttl">⚡ Готовность и условия</div><div class="kv"><span>Статус</span><b style="color:#34d399;">Свободен (выход 1-2 дня)</b></div><div class="kv"><span>Формат</span><b>100% удалённо (МСК)</b></div><div class="kv"><span>График</span><b>5/2, 2/2, гибкий (без ночных)</b></div><div class="kv"><span>Оформление</span><b>ТК РФ / ГПХ / Самозанятый</b></div><div class="kv"><span>Исключено</span><b>Звонки, продажи, офис</b></div></div><div class="side-box v540-reveal bento-half" data-v697-id="pc_specs" style="grid-column:1/-1;width:100%;box-sizing:border-box"><div class="side-ttl">💻 Рабочее место и характеристики ПК</div><div class="pc-row"><span>Процессор</span><b>AMD Ryzen 7 5700X (8 ядер / 16 потоков)</b></div><div class="pc-row"><span>Оперативная память</span><b>48 ГБ RAM - без тормозов при десятках вкладок, CRM и AI</b></div><div class="pc-row"><span>Видеокарта</span><b>NVIDIA GeForce RTX 4060 (ускорение AI и графики)</b></div><div class="pc-row"><span>Интернет и связь</span><b>Стабильный проводной высокоскоростной интернет + резерв, чистый микрофон</b></div><div class="pc-row"><span>Формат и среда</span><b>100% удалённо (г. Ставрополь, МСК), тихая рабочая обстановка</b></div><div class="pc-row"><span>График и выход</span><b>5/2, 2/2 или гибкий - быстрый выход на задачи</b></div></div><section id="sec-quick-links" class="showcase v540-reveal w-100 tile-sid-quick_links" data-v697-id="quick_links" style="grid-column:1/-1;width:100%;box-sizing:border-box" data-tile-id="quick_links"><div class="sc-hdr"><span>🔗 Связь и профили</span><span class="sc-meta">Прямые контакты</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;"><a class="s-link" href="https://t.me/wos52" target="_blank">✈️ Telegram (@wos52)</a><a class="s-link" href="https://hh.ru/resume/29465173ff10fde4210039ed1f55664f334c36" target="_blank">📄 Резюме на HH.ru</a><a class="s-link" href="mailto:hotline.21@yahoo.com">📧 hotline.21@yahoo.com</a><a class="s-link" href="javascript:window.print()">🖨️ Сохранить страницу в PDF</a></div></section><div class="side-box v540-reveal bento-half" data-v697-id="skill_badges" style="grid-column:1/-1;width:100%;box-sizing:border-box"><div class="side-ttl">🎖️ Значки и стек (8)</div><div class="sk-grid"><div class="sk-badge"><span class="sk-ic">🐍</span><div><b>Python + API</b><span>Скрипты и боты</span></div></div><div class="sk-badge"><span class="sk-ic">🤖</span><div><b>ИИ / LLM</b><span>Claude, Gemini, GPT</span></div></div><div class="sk-badge"><span class="sk-ic">📊</span><div><b>Таблицы / SQL</b><span>Excel, DataLens</span></div></div><div class="sk-badge"><span class="sk-ic">👥</span><div><b>Team Lead</b><span>Смена ~15 чел.</span></div></div><div class="sk-badge"><span class="sk-ic">🛡️</span><div><b>ОКК / QA</b><span>0 ошибок качества</span></div></div><div class="sk-badge"><span class="sk-ic">⚖️</span><div><b>Юрист 2026</b><span>Высшее + СПО 2021</span></div></div><div class="sk-badge"><span class="sk-ic">🌐</span><div><b>English B1</b><span>Документация / чат</span></div></div><div class="sk-badge"><span class="sk-ic">📝</span><div><b>Редактура</b><span>4 года шеф-редактор</span></div></div></div></div></aside></div></main>
 </div>
 <div id="lb" onclick="this.style.display='none'"><img loading="lazy" alt="Скриншот проекта портфолио Тимура Ефремова #2" id="lb_i" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"/><p id="lb_c"></p></div>
 <script>
 const chatHist = [];
 function openLb(u,c){ document.getElementById('lb_i').src=u; document.getElementById('lb_c').textContent=c||''; document.getElementById('lb').style.display='flex'; }
 function fltCase(cat, btn){
-  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');
-  document.querySelectorAll('.case-item').forEach(el => { el.style.display = (cat==='all' || el.dataset.cat===cat) ? 'block' : 'none'; });
+ document.querySelectorAll('.stab').forEach(b=>b.classList.remove('on'));
+ btn.classList.add('on');
+ document.querySelectorAll('.case-item').forEach(el => { el.style.display = (cat==='all' || el.dataset.cat===cat) ? 'block' : 'none'; });
 }
 function fillMatch(t){ const el=document.getElementById('jm_inp'); if(el){ el.value=t; el.focus(); } }
 async function runJobMatch(){
-  const txt = (document.getElementById('jm_inp')?.value || '').trim();
-  if (!txt) return;
-  const out = document.getElementById('jm_out');
-  out.style.display = 'block';
-  out.textContent = '⏳ ИИ-помощник разбирает совпадение профиля Тимура с вашей вакансией...';
-  try {
-    const prompt = 'Оцени совпадение Тимура с этой вакансией строго по фактам (1. Что закроет с 1-й недели, 2. Переносимый опыт, 3. Где честно нет прямого опыта): ' + txt;
-    const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question:prompt, history:[]})});
-    const d = await r.json();
-    out.textContent = (d.answer || 'Не удалось выполнить разбор.').replace(/[--]/g, '-');
-  } catch(e) { out.textContent = 'Ошибка связи с сервером.'; }
+ const txt = (document.getElementById('jm_inp')?.value || '').trim();
+ if (!txt) return;
+ const out = document.getElementById('jm_out');
+ out.style.display = 'block';
+ out.textContent = '⏳ ИИ-помощник разбирает совпадение профиля Тимура с вашей вакансией...';
+ try {
+ const prompt = 'Оцени совпадение Тимура с этой вакансией строго по фактам (1. Что закроет с 1-й недели, 2. Переносимый опыт, 3. Где честно нет прямого опыта): ' + txt;
+ const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question:prompt, history:[]})});
+ const d = await r.json();
+ out.textContent = (d.answer || 'Не удалось выполнить разбор.').replace(/[--]/g, '-');
+ } catch(e) { out.textContent = 'Ошибка связи с сервером.'; }
 }
 function askPreset(q){ const i=document.getElementById('chat_inp'); if(i){ i.value=q; sendChat(); } }
 async function sendChat(){
-  const inp = document.getElementById('chat_inp');
-  const q = (inp.value || '').trim(); if (!q) return;
-  inp.value = '';
-  const log = document.getElementById('chat_log');
-  log.innerHTML += '<div class="cmsg u">' + q.replace(/</g,'&lt;') + '</div><div class="cmsg a" id="cw">⏳ ИИ-помощник «Январь» готовит ответ...</div>';
-  log.scrollTop = log.scrollHeight;
-  try {
-    const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question:q, history:chatHist.slice(-6)})});
-    const d = await r.json();
-    const ans = (d.answer || 'Напишите Тимуру в Telegram @wos52.').replace(/[--]/g, '-');
-    document.getElementById('cw')?.remove();
-    log.innerHTML += '<div class="cmsg a">' + ans.replace(/</g,'&lt;') + '</div>';
-    chatHist.push({role:'user', text:q}, {role:'assistant', text:ans});
-  } catch(e) {
-    document.getElementById('cw')?.remove();
-    log.innerHTML += '<div class="cmsg a">Ошибка связи с сервером.</div>';
-  }
-  log.scrollTop = log.scrollHeight;
+ const inp = document.getElementById('chat_inp');
+ const q = (inp.value || '').trim(); if (!q) return;
+ inp.value = '';
+ const log = document.getElementById('chat_log');
+ log.innerHTML += '<div class="cmsg u">' + q.replace(/</g,'&lt;') + '</div><div class="cmsg a" id="cw">⏳ ИИ-помощник «Январь» готовит ответ...</div>';
+ log.scrollTop = log.scrollHeight;
+ try {
+ const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question:q, history:chatHist.slice(-6)})});
+ const d = await r.json();
+ const ans = (d.answer || 'Не совсем понял ваш вопрос - уточните, пожалуйста, что именно вас интересует по опыту, инструментам, условиям работы или свободному времени Тимура?').replace(/[--]/g, '-');
+ document.getElementById('cw')?.remove();
+ log.innerHTML += '<div class="cmsg a">' + ans.replace(/</g,'&lt;') + '</div>';
+ chatHist.push({role:'user', text:q}, {role:'assistant', text:ans});
+ } catch(e) {
+ document.getElementById('cw')?.remove();
+ log.innerHTML += '<div class="cmsg a">Ошибка связи с сервером.</div>';
+ }
+ log.scrollTop = log.scrollHeight;
 }
 (async function loadCharts363(){
-  const sec = document.getElementById('charts-v361-section');
-  if (!sec) return;
-  try {
-    const r = await fetch('/api/public/charts_v363');
-    const d = await r.json();
-    const meta = document.getElementById('ch363_meta');
-    if (meta) meta.textContent = d.updated_at ? ('Обновлено: ' + d.updated_at) : 'Живые данные активны';
-    const charts = d.charts || d.series || d.items || [];
-    const s1 = document.getElementById('ch363_s1');
-    const s2 = document.getElementById('ch363_s2');
-    if (s1) s1.textContent = d.summary_primary || ('Метрик в кэше: ' + (Array.isArray(charts) ? charts.length : Object.keys(charts||{}).length));
-    if (s2) s2.textContent = d.summary_secondary || 'Данные обезличены (NDA-safe)';
-    const bars = document.getElementById('ch363_bars');
-    if (bars && Array.isArray(charts) && charts.length) {
-      bars.innerHTML = charts.slice(0, 5).map(c => {
-        const lbl = String(c.label || c.title || c.name || 'Показатель').replace(/[--]/g, '-');
-        const val = Number(c.value || c.pct || c.score || 85);
-        const pct = Math.max(12, Math.min(100, isNaN(val) ? 80 : val));
-        return '<div class="ch-row"><span>' + lbl.replace(/</g,'&lt;') + '</span><div class="ch-track"><div class="ch-fill" style="width:' + pct + '%"></div></div><b>' + pct + '%</b></div>';
-      }).join('');
-    }
-  } catch(e) {}
+ const sec = document.getElementById('charts-v361-section');
+ if (!sec) return;
+ try {
+ const r = await fetch('/api/public/charts_v363');
+ const d = await r.json();
+ const meta = document.getElementById('ch363_meta');
+ if (meta) meta.textContent = d.updated_at ? ('Обновлено: ' + d.updated_at) : 'Живые данные активны';
+ const charts = d.charts || d.series || d.items || [];
+ const s1 = document.getElementById('ch363_s1');
+ const s2 = document.getElementById('ch363_s2');
+ if (s1) s1.textContent = d.summary_primary || ('Метрик в кэше: ' + (Array.isArray(charts) ? charts.length : Object.keys(charts||{}).length));
+ if (s2) s2.textContent = d.summary_secondary || 'Данные обезличены (NDA-safe)';
+ const bars = document.getElementById('ch363_bars');
+ if (bars && Array.isArray(charts) && charts.length) {
+ bars.innerHTML = charts.slice(0, 5).map(c => {
+ const lbl = String(c.label || c.title || c.name || 'Показатель').replace(/[--]/g, '-');
+ const val = Number(c.value || c.pct || c.score || 85);
+ const pct = Math.max(12, Math.min(100, isNaN(val) ? 80 : val));
+ return '<div class="ch-row"><span>' + lbl.replace(/</g,'&lt;') + '</span><div class="ch-track"><div class="ch-fill" style="width:' + pct + '%"></div></div><b>' + pct + '%</b></div>';
+ }).join('');
+ }
+ } catch(e) {}
 })();
 if (document.body.classList.contains('smooth-on') && 'IntersectionObserver' in window) {
-  const els = document.querySelectorAll('.v540-reveal');
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.remove('pre'); io.unobserve(e.target); } }), {threshold:0.06});
-  els.forEach(el => { el.classList.add('pre'); io.observe(el); });
-  setTimeout(() => els.forEach(el => el.classList.remove('pre')), 900);
+ const els = document.querySelectorAll('.v540-reveal');
+ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.remove('pre'); io.unobserve(e.target); } }), {threshold:0.06});
+ els.forEach(el => { el.classList.add('pre'); io.observe(el); });
+ setTimeout(() => els.forEach(el => el.classList.remove('pre')), 900);
 }
 const cv = document.getElementById('v540-cv');
 if (cv) {
-  const mode = cv.dataset.mode, ctx = cv.getContext('2d');
-  let w, h, pts = [];
-  const rs = () => { w = cv.width = window.innerWidth; h = cv.height = window.innerHeight; };
-  rs(); window.addEventListener('resize', rs);
-  const cnt = mode === 'stars' ? 75 : 44;
-  for (let i=0;i<cnt;i++) pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-0.5)*(mode==='stars'?0.18:0.45),vy:(Math.random()-0.5)*(mode==='stars'?0.18:0.45),r:Math.random()*1.6+0.7});
-  (function loop(){
-    ctx.clearRect(0,0,w,h);
-    for (let i=0;i<pts.length;i++) {
-      const p=pts[i]; p.x+=p.vx; p.y+=p.vy;
-      if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1;
-      ctx.fillStyle = mode==='stars' ? 'rgba(226,232,240,0.55)' : 'rgba(52,211,153,0.48)';
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
-      if (mode === 'particles') {
-        for (let j=i+1;j<pts.length;j++) {
-          const q=pts[j], d=Math.hypot(p.x-q.x,p.y-q.y);
-          if (d<135) { ctx.strokeStyle='rgba(16,185,129,'+(0.16*(1-d/135)).toFixed(3)+')'; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
-        }
-      }
-    }
-    requestAnimationFrame(loop);
-  })();
+ const mode = cv.dataset.mode, ctx = cv.getContext('2d');
+ let w, h, pts = [];
+ const rs = () => { w = cv.width = window.innerWidth; h = cv.height = window.innerHeight; };
+ rs(); window.addEventListener('resize', rs);
+ const cnt = mode === 'stars' ? 75 : 44;
+ for (let i=0;i<cnt;i++) pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-0.5)*(mode==='stars'?0.18:0.45),vy:(Math.random()-0.5)*(mode==='stars'?0.18:0.45),r:Math.random()*1.6+0.7});
+ (function loop(){
+ ctx.clearRect(0,0,w,h);
+ for (let i=0;i<pts.length;i++) {
+ const p=pts[i]; p.x+=p.vx; p.y+=p.vy;
+ if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1;
+ ctx.fillStyle = mode==='stars' ? 'rgba(226,232,240,0.55)' : 'rgba(52,211,153,0.48)';
+ ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+ if (mode === 'particles') {
+ for (let j=i+1;j<pts.length;j++) {
+ const q=pts[j], d=Math.hypot(p.x-q.x,p.y-q.y);
+ if (d<135) { ctx.strokeStyle='rgba(16,185,129,'+(0.16*(1-d/135)).toFixed(3)+')'; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+ }
+ }
+ }
+ requestAnimationFrame(loop);
+ })();
 }
 document.addEventListener('pointermove', e => { document.querySelectorAll('.showcase,.hero-card').forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--cx', (e.clientX - r.left) + 'px'); el.style.setProperty('--cy', (e.clientY - r.top) + 'px'); }); document.documentElement.style.setProperty('--mx', e.clientX + 'px'); document.documentElement.style.setProperty('--my', e.clientY + 'px'); }, {passive:true});
 </script>
@@ -3860,6 +3969,61 @@ body.v668-fx-off #v663-scroll-progress { display: none !important; }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+})();
+</script>
+
+
+<!-- V826_SITE_BOOKING_MODAL -->
+<style>
+  #v826-bk-fab { position:fixed; right:18px; bottom:18px; z-index:9990; padding:11px 16px; border-radius:999px;
+    border:1px solid rgba(56,189,248,.45); background:linear-gradient(135deg,#059669,#0284c7); color:#fff;
+    font:700 13.5px/1 system-ui,sans-serif; cursor:pointer; box-shadow:0 8px 24px rgba(2,132,199,.38); }
+  #v826-bk-ov { display:none; position:fixed; inset:0; z-index:9995; background:rgba(3,7,18,.76);
+    backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:14px; }
+  #v826-bk-box { width:min(480px,100%); height:min(640px,90vh); background:#0b1020; border:1px solid rgba(148,163,184,.28);
+    border-radius:18px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.6); }
+  #v826-bk-hdr { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:#111a33;
+    border-bottom:1px solid rgba(148,163,184,.18); color:#f1f5f9; font:700 14px/1 system-ui,sans-serif; }
+  #v826-bk-cls { background:transparent; border:none; color:#94a3b8; font-size:20px; cursor:pointer; padding:2px 6px; }
+  #v826-bk-ifr { flex:1; border:none; width:100%; background:#0b1020; }
+</style>
+<button id="v826-bk-fab" type="button" onclick="window.__openBookingV826()">📅 Выбрать слот на созвон</button>
+<div id="v826-bk-ov" onclick="if(event.target===this)window.__closeBookingV826()">
+  <div id="v826-bk-box">
+    <div id="v826-bk-hdr"><span>📅 Выбор слота (без сбора ПД · 152-ФЗ)</span><button id="v826-bk-cls" onclick="window.__closeBookingV826()">✕</button></div>
+    <iframe id="v826-bk-ifr" src="about:blank"></iframe>
+  </div>
+</div>
+<script>
+window.__openBookingV826 = function(){
+  const ov = document.getElementById('v826-bk-ov');
+  const ifr = document.getElementById('v826-bk-ifr');
+  if (ifr && ifr.src === 'about:blank') ifr.src = '/tg_app?embed=1';
+  if (ov) ov.style.display = 'flex';
+};
+window.__closeBookingV826 = function(){
+  const ov = document.getElementById('v826-bk-ov');
+  if (ov) ov.style.display = 'none';
+};
+</script>
+
+
+<script id="v841-site-nav-apply">
+(function(){
+  function hideExtraBtns(){
+    if (!document.body.classList.contains('v841-hide-nav')) return;
+    document.querySelectorAll('button, a, div').forEach(function(el){
+      const t = (el.innerText || '').trim();
+      const cs = getComputedStyle(el);
+      if ((cs.position === 'fixed' || cs.position === 'sticky') &&
+          (t.indexOf('Стиль Jules') !== -1 || t.indexOf('AI Пульт') !== -1 || t.indexOf('Меню Ctrl+K') !== -1 || t === 'Готов к старту')) {
+        if (el.id !== 'v826-bk-fab') el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hideExtraBtns);
+  else hideExtraBtns();
+  setTimeout(hideExtraBtns, 700);
 })();
 </script>
 
