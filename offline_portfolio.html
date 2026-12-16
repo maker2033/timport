@@ -877,6 +877,48 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
   .jan-mascot-win    { width: 54px; height: 54px; margin-right: 10px; }
   .jan-mascot-fab    { width: 32px; height: 32px; margin-right: 8px; animation-duration: 3.2s; }
 
+
+  /* === V863.1: Гармоничный всегда видимый маскот (0 сдвига вёрстки) === */
+  #jan-mascot-dock-v863 {
+    position: fixed !important;
+    right: 28px !important;
+    bottom: 122px !important;
+    z-index: 9993 !important;
+    width: 84px !important;
+    height: 84px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: opacity 0.22s ease, transform 0.22s ease !important;
+  }
+  #jan-mascot-dock-v863 img {
+    width: 84px !important;
+    height: 84px !important;
+    filter: drop-shadow(0 8px 18px rgba(124, 58, 237, 0.38)) drop-shadow(0 0 12px rgba(45, 212, 191, 0.25)) !important;
+  }
+  #jan-mascot-dock-v863:hover img {
+    filter: drop-shadow(0 10px 22px rgba(124, 58, 237, 0.58)) drop-shadow(0 0 16px rgba(45, 212, 191, 0.42)) !important;
+  }
+  body.v861-jan-open #jan-mascot-dock-v863 {
+    opacity: 0 !important;
+    transform: scale(0.8) translateY(10px) !important;
+    pointer-events: none !important;
+  }
+  #ai-showcase, [data-tile-id="ai_assistant"] {
+    position: relative !important;
+  }
+  .jan-mascot-corner-v863 {
+    position: absolute !important;
+    right: 18px !important;
+    top: 34px !important;
+    width: 72px !important;
+    height: 72px !important;
+    z-index: 4 !important;
+    pointer-events: none !important;
+  }
+  .jan-mascot-fab { display: none !important; }
+
 </style>
 
 </head>
@@ -4373,7 +4415,7 @@ window.__closeBookingV826 = function(){
       var win = document.getElementById('january_win_v559');
       if (win) {
         var cs = getComputedStyle(win);
-        var isOpen = (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.05);
+        var rW = win.getBoundingClientRect();var isOpen = (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.15 && rW.width > 80 && rW.height > 80);
         document.body.classList.toggle('v861-jan-open', isOpen);
       }
       // Надёжно привязываем кнопку Января (даже если ID нестандартный)
@@ -4506,6 +4548,57 @@ window.__closeBookingV826 = function(){
 
     setTimeout(_mountMascots, 250);
     setTimeout(_mountMascots, 1100);
+  }
+
+  
+  // V863.1: Док-маскот над кнопкой (84x84) + угловой маскот в inline-блоке (72x72) + гарантия возврата кнопки по ✕
+  if (!window.__v863_1DockInit) {
+    window.__v863_1DockInit = true;
+    function _mountV863_1(){
+      var url = '/assets/january_mascot/normal.webp';
+      // 1. Постоянный парящий сфинкс над фиолетовой кнопкой справа внизу
+      if (!document.getElementById('jan-mascot-dock-v863')) {
+        var dock = document.createElement('div');
+        dock.id = 'jan-mascot-dock-v863';
+        dock.title = 'Открыть чат с ИИ-помощником «Январь»';
+        var imgD = document.createElement('img');
+        imgD.className = 'jan-mascot-img';
+        imgD.src = url;
+        imgD.alt = 'Январь';
+        imgD.setAttribute('data-emo', 'normal');
+        dock.appendChild(imgD);
+        dock.addEventListener('click', function(){
+          if (typeof window.toggleJanuaryWin559 === 'function') window.toggleJanuaryWin559();
+          else {
+            var fb = document.getElementById('january_fab_v559');
+            if (fb) fb.click();
+          }
+        });
+        document.body.appendChild(dock);
+      }
+      // 2. Угловой маскот 72x72 в большом блоке «ИИ-помощник „Январь“» (position:absolute -> 0 сдвига вёрстки)
+      var inlineBox = document.getElementById('ai-showcase') || document.querySelector('[data-tile-id="ai_assistant"]');
+      if (inlineBox && !inlineBox.querySelector('.jan-mascot-corner-v863')) {
+        var imgC = document.createElement('img');
+        imgC.className = 'jan-mascot-img jan-mascot-corner-v863';
+        imgC.src = url;
+        imgC.alt = 'Январь';
+        imgC.setAttribute('data-emo', 'normal');
+        inlineBox.appendChild(imgC);
+      }
+    }
+    // Явно перехватываем клик по крестику .jan-close — гарантируем мгновенное сворачивание в кнопку
+    document.addEventListener('click', function(ev){
+      if (ev.target && ev.target.closest && ev.target.closest('.jan-close')) {
+        setTimeout(function(){
+          var w = document.getElementById('january_win_v559');
+          if (w) { w.style.display = 'none'; w.classList.remove('open'); }
+          document.body.classList.remove('v861-jan-open');
+        }, 30);
+      }
+    }, true);
+    setTimeout(_mountV863_1, 300);
+    setTimeout(_mountV863_1, 1200);
   }
 
   // Фильтр личных данных (телефон / почта / @Telegram) в форме созвона
