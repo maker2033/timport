@@ -137,8 +137,8 @@
 
   
   <section class="card" id="m-booking">
-    <div class="c-head"><span class="c-ttl">📅 Выбрать время созвона</span><span class="badge">152-ФЗ · без ПД</span></div>
-    <p class="muted">Без сбора личных данных: выберите свободное окно (Пн–Пт, МСК) и при желании добавьте ссылку на Zoom / Meet.</p>
+    <div class="c-head"><span class="c-ttl">📅 Выбрать время созвона</span><span class="badge">Пн–Пт · МСК</span></div>
+    <p class="muted">Выберите удобное окно (Пн–Пт, МСК) и при желании добавьте ссылку на Zoom / Meet / Телемост — без личных контактов.</p>
     <div id="m-slots-box" class="slots-grid"><div class="muted">Загружаю свободные окна…</div></div>
     <div id="m-book-form" style="display:none;margin-top:10px">
       <div class="sel-slot" id="m-sel-lbl"></div>
@@ -230,8 +230,20 @@ function mPickSlot(idx) {
   }
 }
 
+function v856HasPersonal(s){
+  const raw = String(s||'');
+  if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(raw)) return 'почту';
+  if (/(?:^|[\s,(])@[A-Za-z0-9_]{3,}|(?:t\.me|telegram\.me)\//i.test(raw)) return 'Telegram';
+  const noUrl = raw.replace(/https?:\/\/[^\s]+/g, ' ');
+  if (/(?:\+7|8)[\s\-()]*\d{3}[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}|(?:^|\D)\d{10,11}(?:\D|$)/.test(noUrl)) return 'телефон';
+  return '';
+}
 async function mConfirmBook() {
   if (!mSelSlot) return;
+  const _c856 = (document.getElementById('m-bk-company').value || '').trim();
+  const _l856 = (document.getElementById('m-bk-link').value || '').trim();
+  const _hit = v856HasPersonal(_c856 + ' ' + _l856);
+  if (_hit) { document.getElementById('m-bk-msg').textContent = '⚠️ Нельзя оставлять свои личные данные (' + _hit + ') — только ссылка на встречу и вакансия.'; return; }
   const msg = document.getElementById('m-bk-msg');
   msg.textContent = '⏳ Бронирую окно…';
   try {
