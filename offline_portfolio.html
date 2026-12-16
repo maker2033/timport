@@ -650,6 +650,46 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
   body.v845-hide-january [data-tile-id="ai_assistant"],
   body.v845-hide-january #ai-showcase { display: none !important; }
   body.v845-hide-booking #v826-bk-fab { display: none !important; }
+
+  /* V846: Фикс переноса «Холодные звонки и продажи», обрезки статусов справа и наезда «★ ВАЖНОЕ» */
+  .steam-hdr {
+    grid-template-columns: 128px minmax(0, 1fr) 365px !important;
+  }
+  .steam-hdr .kv-row, .steam-hdr tr, .side-box .kv-row, .side-box .pc-row, .side-box tr {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .steam-hdr .kv-k, .side-box .kv-k, .side-box .pc-k {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+  .steam-hdr .kv-v, .side-box .kv-v, .side-box .pc-v, .side-box td:last-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.35 !important;
+  }
+  /* Правая колонка макета чуть шире, чтобы статусы в «Готовность и условия» не резались */
+  .steam-layout, .main-wrap, .content-grid {
+    grid-template-columns: minmax(0, 1fr) 345px !important;
+  }
+  /* Бейдж «★ ВАЖНОЕ»: не висит поверх заголовка/контента */
+  .imp-badge, .important-badge, .v540-imp-badge, [class*="important-pill"], [class*="badge-imp"] {
+    position: static !important;
+    display: inline-flex !important;
+    margin: 0 0 6px 0 !important;
+    transform: none !important;
+  }
+
 </style>
 
 </head>
@@ -4055,6 +4095,18 @@ window.__closeBookingV826 = function(){
   const FLAGS = {"show_floating_nav": false, "show_top_quick_bar": false, "show_next_slot_pill": true, "show_january_widget": true, "show_booking_fab": true, "mobile_auto_redirect": true};
   const OVERRIDES = {};
   function applyAll(){
+    
+    // V846: Убираем наезд жёлтой плашки «★ ВАЖНОЕ» на контент снизу + запрещаем обрезку статусов справа
+    document.querySelectorAll('span, div, b').forEach(function(el){
+      var t = (el.innerText || '').trim();
+      if (t === '★ ВАЖНОЕ' || t === 'ВАЖНОЕ') {
+        el.style.setProperty('position', 'static', 'important');
+        el.style.setProperty('display', 'inline-flex', 'important');
+        el.style.setProperty('margin-bottom', '6px', 'important');
+        el.style.setProperty('transform', 'none', 'important');
+      }
+    });
+
     // Фикс ширины/переноса строки «ФОКУС HR» (чтобы Python / Applied AI не вылезал за край)
     document.querySelectorAll('div, section, nav').forEach(function(el){
       var t = (el.innerText || '');
