@@ -1,15 +1,5 @@
 <!doctype html><html lang="ru"><head>
-<script id="v841-gh-api-bridge">
-(function(){
-  const BASE = "https://resoundingly-amazing-vicuna.cloudpub.ru";
-  if (location.hostname.indexOf("github.io") === -1) return;
-  const _of = window.fetch;
-  window.fetch = function(input, init){
-    if (typeof input === "string" && input.startsWith("/api/")) input = BASE + input;
-    return _of.call(this, input, init);
-  };
-})();
-</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script id="v845-gh-api-bridge">(function(){const B="https://resoundingly-amazing-vicuna.cloudpub.ru";if(location.hostname.indexOf("github.io")===-1)return;const f=window.fetch;window.fetch=function(u,o){if(typeof u==="string"&&u.startsWith("/api/"))u=B+u;return f.call(this,u,o);};})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Тимур Ефремов - Интерактивный профиль и портфолио</title>
 <style id="v537-fx-style">
  :root { --bg:#121a24; --card:rgba(27,40,56,0.88); --card2:rgba(16,25,36,0.86); --acc:#66c0f4; --acc2:#10b981; --txt:#e5f1fb; --mut:#8f98a0; --brd:rgba(102,192,244,0.24); }
@@ -578,40 +568,92 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
 
 
 <style id="v841-header-nav-css">
-  /* Фикс обрезки правой карточки «Кратко о кандидате» в шапке */
+  /* V845.1: Ровная шапка + корректная посадка блока «Ближайшее окно на созвон» */
   .steam-hdr {
-    grid-template-columns: 132px minmax(0, 1fr) minmax(300px, 345px) !important;
+    display: grid !important;
+    grid-template-columns: 132px minmax(0, 1fr) 325px !important;
     gap: 18px !important;
+    align-items: start !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding-bottom: 18px !important;
   }
-  .steam-hdr > *, .steam-hdr .mini-card, .steam-hdr .kv, .steam-hdr .kv-row {
+  .steam-hdr > * {
     min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
     overflow: visible !important;
   }
-  .steam-hdr .kv-v, .steam-hdr td, .steam-hdr span {
+  .steam-hdr table { width: 100% !important; table-layout: auto !important; }
+  .steam-hdr td, .steam-hdr th { word-break: normal !important; overflow-wrap: normal !important; }
+  .steam-hdr .kv-k, .steam-hdr td:first-child { white-space: nowrap !important; padding-right: 10px !important; }
+  .steam-hdr .kv-v, .steam-hdr td:last-child { white-space: normal !important; overflow-wrap: break-word !important; text-align: right !important; }
+  .steam-hdr .v759-next-slot,
+  .steam-hdr [id*="v759"],
+  .steam-hdr [class*="next-slot"] {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+    box-sizing: border-box !important;
+  }
+  /* Фикс вкладок «Фокус HR» (чтобы Python / Applied AI не вылезал за правую границу контейнера) */
+  .hr-focus-bar, .focus-bar, .focus-tabs, [id*="focus-bar"], [class*="focus-bar"], [class*="role-pills"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  .hr-focus-bar > *, .focus-bar > *, .focus-tabs > * {
+    max-width: 100% !important;
+    flex-shrink: 1 !important;
     white-space: normal !important;
-    word-break: break-word !important;
+    box-sizing: border-box !important;
   }
+  /* 12-колоночная сетка для конструктора плиток */
+  .bento-grid, .steam-main-grid {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    align-items: start !important;
+  }
+  [data-tile-id].w-33  { grid-column: span 4 !important; }
+  [data-tile-id].w-50  { grid-column: span 6 !important; }
+  [data-tile-id].w-66  { grid-column: span 8 !important; }
+  [data-tile-id].w-100 { grid-column: span 12 !important; }
   @media (max-width: 1080px) {
-    .steam-hdr {
-      grid-template-columns: 1fr !important;
-    }
+    .steam-hdr { grid-template-columns: 1fr !important; }
+    [data-tile-id] { grid-column: span 12 !important; }
   }
-  /* Режим скрытия плавающих навигационных кнопок сайта (управляется тумблером в админке) */
-  body.v841-hide-nav #v540-dock,
-  body.v841-hide-nav .v540-dock,
-  body.v841-hide-nav #jules-style-btn,
-  body.v841-hide-nav [id*="jules"],
-  body.v841-hide-nav [id*="ai-pult"],
-  body.v841-hide-nav [id*="pult-fab"],
-  body.v841-hide-nav .v650-top-nav,
-  body.v841-hide-nav .top-quick-bar,
-  body.v841-hide-nav .floating-nav-pill {
-    display: none !important;
-  }
+  /* Флаги скрытия UI-элементов (из Конструктора) */
+  body.v845-hide-float-nav #v540-dock,
+  body.v845-hide-float-nav .v540-dock,
+  body.v845-hide-float-nav .v540-status-dock,
+  body.v845-hide-float-nav .floating-nav-pill,
+  body.v845-hide-float-nav [id*="jules"],
+  body.v845-hide-float-nav [id*="ai-pult"],
+  body.v845-hide-float-nav [id*="pult-fab"],
+  body.v845-hide-float-nav [id*="cmdk"],
+  body.v845-hide-float-nav [class*="float-dock"],
+  body.v845-hide-float-nav [class*="quick-dock"] { display: none !important; }
+  body.v845-hide-top-bar .v540-top-nav,
+  body.v845-hide-top-bar #v540-top-nav,
+  body.v845-hide-top-bar .v650-top-nav,
+  body.v845-hide-top-bar .top-quick-bar { display: none !important; }
+  body.v845-hide-next-slot .v759-next-slot,
+  body.v845-hide-next-slot [id*="v759-next"] { display: none !important; }
+  body.v845-hide-january [data-tile-id="ai_assistant"],
+  body.v845-hide-january #ai-showcase { display: none !important; }
+  body.v845-hide-booking #v826-bk-fab { display: none !important; }
 </style>
 
 </head>
-<body class="v841-hide-nav theme-emerald_dark layout-bento_pro smooth-on fx-orbs_and_cards">
+<body class="v845-hide-float-nav v845-hide-top-bar theme-emerald_dark layout-bento_pro smooth-on fx-orbs_and_cards">
 <div id="bg-layer" class=""><canvas id="v540-cv" data-mode="particles" style="width:100%;height:100%;display:block;"></canvas></div><div class="v544-orbs"><div class="v544-orb o1"></div><div class="v544-orb o2"></div><div class="v544-orb o3"></div></div><div id="v547-spot"></div>
 <div class="page">
  <header class="steam-hdr" style="background-image:linear-gradient(120deg,rgba(8,14,20,0.84),rgba(12,24,34,0.78)),url('/media/banner_nb_1796132144_51300b.svg');background-size:cover;background-position:center;">
@@ -4008,22 +4050,65 @@ window.__closeBookingV826 = function(){
 </script>
 
 
-<script id="v841-site-nav-apply">
+<script id="v845-site-runtime">
 (function(){
-  function hideExtraBtns(){
-    if (!document.body.classList.contains('v841-hide-nav')) return;
-    document.querySelectorAll('button, a, div').forEach(function(el){
-      const t = (el.innerText || '').trim();
-      const cs = getComputedStyle(el);
-      if ((cs.position === 'fixed' || cs.position === 'sticky') &&
-          (t.indexOf('Стиль Jules') !== -1 || t.indexOf('AI Пульт') !== -1 || t.indexOf('Меню Ctrl+K') !== -1 || t === 'Готов к старту')) {
-        if (el.id !== 'v826-bk-fab') el.style.setProperty('display', 'none', 'important');
+  const FLAGS = {"show_floating_nav": false, "show_top_quick_bar": false, "show_next_slot_pill": true, "show_january_widget": true, "show_booking_fab": true, "mobile_auto_redirect": true};
+  const OVERRIDES = {};
+  function applyAll(){
+    // Фикс ширины/переноса строки «ФОКУС HR» (чтобы Python / Applied AI не вылезал за край)
+    document.querySelectorAll('div, section, nav').forEach(function(el){
+      var t = (el.innerText || '');
+      if (t.indexOf('ФОКУС HR') !== -1 && t.indexOf('Python / Applied AI') !== -1 && el.children.length <= 8 && t.length < 220) {
+        el.style.setProperty('display', 'flex', 'important');
+        el.style.setProperty('flex-wrap', 'wrap', 'important');
+        el.style.setProperty('gap', '8px', 'important');
+        el.style.setProperty('height', 'auto', 'important');
+        el.style.setProperty('overflow', 'visible', 'important');
+        el.style.setProperty('max-width', '100%', 'important');
+      }
+    });
+    // Скрываем плавающие кнопки по флагам Конструктора
+    document.querySelectorAll('button, a, div, nav, aside').forEach(function(el){
+      if (el.id === 'v826-bk-fab' || el.id === 'v845-studio-ui-panel' || (el.closest && el.closest('[data-tile-id]'))) return;
+      var cs = getComputedStyle(el);
+      var t = (el.innerText || '').trim();
+      if (t.length > 150) return;
+      if (!FLAGS.show_floating_nav && (cs.position === 'fixed' || cs.position === 'sticky')) {
+        if (t.indexOf('Стиль Jules') !== -1 || t.indexOf('AI Пульт') !== -1 || t.indexOf('Готов к старту') !== -1 || t.indexOf('⌘K') !== -1 || t.indexOf('Ctrl+K') !== -1) {
+          el.style.setProperty('display', 'none', 'important');
+        }
+      }
+      if (!FLAGS.show_top_quick_bar && (cs.position === 'fixed' || cs.position === 'sticky')) {
+        if (t.indexOf('Почта') !== -1 && t.indexOf('Ссылка') !== -1) {
+          el.style.setProperty('display', 'none', 'important');
+        }
+      }
+      if (!FLAGS.show_next_slot_pill && t.indexOf('Ближайшее окно на созвон') !== -1) {
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+    // Применяем текстовые правки из карандаша Конструктора
+    Object.keys(OVERRIDES || {}).forEach(function(sid){
+      var ov = OVERRIDES[sid];
+      var tile = document.querySelector('[data-tile-id="' + sid + '"]');
+      if (!tile || !ov) return;
+      if (ov.title) {
+        var h = tile.querySelector('h2, h3, .sec-ttl, .side-ttl, .tile-title');
+        if (h) h.textContent = ov.title;
+      }
+      if (ov.body && !sid.startsWith('custom_')) {
+        var p = tile.querySelector('.v845-custom-note') || document.createElement('div');
+        p.className = 'v845-custom-note';
+        p.style.cssText = 'margin-top:8px;font-size:13px;color:#cbd5e1;white-space:pre-line';
+        p.textContent = ov.body;
+        if (!p.parentNode) tile.appendChild(p);
       }
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hideExtraBtns);
-  else hideExtraBtns();
-  setTimeout(hideExtraBtns, 700);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyAll);
+  else applyAll();
+  setTimeout(applyAll, 500);
+  setTimeout(applyAll, 1200);
 })();
 </script>
 
