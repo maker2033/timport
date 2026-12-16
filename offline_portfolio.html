@@ -568,69 +568,136 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
 
 
 <style id="v841-header-nav-css">
-  /* V845.1: Ровная шапка + корректная посадка блока «Ближайшее окно на созвон» */
+  /* === V857: ЧИСТАЯ ШАПКА, ПЛАВНЫЙ ГРАДИЕНТ, РОВНАЯ СЕТКА БЕЗ РАЗРЫВОВ, 0 PDF, 0 ФОКУС HR === */
+
+  /* 1. Мягкое выделение текста (без резких контрастных границ) */
+  ::selection { background: rgba(56, 189, 248, 0.28) !important; color: #f8fafc !important; }
+  ::-moz-selection { background: rgba(56, 189, 248, 0.28) !important; color: #f8fafc !important; }
+
+  /* 2. Плавная чистая шапка: убираем жёсткий резкий градиент __HDRBG__ и карточку «Кратко о кандидате» */
   .steam-hdr {
     display: grid !important;
-    grid-template-columns: 132px minmax(0, 1fr) 325px !important;
-    gap: 18px !important;
-    align-items: start !important;
+    grid-template-columns: 156px minmax(0, 1fr) !important;
+    gap: 26px !important;
+    align-items: center !important;
     height: auto !important;
     min-height: 0 !important;
-    overflow: visible !important;
-    padding-bottom: 18px !important;
+    padding: 24px 28px !important;
+    background: radial-gradient(120% 140% at 15% 20%, rgba(20, 184, 166, 0.12) 0%, rgba(15, 23, 42, 0.88) 48%, rgba(10, 16, 30, 0.96) 100%) !important;
+    border: 1px solid rgba(56, 189, 248, 0.20) !important;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.36) !important;
+    overflow: hidden !important;
+    position: relative !important;
   }
-  .steam-hdr > * {
-    min-width: 0 !important;
-    height: auto !important;
-    max-height: none !important;
-    overflow: visible !important;
+  .steam-hdr::before, .steam-hdr::after { display: none !important; content: none !important; }
+  .steam-hdr > * { min-width: 0 !important; height: auto !important; max-height: none !important; }
+
+  /* Скрываем правую карточку «⚡ Кратко о кандидате» полностью */
+  .steam-hdr .hdr-right,
+  .steam-hdr .hdr-brief,
+  .steam-hdr .brief-card,
+  .steam-hdr .steam-brief,
+  .steam-hdr .v857-hide-brief { display: none !important; }
+
+  /* Крупное ФИО и аккуратный текст шапки */
+  .steam-hdr h1 { font-size: 38px !important; line-height: 1.12 !important; margin: 0 0 8px 0 !important; letter-spacing: -0.02em !important; }
+  .steam-hdr p, .steam-hdr .hdr-sub { max-width: 780px !important; font-size: 15px !important; line-height: 1.5 !important; }
+
+  /* 3. Фото без видимых резких границ свечения вокруг рамки */
+  .av-wrap, .steam-av {
+    width: 148px !important;
+    height: 148px !important;
+    border-radius: 18px !important;
+    padding: 0 !important;
+    background: #0b1322 !important;
+    border: 1.5px solid rgba(45, 212, 191, 0.42) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42) !important;
+    filter: none !important;
+    overflow: hidden !important;
+    position: relative !important;
   }
-  .steam-hdr table { width: 100% !important; table-layout: auto !important; }
-  .steam-hdr td, .steam-hdr th { word-break: normal !important; overflow-wrap: normal !important; }
-  .steam-hdr .kv-k, .steam-hdr td:first-child { white-space: nowrap !important; padding-right: 10px !important; }
-  .steam-hdr .kv-v, .steam-hdr td:last-child { white-space: normal !important; overflow-wrap: break-word !important; text-align: right !important; }
-  .steam-hdr .v759-next-slot,
-  .steam-hdr [id*="v759"],
-  .steam-hdr [class*="next-slot"] {
-    position: static !important;
-    display: block !important;
-    width: 100% !important;
-    margin-top: 10px !important;
-    box-sizing: border-box !important;
+  .av-wrap::before, .av-wrap::after, .steam-av::before, .steam-av::after { display: none !important; content: none !important; }
+  .av-wrap img, .steam-av img { width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 16px !important; display: block !important; filter: none !important; }
+
+  /* 4. Убираем панель «🎯 ФОКУС HR:» полностью */
+  .hr-focus-bar, .focus-bar, .focus-tabs, #hr-focus-bar, [id*="focus-bar"], [class*="focus-bar"], .v857-hide-focus {
+    display: none !important;
   }
-  /* Фикс вкладок «Фокус HR» (чтобы Python / Applied AI не вылезал за правую границу контейнера) */
-  .hr-focus-bar, .focus-bar, .focus-tabs, [id*="focus-bar"], [class*="focus-bar"], [class*="role-pills"] {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 8px !important;
-    max-width: 100% !important;
-    height: auto !important;
-    overflow: visible !important;
-    box-sizing: border-box !important;
-  }
-  .hr-focus-bar > *, .focus-bar > *, .focus-tabs > * {
-    max-width: 100% !important;
-    flex-shrink: 1 !important;
-    white-space: normal !important;
-    box-sizing: border-box !important;
-  }
-  /* 12-колоночная сетка для конструктора плиток */
+
+  /* 5. Ровная сетка сайта (как в конструкторе, без пустых дыр между рядами!) */
   .bento-grid, .steam-main-grid {
     display: grid !important;
     grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
     gap: 14px !important;
-    align-items: start !important;
+    align-items: stretch !important;
+    grid-auto-flow: dense !important;
+  }
+  [data-tile-id] {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
   }
   [data-tile-id].w-33  { grid-column: span 4 !important; }
   [data-tile-id].w-50  { grid-column: span 6 !important; }
   [data-tile-id].w-66  { grid-column: span 8 !important; }
   [data-tile-id].w-100 { grid-column: span 12 !important; }
-  @media (max-width: 1080px) {
-    .steam-hdr { grid-template-columns: 1fr !important; }
-    [data-tile-id] { grid-column: span 12 !important; }
+
+  /* Плавный hover карточек без резких границ градиента */
+  .card, .tile, .side-box, [data-tile-id] {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
   }
-  /* Флаги скрытия UI-элементов (из Конструктора) */
+  .card:hover, .tile:hover, [data-tile-id]:hover {
+    border-color: rgba(56, 189, 248, 0.36) !important;
+  }
+  [data-tile-id]::before, [data-tile-id]::after, .card::before, .card::after {
+    background-image: none !important;
+  }
+
+  /* 6. Ровный правый сайдбар («Готовность и условия», «Рабочее место») — без сжатия и наездов */
+  .side-box .kv-row, .side-box .pc-row {
+    display: grid !important;
+    grid-template-columns: 112px minmax(0, 1fr) !important;
+    gap: 10px !important;
+    align-items: start !important;
+    padding: 7px 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .side-box .kv-k, .side-box .pc-k {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    text-align: left !important;
+    line-height: 1.3 !important;
+  }
+  .side-box .kv-v, .side-box .pc-v {
+    min-width: 0 !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    text-align: right !important;
+    line-height: 1.35 !important;
+    overflow: visible !important;
+  }
+  .side-box table { width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; }
+  .side-box td { vertical-align: top !important; padding: 6px 4px !important; white-space: normal !important; overflow-wrap: break-word !important; }
+  .side-box td:first-child { width: 42% !important; text-align: left !important; }
+  .side-box td:last-child  { width: 58% !important; text-align: right !important; }
+
+  /* Бейдж «★ ВАЖНОЕ» не перекрывает контент */
+  .imp-badge, .important-badge, .v540-imp-badge, [class*="important-pill"], [class*="badge-imp"] {
+    position: static !important;
+    display: inline-flex !important;
+    margin: 0 0 6px 0 !important;
+    transform: none !important;
+  }
+
+  /* 7. Удаляем PDF-кнопки навсегда */
+  a[href*="print"], button[onclick*="print"] { display: none !important; }
+
+  /* 8. Управляемые галочками элементы из Конструктора */
   body.v845-hide-float-nav #v540-dock,
   body.v845-hide-float-nav .v540-dock,
   body.v845-hide-float-nav .v540-status-dock,
@@ -650,87 +717,20 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
   body.v845-hide-january [data-tile-id="ai_assistant"],
   body.v845-hide-january #ai-showcase { display: none !important; }
   body.v845-hide-booking #v826-bk-fab { display: none !important; }
-
-  /* V846: Фикс переноса «Холодные звонки и продажи», обрезки статусов справа и наезда «★ ВАЖНОЕ» */
-  .steam-hdr {
-    grid-template-columns: 128px minmax(0, 1fr) 365px !important;
-  }
-  .steam-hdr .kv-row, .steam-hdr tr, .side-box .kv-row, .side-box .pc-row, .side-box tr {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: flex-start !important;
-    gap: 10px !important;
-    height: auto !important;
-    overflow: visible !important;
-  }
-  .steam-hdr .kv-k, .side-box .kv-k, .side-box .pc-k {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
-  }
-  .steam-hdr .kv-v, .side-box .kv-v, .side-box .pc-v, .side-box td:last-child {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    text-align: right !important;
-    white-space: normal !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
-    word-break: keep-all !important;
-    overflow-wrap: break-word !important;
-    line-height: 1.35 !important;
-  }
-  /* Правая колонка макета чуть шире, чтобы статусы в «Готовность и условия» не резались */
-  .steam-layout, .main-wrap, .content-grid {
-    grid-template-columns: minmax(0, 1fr) 345px !important;
-  }
-  /* Бейдж «★ ВАЖНОЕ»: не висит поверх заголовка/контента */
-  .imp-badge, .important-badge, .v540-imp-badge, [class*="important-pill"], [class*="badge-imp"] {
-    position: static !important;
-    display: inline-flex !important;
-    margin: 0 0 6px 0 !important;
-    transform: none !important;
-  }
-
-
-  /* V856: Убираем кнопки PDF/печати навсегда */
-  a[href*="print"], button[onclick*="print"] { display: none !important; }
-  /* V856: Чистая рамка фото без прямоугольных границ свечения вокруг аватара */
-  .av-wrap, .steam-av {
-    background: transparent !important;
-    padding: 0 !important;
-    box-shadow: 0 0 0 2px rgba(45,212,191,.62) !important;
-    filter: none !important;
-    overflow: hidden !important;
-  }
-  .av-wrap::before, .av-wrap::after, .steam-av::before, .steam-av::after {
-    display: none !important;
-    content: none !important;
-  }
-  /* V856: Скрытие кнопки «Новая тема» (управляется галочкой в Конструкторе) */
   body.v845-hide-new-topic #january_reset_v659,
   body.v845-hide-new-topic button[title*="новую тему" i] { display: none !important; }
-  /* V856: Отключение «⚡ Кратко о кандидате» -> крупная чистая шапка с ФИО и фотографией */
-  body.v845-hide-hdr-brief .steam-hdr {
-    grid-template-columns: 164px minmax(0, 1fr) !important;
-    gap: 24px !important;
-    align-items: center !important;
-    padding: 22px 26px !important;
-  }
-  body.v845-hide-hdr-brief .v856-hdr-brief-box { display: none !important; }
-  .side-box table { width: 100% !important; border-collapse: collapse !important; }
-  .side-box tr { display: table-row !important; }
-  .side-box td { display: table-cell !important; vertical-align: top !important; padding: 5px 4px !important; }
-  body.v845-hide-hdr-brief .steam-hdr .av-wrap { width: 156px !important; height: 156px !important; border-radius: 18px !important; }
-  body.v845-hide-hdr-brief .steam-hdr h1 { font-size: 38px !important; line-height: 1.12 !important; letter-spacing: -0.02em !important; }
-  body.v845-hide-hdr-brief .steam-hdr .hdr-sub,
-  body.v845-hide-hdr-brief .steam-hdr p { max-width: 720px !important; font-size: 15px !important; }
 
+  @media (max-width: 1080px) {
+    .steam-hdr { grid-template-columns: 1fr !important; }
+    [data-tile-id] { grid-column: span 12 !important; }
+  }
 </style>
 
 </head>
 <body class="v845-hide-float-nav v845-hide-top-bar theme-emerald_dark layout-bento_pro smooth-on fx-orbs_and_cards">
 <div id="bg-layer" class=""><canvas id="v540-cv" data-mode="particles" style="width:100%;height:100%;display:block;"></canvas></div><div class="v544-orbs"><div class="v544-orb o1"></div><div class="v544-orb o2"></div><div class="v544-orb o3"></div></div><div id="v547-spot"></div>
 <div class="page">
- <header class="steam-hdr" style="background-image:linear-gradient(120deg,rgba(8,14,20,0.84),rgba(12,24,34,0.78)),url('/media/banner_nb_1796132144_51300b.svg');background-size:cover;background-position:center;">
+ <header class="steam-hdr">
  <div class="av-wrap frame-emerald_pulse"><img src="/media/avatar_1795549930_6ce2ae_909413127.jpg" class="avatar-img" alt="Тимур Ефремов"/></div>
  <div>
  <h1 class="hdr-name">Тимур Ефремов</h1>
@@ -1700,7 +1700,7 @@ section.showcase, .showcase { overflow: visible !important; }
 
 <script id="v677-order-sync">
 (function(){
-  const ORD = ["ai_assistant", "achievements", "timeline", "education", "custom_kpi_v544", "custom_hobby_1", "references", "quick_links", "v649_arch_showcase", "v653_skills_matrix", "cases", "analytics", "gallery", "job_match", "pc_specs"];
+  const ORD = ["ai_assistant", "achievements", "timeline", "education", "custom_kpi_v544", "custom_hobby_1", "references", "analytics", "quick_links", "v649_arch_showcase", "v653_skills_matrix", "cases", "gallery", "job_match", "pc_specs"];
   if (!Array.isArray(ORD) || !ORD.length) return;
   const tiles = Array.from(document.querySelectorAll('[data-tile-id]'));
   if (tiles.length < 2) return;
@@ -3139,7 +3139,7 @@ body:not(.v674-edit-on) h1::after {
 </style>
 <script id="v747-pixel-studio-js">
 (function(){
-  const SAVED = {"pixel_layout": {"v750_blk_4": {"wMode": "px", "wPx": 592, "hPx": 752}, "v750_blk_5": {"wMode": "px", "wPx": 592, "hPx": 768}}, "hero_card": {}, "default_jules": false};
+  const SAVED = {"pixel_layout": {"v750_blk_4": {"wMode": "px", "wPx": 592, "hPx": 528}, "v750_blk_5": {"wMode": "px", "wPx": 592, "hPx": 768}, "sec-quick-links": {"wMode": "px", "wPx": 288, "hPx": 144}}, "hero_card": {}, "default_jules": false};
   const IS_EDIT = /edit_tiles=1/.test(location.search);
   const DEFAULT_HERO = {
     title: "⚡ КРАТКО О КАНДИДАТЕ",
@@ -3240,7 +3240,7 @@ body:not(.v674-edit-on) h1::after {
   function openHeroEditor(el){
     const m = ensureModal();
     m.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;" style="display:none !important">
         <b style="color:#38bdf8;">✏️ Редактор блока «Кратко о кандидате»</b>
         <button type="button" id="v747-m-close" style="background:none;border:0;color:#94a3b8;cursor:pointer;font-size:16px;">✕</button>
       </div>
@@ -4128,91 +4128,71 @@ window.__closeBookingV826 = function(){
 (function(){
   const FLAGS = {"show_floating_nav": false, "show_top_quick_bar": false, "show_next_slot_pill": true, "show_january_widget": true, "show_booking_fab": true, "mobile_auto_redirect": true, "show_new_topic_btn": false, "show_header_brief": false};
   const OVERRIDES = {};
-  function applyAll(){
-    
-    // V846: Убираем наезд жёлтой плашки «★ ВАЖНОЕ» на контент снизу + запрещаем обрезку статусов справа
-    document.querySelectorAll('span, div, b').forEach(function(el){
-      var t = (el.innerText || '').trim();
-      if (t === '★ ВАЖНОЕ' || t === 'ВАЖНОЕ') {
-        el.style.setProperty('position', 'static', 'important');
-        el.style.setProperty('display', 'inline-flex', 'important');
-        el.style.setProperty('margin-bottom', '6px', 'important');
-        el.style.setProperty('transform', 'none', 'important');
+
+  function removeHeaderBriefAndFocus(){
+    // 1. Полностью удаляем карточку «⚡ КРАТКО О КАНДИДАТЕ» из шапки (на любой глубине вложенности)
+    var hdr = document.querySelector('.steam-hdr');
+    if (hdr) {
+      hdr.style.removeProperty('background-image');
+      // Ищем ближайшего прямого ребёнка .steam-hdr, содержащего «кратко о кандидате» (но не содержащего H1)
+      Array.from(hdr.children).forEach(function(ch){
+        var txt = (ch.innerText || '').toLowerCase();
+        if ((txt.indexOf('кратко о кандидате') !== -1 || txt.indexOf('ближайшее окно') !== -1) && !ch.querySelector('h1')) {
+          ch.classList.add('v857-hide-brief');
+          ch.style.setProperty('display', 'none', 'important');
+          ch.remove();
+        }
+      });
+      // На случай, если карточка вложена глубже:
+      hdr.querySelectorAll('div, aside, section').forEach(function(el){
+        var txt = (el.innerText || '').toLowerCase();
+        if (txt.indexOf('кратко о кандидате') !== -1 && !el.querySelector('h1') && el !== hdr) {
+          el.classList.add('v857-hide-brief');
+          el.style.setProperty('display', 'none', 'important');
+        }
+      });
+    }
+
+    // 2. Полностью удаляем панель «🎯 ФОКУС HR:» с сайта
+    document.querySelectorAll('div, section, nav').forEach(function(el){
+      var txt = (el.innerText || '');
+      if ((txt.indexOf('ФОКУС HR') !== -1 || txt.indexOf('Фокус HR') !== -1) && txt.length < 260 && !el.querySelector('h1') && !el.querySelector('[data-tile-id]')) {
+        el.classList.add('v857-hide-focus');
+        el.style.setProperty('display', 'none', 'important');
+        el.remove();
       }
     });
 
-    
-    // V856: Прячем кнопку «Новая тема» если выключена галочка, и вешаем фильтр личных данных на поля формы созвона
+    // 3. Скрываем «Новая тема» (если галочка выключена)
     if (!FLAGS.show_new_topic_btn) {
       document.querySelectorAll('button, a').forEach(function(b){
         var t = (b.innerText || '').trim();
         if (t === 'Новая тема' || t === '🔄 Новая тема' || t === 'New thread') b.style.setProperty('display', 'none', 'important');
       });
     }
-    if (!window.__v856PiiHook) {
-      window.__v856PiiHook = true;
-      function _chkPii(s){
-        var raw = String(s||'');
-        if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(raw)) return 'почту';
-        if (/(?:^|[\s,(])@[A-Za-z0-9_]{3,}|(?:t\.me|telegram\.me)\//i.test(raw)) return 'Telegram';
-        var noUrl = raw.replace(/https?:\/\/[^\s]+/g, ' ');
-        if (/(?:\+7|8)[\s\-()]*\d{3}[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}|(?:^|\D)\d{10,11}(?:\D|$)/.test(noUrl)) return 'номер телефона';
-        return '';
-      }
-      document.addEventListener('input', function(ev){
-        var el = ev.target;
-        if (!el || !el.closest || !el.closest('#v826-bk-modal, #m-booking')) return;
-        var hit = _chkPii(el.value);
-        var warn = document.getElementById('v856-pii-warn');
-        if (hit) {
-          el.style.borderColor = '#ef4444';
-          if (!warn) {
-            warn = document.createElement('div');
-            warn.id = 'v856-pii-warn';
-            warn.style.cssText = 'margin-top:6px;padding:7px 10px;border-radius:8px;background:rgba(239,68,68,.18);border:1px solid #ef4444;color:#fca5a5;font-size:12px;font-weight:600';
-            el.parentNode.appendChild(warn);
-          }
-          warn.textContent = '⚠️ Нельзя оставлять свои личные данные (' + hit + ') — укажите только ссылку на встречу и при желании название вакансии.';
-        } else {
-          el.style.borderColor = '';
-          if (warn) warn.remove();
-        }
-      }, true);
-    }
 
-    // Фикс ширины/переноса строки «ФОКУС HR» (чтобы Python / Applied AI не вылезал за край)
-    document.querySelectorAll('div, section, nav').forEach(function(el){
-      var t = (el.innerText || '');
-      if (t.indexOf('ФОКУС HR') !== -1 && t.indexOf('Python / Applied AI') !== -1 && el.children.length <= 8 && t.length < 220) {
-        el.style.setProperty('display', 'flex', 'important');
-        el.style.setProperty('flex-wrap', 'wrap', 'important');
-        el.style.setProperty('gap', '8px', 'important');
-        el.style.setProperty('height', 'auto', 'important');
-        el.style.setProperty('overflow', 'visible', 'important');
-        el.style.setProperty('max-width', '100%', 'important');
-      }
-    });
-    // Скрываем плавающие кнопки по флагам Конструктора
-    document.querySelectorAll('button, a, div, nav, aside').forEach(function(el){
-      if (el.id === 'v826-bk-fab' || el.id === 'v845-studio-ui-panel' || (el.closest && el.closest('[data-tile-id]'))) return;
-      var cs = getComputedStyle(el);
+    // 4. Убираем наезд «★ ВАЖНОЕ» и лишние плавающие кнопки
+    document.querySelectorAll('span, div, b, button, a, nav, aside').forEach(function(el){
+      if (el.id === 'v826-bk-fab' || el.id === 'v845-studio-ui-panel') return;
       var t = (el.innerText || '').trim();
-      if (t.length > 150) return;
+      if (t === '★ ВАЖНОЕ' || t === 'ВАЖНОЕ') {
+        el.style.setProperty('position', 'static', 'important');
+        el.style.setProperty('display', 'inline-flex', 'important');
+        el.style.setProperty('margin-bottom', '6px', 'important');
+      }
+      if (t.length > 150 || (el.closest && el.closest('[data-tile-id]'))) return;
+      var cs = getComputedStyle(el);
       if (!FLAGS.show_floating_nav && (cs.position === 'fixed' || cs.position === 'sticky')) {
         if (t.indexOf('Стиль Jules') !== -1 || t.indexOf('AI Пульт') !== -1 || t.indexOf('Готов к старту') !== -1 || t.indexOf('⌘K') !== -1 || t.indexOf('Ctrl+K') !== -1) {
           el.style.setProperty('display', 'none', 'important');
         }
       }
       if (!FLAGS.show_top_quick_bar && (cs.position === 'fixed' || cs.position === 'sticky')) {
-        if (t.indexOf('Почта') !== -1 && t.indexOf('Ссылка') !== -1) {
-          el.style.setProperty('display', 'none', 'important');
-        }
-      }
-      if (!FLAGS.show_next_slot_pill && t.indexOf('Ближайшее окно на созвон') !== -1) {
-        el.style.setProperty('display', 'none', 'important');
+        if (t.indexOf('Почта') !== -1 && t.indexOf('Ссылка') !== -1) el.style.setProperty('display', 'none', 'important');
       }
     });
-    // Применяем текстовые правки из карандаша Конструктора
+
+    // 5. Текстовые правки из карандаша Конструктора
     Object.keys(OVERRIDES || {}).forEach(function(sid){
       var ov = OVERRIDES[sid];
       var tile = document.querySelector('[data-tile-id="' + sid + '"]');
@@ -4230,10 +4210,44 @@ window.__closeBookingV826 = function(){
       }
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyAll);
-  else applyAll();
-  setTimeout(applyAll, 500);
-  setTimeout(applyAll, 1200);
+
+  // Фильтр личных данных (телефон / почта / @Telegram) в форме созвона
+  if (!window.__v856PiiHook) {
+    window.__v856PiiHook = true;
+    function _chkPii(s){
+      var raw = String(s||'');
+      if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(raw)) return 'почту';
+      if (/(?:^|[\s,(])@[A-Za-z0-9_]{3,}|(?:t\.me|telegram\.me)\//i.test(raw)) return 'Telegram';
+      var noUrl = raw.replace(/https?:\/\/[^\s]+/g, ' ');
+      if (/(?:\+7|8)[\s\-()]*\d{3}[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}|(?:^|\D)\d{10,11}(?:\D|$)/.test(noUrl)) return 'номер телефона';
+      return '';
+    }
+    document.addEventListener('input', function(ev){
+      var el = ev.target;
+      if (!el || !el.closest || !el.closest('#v826-bk-modal, #m-booking')) return;
+      var hit = _chkPii(el.value);
+      var warn = document.getElementById('v856-pii-warn');
+      if (hit) {
+        el.style.borderColor = '#ef4444';
+        if (!warn) {
+          warn = document.createElement('div');
+          warn.id = 'v856-pii-warn';
+          warn.style.cssText = 'margin-top:6px;padding:7px 10px;border-radius:8px;background:rgba(239,68,68,.18);border:1px solid #ef4444;color:#fca5a5;font-size:12px;font-weight:600';
+          el.parentNode.appendChild(warn);
+        }
+        warn.textContent = '⚠️ Нельзя оставлять свои личные данные (' + hit + ') — укажите только ссылку на встречу и при желании название вакансии.';
+      } else {
+        el.style.borderColor = '';
+        if (warn) warn.remove();
+      }
+    }, true);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', removeHeaderBriefAndFocus);
+  else removeHeaderBriefAndFocus();
+  setTimeout(removeHeaderBriefAndFocus, 300);
+  setTimeout(removeHeaderBriefAndFocus, 1000);
+  setTimeout(removeHeaderBriefAndFocus, 2200);
 })();
 </script>
 
