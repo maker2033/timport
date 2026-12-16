@@ -773,6 +773,29 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
     transform-origin: bottom right !important;
   }
 
+
+  /* V861.1: Фикс зазора поля ввода чата «Спросите про Тимура...» и кнопки «Спросить» */
+  #ai-showcase .ai-in, [data-tile-id="ai_assistant"] .ai-in, .chat-in, .ai-input-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #ai-showcase input[type="text"], #ai-showcase input:not([type]),
+  [data-tile-id="ai_assistant"] input[type="text"], [data-tile-id="ai_assistant"] input:not([type]) {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+  }
+  #ai-showcase .ai-in button, [data-tile-id="ai_assistant"] .ai-in button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+
 </style>
 
 </head>
