@@ -845,6 +845,38 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
     font-size: 13.5px !important;
   }
 
+
+  /* === V863: Маскот «Январь» (5 эмоций .webp + плавное зацикленное парение) === */
+  @keyframes janMascotFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50%      { transform: translateY(-6px) rotate(1.2deg); }
+  }
+  @keyframes janMascotPop {
+    0%   { transform: scale(0.86); }
+    55%  { transform: scale(1.07); }
+    100% { transform: scale(1); }
+  }
+  .jan-mascot-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    position: relative;
+    pointer-events: none;
+  }
+  .jan-mascot-img {
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(16, 185, 129, 0.28));
+    animation: janMascotFloat 3.6s ease-in-out infinite;
+    transition: opacity 0.18s ease, filter 0.25s ease;
+    will-change: transform;
+  }
+  .jan-mascot-img.jan-pop { animation: janMascotPop 0.32s ease, janMascotFloat 3.6s ease-in-out 0.32s infinite; }
+  .jan-mascot-inline { width: 74px; height: 74px; margin-right: 12px; }
+  .jan-mascot-win    { width: 54px; height: 54px; margin-right: 10px; }
+  .jan-mascot-fab    { width: 32px; height: 32px; margin-right: 8px; animation-duration: 3.2s; }
+
 </style>
 
 </head>
@@ -4372,6 +4404,108 @@ window.__closeBookingV826 = function(){
     }
     setInterval(_syncJanMorph, 180);
     document.addEventListener('click', function(){ setTimeout(_syncJanMorph, 40); }, true);
+  }
+
+  
+  // V863: Живой маскот «Январь» (5 эмоций: normal / thinking / angry / confused / sad)
+  if (!window.__v863MascotInit) {
+    window.__v863MascotInit = true;
+    var _M863_URLS = {
+      normal:   '/assets/january_mascot/normal.webp',
+      thinking: '/assets/january_mascot/thinking.webp',
+      angry:    '/assets/january_mascot/angry.webp',
+      confused: '/assets/january_mascot/confused.webp',
+      sad:      '/assets/january_mascot/sad.webp'
+    };
+    Object.keys(_M863_URLS).forEach(function(k){ var i = new Image(); i.src = _M863_URLS[k]; });
+
+    window.__setJanuaryEmotionV863 = function(emo){
+      var url = _M863_URLS[emo] || _M863_URLS.normal;
+      document.querySelectorAll('img.jan-mascot-img').forEach(function(img){
+        if (img.getAttribute('data-emo') === emo) return;
+        img.setAttribute('data-emo', emo);
+        img.src = url;
+        img.classList.remove('jan-pop');
+        void img.offsetWidth;
+        img.classList.add('jan-pop');
+      });
+    };
+
+    function _detectEmotionFromReply(txt){
+      var t = String(txt || '').toLowerCase();
+      if (/бранн|нецензур|оскорбл|уважительн|груб/.test(t)) return 'angry';
+      if (/не совсем понял|уточните|опечатк|непонятн|переформулир/.test(t)) return 'confused';
+      if (/нельзя|не сохраняю|к сожалению|не подойд|защищены nda|не рассматрива/.test(t)) return 'sad';
+      return 'normal';
+    }
+
+    function _mountMascots(){
+      // 1. Inline-блок «ИИ-помощник „Январь“» (слева рядом с описанием)
+      var inlineBox = document.getElementById('ai-showcase') || document.querySelector('[data-tile-id="ai_assistant"]');
+      if (inlineBox && !inlineBox.querySelector('.jan-mascot-inline')) {
+        var pSub = inlineBox.querySelector('p, .ai-sub, .sec-sub');
+        if (pSub && pSub.parentNode) {
+          var row = document.createElement('div');
+          row.style.cssText = 'display:flex;align-items:center;gap:4px;margin:4px 0 8px 0';
+          var img = document.createElement('img');
+          img.className = 'jan-mascot-img jan-mascot-inline';
+          img.src = _M863_URLS.normal;
+          img.alt = 'Январь';
+          img.setAttribute('data-emo', 'normal');
+          pSub.parentNode.insertBefore(row, pSub);
+          row.appendChild(img);
+          row.appendChild(pSub);
+          pSub.style.margin = '0';
+        }
+      }
+      // 2. Плавающее окно чата #january_win_v559 (в шапке окна)
+      var win = document.getElementById('january_win_v559');
+      if (win && !win.querySelector('.jan-mascot-win')) {
+        var hdr = win.firstElementChild;
+        if (hdr) {
+          var imgW = document.createElement('img');
+          imgW.className = 'jan-mascot-img jan-mascot-win';
+          imgW.src = _M863_URLS.normal;
+          imgW.alt = 'Январь';
+          imgW.setAttribute('data-emo', 'normal');
+          hdr.insertBefore(imgW, hdr.firstChild);
+        }
+      }
+      // 3. Плавающая кнопка «Январь · ИИ-помощник»
+      var fab = document.getElementById('january_fab_v559');
+      if (fab && !fab.querySelector('.jan-mascot-fab')) {
+        var imgF = document.createElement('img');
+        imgF.className = 'jan-mascot-img jan-mascot-fab';
+        imgF.src = _M863_URLS.normal;
+        imgF.alt = 'Январь';
+        imgF.setAttribute('data-emo', 'normal');
+        fab.insertBefore(imgF, fab.firstChild);
+      }
+    }
+
+    // Перехват fetch('/api/chat') -> thinking на время запроса, затем эмоция по ответу
+    var _origFetch863 = window.fetch;
+    if (typeof _origFetch863 === 'function') {
+      window.fetch = function(url, opts){
+        var isChat = (typeof url === 'string' && url.indexOf('/api/chat') !== -1);
+        if (isChat) window.__setJanuaryEmotionV863('thinking');
+        var pr = _origFetch863.apply(this, arguments);
+        if (isChat) {
+          pr.then(function(resp){
+            try {
+              resp.clone().json().then(function(d){
+                var ans = (d && (d.answer || d.reply || '')) || '';
+                window.__setJanuaryEmotionV863(_detectEmotionFromReply(ans));
+              }).catch(function(){ window.__setJanuaryEmotionV863('normal'); });
+            } catch(_){ window.__setJanuaryEmotionV863('normal'); }
+          }).catch(function(){ window.__setJanuaryEmotionV863('sad'); });
+        }
+        return pr;
+      };
+    }
+
+    setTimeout(_mountMascots, 250);
+    setTimeout(_mountMascots, 1100);
   }
 
   // Фильтр личных данных (телефон / почта / @Telegram) в форме созвона
