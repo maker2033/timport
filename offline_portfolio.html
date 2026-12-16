@@ -744,7 +744,7 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
   #january_fab_v559, #january_fab_v559, #january_btn_v559 {
     position: fixed !important;
     right: 18px !important;
-    bottom: 70px !important;
+    bottom: 78px !important;
     left: auto !important;
     z-index: 9992 !important;
     min-width: 232px !important;
@@ -765,7 +765,7 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
   #january_win_v559 {
     position: fixed !important;
     right: 18px !important;
-    bottom: 70px !important;
+    bottom: 78px !important;
     left: auto !important;
     z-index: 9995 !important;
     border: 1px solid rgba(139, 92, 246, 0.52) !important;
@@ -827,6 +827,23 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
   }
   .side-box td:first-child { width: 38% !important; padding-right: 6px !important; }
   .side-box td:last-child  { width: 62% !important; padding-left: 4px !important; }
+
+
+  /* V861.3: Exact 44px height & 16px gap between right floating buttons */
+  #v826-bk-fab, #january_fab_v559, #january_btn_v559 {
+    width: 264px !important;
+    min-width: 264px !important;
+    height: 44px !important;
+    line-height: 1 !important;
+    padding: 0 16px !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    font-size: 13.5px !important;
+  }
 
 </style>
 
@@ -4336,8 +4353,8 @@ window.__closeBookingV826 = function(){
           if (cs2.position === 'fixed') {
             el.style.setProperty('left', 'auto', 'important');
             el.style.setProperty('right', '18px', 'important');
-            el.style.setProperty('bottom', '70px', 'important');
-            el.style.setProperty('min-width', '232px', 'important');
+            el.style.setProperty('bottom', '78px', 'important');
+            el.style.setProperty('width', '264px', 'important'); el.style.setProperty('height', '44px', 'important'); el.style.setProperty('padding', '0 16px', 'important'); el.style.setProperty('white-space', 'nowrap', 'important');
             el.style.setProperty('background', 'linear-gradient(135deg, #4f46e5, #7c3aed)', 'important');
             el.style.setProperty('color', '#ffffff', 'important');
             if (document.body.classList.contains('v861-jan-open')) {
