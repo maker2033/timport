@@ -4597,36 +4597,26 @@ window.__closeBookingV826 = function(){
         mo.observe(t, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
       });
 
-      // Подстраховка кнопки открытия, если нативный toggleJanuaryWin559 залип на inline display
+      // V867: Чистое управление окном строго через класс .open (никаких конфликтующих inline display!)
+      var wInit = document.getElementById('january_win_v559');
+      if (wInit) wInit.style.removeProperty('display');
       var fab = document.getElementById('january_fab_v559');
-      if (fab && !fab.__v866ClickBound) {
-        fab.__v866ClickBound = true;
+      if (fab && !fab.__v867ClickBound) {
+        fab.__v867ClickBound = true;
+        fab.style.setProperty('transition', 'opacity 0.16s ease, transform 0.16s ease', 'important');
         fab.addEventListener('click', function(){
-          setTimeout(function(){
-            var w = document.getElementById('january_win_v559');
-            if (w && !_isJanWinOpen(w)) {
-              w.style.removeProperty('display');
-              w.classList.add('open');
-              w.style.display = 'flex';
-            }
-            _syncJanState866();
-            _scanChatBubbles();
-          }, 40);
+          var w = document.getElementById('january_win_v559');
+          if (w) w.style.removeProperty('display');
+          setTimeout(function(){ _syncJanState866(); _scanChatBubbles(); }, 30);
         });
       }
-      // Подстраховка крестика ✕ (закрывает БЕЗ !important, чтобы потом можно было снова открыть!)
       var closeBtn = document.querySelector('#january_win_v559 .jan-close');
-      if (closeBtn && !closeBtn.__v866CloseBound) {
-        closeBtn.__v866CloseBound = true;
+      if (closeBtn && !closeBtn.__v867CloseBound) {
+        closeBtn.__v867CloseBound = true;
         closeBtn.addEventListener('click', function(){
-          setTimeout(function(){
-            var w = document.getElementById('january_win_v559');
-            if (w && _isJanWinOpen(w)) {
-              w.classList.remove('open');
-              w.style.display = 'none';
-            }
-            _syncJanState866();
-          }, 40);
+          var w = document.getElementById('january_win_v559');
+          if (w) { w.style.removeProperty('display'); w.classList.remove('open'); }
+          setTimeout(_syncJanState866, 30);
         });
       }
     }
