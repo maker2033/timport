@@ -1017,6 +1017,77 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
     max-width: calc(100% - 70px) !important;
   }
   /* === /V868 === */
+
+  /* === V869: Адаптив ПК-версии на телефоне (/?view=desktop, <= 980px) — 0 наездов, 0 горизонтального скролла === */
+  @media (max-width: 980px) {
+    html, body {
+      max-width: 100vw !important;
+      overflow-x: hidden !important;
+    }
+    .wrap, .container, .page, main {
+      max-width: 100% !important;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+      box-sizing: border-box !important;
+    }
+    .bento-with-side-v660,
+    .v660-bento-wrap,
+    .steam-body,
+    .steam-hdr {
+      display: flex !important;
+      flex-direction: column !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 14px !important;
+      width: 100% !important;
+    }
+    .layout-bento_pro-grid {
+      display: flex !important;
+      flex-direction: column !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 14px !important;
+      width: 100% !important;
+    }
+    .layout-bento_pro-grid > .showcase,
+    .layout-bento_pro-grid > .side-box,
+    .layout-bento_pro-grid > .w-33,
+    .layout-bento_pro-grid > .w-50,
+    .layout-bento_pro-grid > .w-66,
+    .layout-bento_pro-grid > .w-100,
+    .layout-bento_pro-grid > .bento-half,
+    .layout-bento_pro-grid > .bento-full,
+    .layout-bento_pro-grid > .h-tall,
+    .layout-bento_pro-grid > [data-tile-id] {
+      grid-column: 1 / -1 !important;
+      grid-row: auto !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      height: auto !important;
+      box-sizing: border-box !important;
+      overflow-wrap: anywhere !important;
+    }
+    .ach-grid, .c-cards, .case-grid, .ch-grid, .sk-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    #january_win_v559 {
+      width: calc(100vw - 16px) !important;
+      max-width: calc(100vw - 16px) !important;
+      right: 8px !important;
+      left: 8px !important;
+      bottom: 72px !important;
+    }
+    .jan-bot-ava-866 {
+      width: 50px !important;
+      height: 50px !important;
+      min-width: 50px !important;
+      flex: 0 0 50px !important;
+    }
+    .jan-bot-row-866 > .cmsg.a,
+    #january_win_v559 .jan-bot-row-866 > .jan-msg.bot {
+      max-width: calc(100% - 60px) !important;
+    }
+  }
+  /* === /V869 === */
 </style>
 
 </head>
