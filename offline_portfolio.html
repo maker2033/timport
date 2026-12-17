@@ -914,46 +914,79 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
   .jan-mascot-fab { display: none !important; }
 
 
-  /* === V864: Один маскот СЛЕВА в стиле мессенджера + плавное сворачивание по крестику === */
-  @keyframes janFloat864 {
+  /* === V866: Маскот Января СТРОГО СЛЕВА от сообщений бота в чате (мессенджер-стиль) + стабильные кнопки === */
+  @keyframes janFloat866 {
     0%, 100% { transform: translateY(0px); }
-    50%      { transform: translateY(-5px); }
+    50%      { transform: translateY(-4px); }
   }
-  @keyframes janPop864 {
-    0%   { transform: scale(0.88); }
-    60%  { transform: scale(1.06); }
+  @keyframes janPop866 {
+    0%   { transform: scale(0.86); }
+    55%  { transform: scale(1.08); }
     100% { transform: scale(1); }
   }
-  .jan-msg-row-864 {
+  .jan-bot-row-866 {
     display: flex !important;
-    align-items: flex-start !important;
+    align-items: flex-end !important;
     gap: 10px !important;
-    margin: 8px 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 4px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
   }
-  .jan-avatar-left-864 {
-    width: 58px !important;
-    height: 58px !important;
-    flex: 0 0 58px !important;
+  .jan-bot-ava-866 {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    flex: 0 0 46px !important;
     object-fit: contain !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
     pointer-events: none !important;
-    filter: drop-shadow(0 6px 14px rgba(124, 58, 237, 0.34)) !important;
-    animation: janFloat864 3.5s ease-in-out infinite !important;
-    transition: opacity 0.2s ease !important;
+    user-select: none !important;
+    filter: drop-shadow(0 4px 10px rgba(124, 58, 237, 0.34)) !important;
+    animation: janFloat866 3.5s ease-in-out infinite !important;
   }
-  .jan-avatar-left-864.jan-pop-864 {
-    animation: janPop864 0.28s ease, janFloat864 3.5s ease-in-out 0.28s infinite !important;
+  .jan-bot-ava-866.jan-pop-866 {
+    animation: janPop866 0.28s ease, janFloat866 3.5s ease-in-out 0.28s infinite !important;
   }
-  .jan-avatar-sm-864 {
-    width: 44px !important;
-    height: 44px !important;
-    flex: 0 0 44px !important;
-  }
-  .jan-bubble-864 {
+  .jan-bot-row-866 > .cmsg.a,
+  .jan-bot-row-866 > .jan-msg.bot {
     flex: 1 1 auto !important;
     min-width: 0 !important;
+    margin: 0 !important;
+    max-width: calc(100% - 56px) !important;
   }
-  /* Скрываем дублирующие/плавающие лишние иконки маскота */
-  #jan-mascot-dock-v863, .jan-mascot-corner-v863, .jan-mascot-fab { display: none !important; }
+  /* В плавающем окне чуть компактнее аватар (40px), чтобы текст дышал */
+  #january_win_v559 .jan-bot-ava-866 {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    flex: 0 0 40px !important;
+  }
+  #january_win_v559 .jan-bot-row-866 > .jan-msg.bot {
+    max-width: calc(100% - 50px) !important;
+  }
+  /* Жёстко гарантируем кликабельность всех кнопок внутри окна Января и возврат FAB при закрытии */
+  #january_win_v559 button, #january_win_v559 input, #january_fab_v559 {
+    pointer-events: auto !important;
+  }
+  body.v861-jan-open #january_fab_v559 {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: scale(0.88) translateY(6px) !important;
+  }
+  body:not(.v861-jan-open) #january_fab_v559 {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: scale(1) !important;
+  }
+  #jan-mascot-dock-v863, .jan-mascot-corner-v863, .jan-mascot-fab, .jan-avatar-left-864 {
+    display: none !important;
+  }
 
 </style>
 
@@ -1014,7 +1047,7 @@ async function sendChat(){
  log.innerHTML += '<div class="cmsg u">' + q.replace(/</g,'&lt;') + '</div><div class="cmsg a" id="cw">⏳ ИИ-помощник «Январь» готовит ответ...</div>';
  log.scrollTop = log.scrollHeight;
  try {
- const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question:q, history:chatHist.slice(-6)})});
+ const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question:q, history:chatHist.slice(-10)})});
  const d = await r.json();
  const ans = (d.answer || d.reply || 'Не совсем понял ваш вопрос - уточните, пожалуйста, что именно вас интересует по опыту, инструментам, условиям работы или свободному времени Тимура?').replace(/[--]/g, '-');
  document.getElementById('cw')?.remove();
@@ -4442,174 +4475,152 @@ window.__closeBookingV826 = function(){
       }
     });
   }
-
   
-  // V861: Плавная замена кнопки «Январь» на окно диалога (и возврат обратно по крестику) + фикс ★ ВАЖНОЕ
-  if (!window.__v861JanMorphInit) {
-    window.__v861JanMorphInit = true;
-    function _syncJanMorph(){
-      var win = document.getElementById('january_win_v559');
-      if (win) {
-        var cs = getComputedStyle(win);
-        var rW = win.getBoundingClientRect();var isOpen = (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.15 && rW.width > 80 && rW.height > 80);
-        document.body.classList.toggle('v861-jan-open', isOpen);
-      }
-      // Надёжно привязываем кнопку Января (даже если ID нестандартный)
-      document.querySelectorAll('button, div').forEach(function(el){
-        if (el.id === 'v826-bk-fab' || el.id === 'january_win_v559') return;
-        var t = (el.innerText || '').trim();
-        if ((t.indexOf('Январь · ИИ-помощник') !== -1 || t.indexOf('January · AI Assistant') !== -1) && t.length < 48) {
-          var cs2 = getComputedStyle(el);
-          if (cs2.position === 'fixed') {
-            el.style.setProperty('left', 'auto', 'important');
-            el.style.setProperty('right', '18px', 'important');
-            el.style.setProperty('bottom', '78px', 'important');
-            el.style.setProperty('width', '264px', 'important'); el.style.setProperty('height', '44px', 'important'); el.style.setProperty('padding', '0 16px', 'important'); el.style.setProperty('white-space', 'nowrap', 'important');
-            el.style.setProperty('background', 'linear-gradient(135deg, #4f46e5, #7c3aed)', 'important');
-            el.style.setProperty('color', '#ffffff', 'important');
-            if (document.body.classList.contains('v861-jan-open')) {
-              el.style.setProperty('opacity', '0', 'important');
-              el.style.setProperty('pointer-events', 'none', 'important');
-              el.style.setProperty('transform', 'scale(0.88)', 'important');
-            } else {
-              el.style.setProperty('opacity', '1', 'important');
-              el.style.setProperty('pointer-events', 'auto', 'important');
-              el.style.setProperty('transform', 'scale(1)', 'important');
-            }
-          }
-        }
-      });
-    }
-    setInterval(_syncJanMorph, 180);
-    document.addEventListener('click', function(){ setTimeout(_syncJanMorph, 40); }, true);
-  }
-  
-  // V864: Единый маскот СЛЕВА от реплики/окна Января (стиль мессенджера) + надёжное сворачивание по крестику ✕
-  if (!window.__v864Init) {
-    window.__v864Init = true;
-    var _M864 = {
+  // V866: Мессенджер-маскот СЛЕВА у каждого сообщения Января + надёжное открытие/закрытие окна + 10-msg контекст
+  if (!window.__v866ChatInit) {
+    window.__v866ChatInit = true;
+    var _M866 = {
       normal:   '/assets/january_mascot/normal.webp',
       thinking: '/assets/january_mascot/thinking.webp',
       angry:    '/assets/january_mascot/angry.webp',
       confused: '/assets/january_mascot/confused.webp',
       sad:      '/assets/january_mascot/sad.webp'
     };
-    Object.keys(_M864).forEach(function(k){ var im = new Image(); im.src = _M864[k]; });
+    Object.keys(_M866).forEach(function(k){ var im = new Image(); im.src = _M866[k]; });
 
-    window.__setJanuaryEmotionV864 = function(emo){
-      var u = _M864[emo] || _M864.normal;
-      document.querySelectorAll('img.jan-avatar-left-864').forEach(function(img){
-        if (img.getAttribute('data-emo') === emo) return;
-        img.setAttribute('data-emo', emo);
-        img.src = u;
-        img.classList.remove('jan-pop-864');
-        void img.offsetWidth;
-        img.classList.add('jan-pop-864');
-      });
-    };
-
-    function _emoByText(txt){
+    function _emoForMsg(txt, isThinking){
+      if (isThinking) return 'thinking';
       var t = String(txt || '').toLowerCase();
-      if (/бранн|нецензур|оскорбл|уважительн|груб/.test(t)) return 'angry';
-      if (/не совсем понял|уточните|опечатк|непонятн|переформулир/.test(t)) return 'confused';
-      if (/нельзя|не сохраняю|к сожалению|не подойд|защищены nda|не рассматрива/.test(t)) return 'sad';
+      if (/готов\w*\s+ответ|печата\w*|⏳/.test(t)) return 'thinking';
+      if (/бранн|нецензур|оскорбл|не подтверждаю личность|не раскрываю ключи|уважительн|груб/.test(t)) return 'angry';
+      if (/не совсем понял|уточните|опечатк|случайный набор|непонятн|переформулир/.test(t)) return 'confused';
+      if (/нельзя|не сохраняю|к сожалению|не подойд|защищены nda|не рассматрива|ошибка связи/.test(t)) return 'sad';
       return 'normal';
     }
 
-    function _mountLeftMascot(){
-      // 1. В основном блоке «ИИ-помощник „Январь“» — слева от приветственного/ответного пузыря (только 1 штука!)
-      var box = document.getElementById('ai-showcase') || document.querySelector('[data-tile-id="ai_assistant"]');
-      if (box && !box.querySelector('.jan-avatar-left-864')) {
-        var sub = box.querySelector('p, .ai-sub, .sec-sub');
-        if (sub && sub.parentNode) {
-          var row = document.createElement('div');
-          row.className = 'jan-msg-row-864';
-          var img = document.createElement('img');
-          img.className = 'jan-avatar-left-864';
-          img.src = _M864.normal;
-          img.alt = 'Январь';
-          img.setAttribute('data-emo', 'normal');
-          sub.parentNode.insertBefore(row, sub);
-          row.appendChild(img);
-          var bub = document.createElement('div');
-          bub.className = 'jan-bubble-864';
-          sub.style.margin = '0';
-          bub.appendChild(sub);
-          row.appendChild(bub);
+    function _decorateBotBubble(el){
+      if (!el || !el.parentElement) return;
+      var txt = (el.innerText || el.textContent || '').trim();
+      var isWait = (el.id === 'cw' || txt.indexOf('⏳') !== -1 || /готовит ответ/i.test(txt));
+      var emo = _emoForMsg(txt, isWait);
+
+      // Если уже обёрнут — просто обновляем эмоцию (например, если текст пузыря обновился)
+      if (el.parentElement.classList.contains('jan-bot-row-866')) {
+        var existingImg = el.parentElement.querySelector('img.jan-bot-ava-866');
+        if (existingImg && existingImg.getAttribute('data-emo') !== emo) {
+          existingImg.setAttribute('data-emo', emo);
+          existingImg.src = _M866[emo] || _M866.normal;
+          existingImg.classList.remove('jan-pop-866');
+          void existingImg.offsetWidth;
+          existingImg.classList.add('jan-pop-866');
         }
+        return;
       }
-      // 2. В плавающем окне чата #january_win_v559 — слева от приветственного блока (только 1 штука!)
-      var win = document.getElementById('january_win_v559');
-      if (win && !win.querySelector('.jan-avatar-left-864')) {
-        var bodyEl = win.querySelector('.jan-body, .jan-msgs, .jan-welcome') || win.children[1] || win.firstElementChild;
-        if (bodyEl && bodyEl.parentNode) {
-          var wRow = document.createElement('div');
-          wRow.className = 'jan-msg-row-864';
-          wRow.style.padding = '6px 10px 0';
-          var imgW = document.createElement('img');
-          imgW.className = 'jan-avatar-left-864 jan-avatar-sm-864';
-          imgW.src = _M864.normal;
-          imgW.alt = 'Январь';
-          imgW.setAttribute('data-emo', 'normal');
-          bodyEl.parentNode.insertBefore(wRow, bodyEl);
-          wRow.appendChild(imgW);
-          var wBub = document.createElement('div');
-          wBub.className = 'jan-bubble-864';
-          wBub.appendChild(bodyEl);
-          wRow.appendChild(wBub);
-        }
+
+      var row = document.createElement('div');
+      row.className = 'jan-bot-row-866';
+      var img = document.createElement('img');
+      img.className = 'jan-bot-ava-866 jan-pop-866';
+      img.src = _M866[emo] || _M866.normal;
+      img.alt = 'Январь';
+      img.setAttribute('data-emo', emo);
+
+      el.parentElement.insertBefore(row, el);
+      row.appendChild(img);
+      row.appendChild(el);
+    }
+
+    function _scanChatBubbles(){
+      // 1. Большой встроенный чат на странице (#chat_log -> .cmsg.a)
+      var chatLog = document.getElementById('chat_log');
+      if (chatLog) {
+        chatLog.querySelectorAll('.cmsg.a').forEach(_decorateBotBubble);
+        // Чистим пустые обёртки после удаления временного #cw
+        chatLog.querySelectorAll('.jan-bot-row-866').forEach(function(r){
+          if (!r.querySelector('.cmsg.a')) r.remove();
+        });
+      }
+      // 2. Плавающее окно справа (#january_win_v559 -> .jan-msg.bot)
+      var janWin = document.getElementById('january_win_v559');
+      if (janWin) {
+        janWin.querySelectorAll('.jan-msg.bot').forEach(_decorateBotBubble);
+        janWin.querySelectorAll('.jan-bot-row-866').forEach(function(r){
+          if (!r.querySelector('.jan-msg.bot')) r.remove();
+        });
       }
     }
 
-    function _syncCloseBtn(){
-      var win = document.getElementById('january_win_v559');
-      var fab = document.getElementById('january_fab_v559');
-      if (!win) return;
+    // Стабильное управление открытием/закрытием окна Января (без залипания после ✕!)
+    function _isJanWinOpen(win){
+      if (!win) return false;
       var cs = getComputedStyle(win);
       var r = win.getBoundingClientRect();
-      var open = (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.15 && r.width > 80 && r.height > 80);
+      return (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity || '1') > 0.15 && r.width > 80 && r.height > 80);
+    }
+
+    function _syncJanState866(){
+      var win = document.getElementById('january_win_v559');
+      var open = _isJanWinOpen(win);
       document.body.classList.toggle('v861-jan-open', open);
-      if (fab) {
-        fab.style.setProperty('opacity', open ? '0' : '1', 'important');
-        fab.style.setProperty('pointer-events', open ? 'none' : 'auto', 'important');
-        fab.style.setProperty('transform', open ? 'scale(0.88)' : 'scale(1)', 'important');
+    }
+
+    // Перехватываем клик по кнопке FAB и крестику ✕ максимально чисто (без !important блокировок)
+    window.addEventListener('DOMContentLoaded', function(){
+      setTimeout(_scanChatBubbles, 200);
+      setTimeout(_syncJanState866, 250);
+    });
+
+    function _bindObservers866(){
+      _scanChatBubbles();
+      _syncJanState866();
+      var targets = [document.getElementById('chat_log'), document.getElementById('january_win_v559')];
+      targets.forEach(function(t){
+        if (!t || t.__obs866) return;
+        t.__obs866 = true;
+        var mo = new MutationObserver(function(){
+          _scanChatBubbles();
+          _syncJanState866();
+        });
+        mo.observe(t, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+      });
+
+      // Подстраховка кнопки открытия, если нативный toggleJanuaryWin559 залип на inline display
+      var fab = document.getElementById('january_fab_v559');
+      if (fab && !fab.__v866ClickBound) {
+        fab.__v866ClickBound = true;
+        fab.addEventListener('click', function(){
+          setTimeout(function(){
+            var w = document.getElementById('january_win_v559');
+            if (w && !_isJanWinOpen(w)) {
+              w.style.removeProperty('display');
+              w.classList.add('open');
+              w.style.display = 'flex';
+            }
+            _syncJanState866();
+            _scanChatBubbles();
+          }, 40);
+        });
+      }
+      // Подстраховка крестика ✕ (закрывает БЕЗ !important, чтобы потом можно было снова открыть!)
+      var closeBtn = document.querySelector('#january_win_v559 .jan-close');
+      if (closeBtn && !closeBtn.__v866CloseBound) {
+        closeBtn.__v866CloseBound = true;
+        closeBtn.addEventListener('click', function(){
+          setTimeout(function(){
+            var w = document.getElementById('january_win_v559');
+            if (w && _isJanWinOpen(w)) {
+              w.classList.remove('open');
+              w.style.display = 'none';
+            }
+            _syncJanState866();
+          }, 40);
+        });
       }
     }
 
-    document.addEventListener('click', function(ev){
-      if (ev.target && ev.target.closest && ev.target.closest('.jan-close')) {
-        var w = document.getElementById('january_win_v559');
-        if (w) { w.style.setProperty('display', 'none', 'important'); w.classList.remove('open'); }
-        document.body.classList.remove('v861-jan-open');
-        setTimeout(_syncCloseBtn, 30);
-      } else {
-        setTimeout(_syncCloseBtn, 50);
-      }
-    }, true);
-
-    var _origFetch864 = window.fetch;
-    if (typeof _origFetch864 === 'function') {
-      window.fetch = function(url, opts){
-        var isChat = (typeof url === 'string' && url.indexOf('/api/chat') !== -1);
-        if (isChat) window.__setJanuaryEmotionV864('thinking');
-        var pr = _origFetch864.apply(this, arguments);
-        if (isChat) {
-          pr.then(function(resp){
-            try {
-              resp.clone().json().then(function(d){
-                var ans = (d && (d.answer || d.reply || '')) || '';
-                window.__setJanuaryEmotionV864(_emoByText(ans));
-              }).catch(function(){ window.__setJanuaryEmotionV864('normal'); });
-            } catch(_){ window.__setJanuaryEmotionV864('normal'); }
-          }).catch(function(){ window.__setJanuaryEmotionV864('sad'); });
-        }
-        return pr;
-      };
-    }
-
-    setInterval(_syncCloseBtn, 220);
-    setTimeout(_mountLeftMascot, 250);
-    setTimeout(_mountLeftMascot, 1100);
+    setTimeout(_bindObservers866, 200);
+    setTimeout(_bindObservers866, 1000);
+    setInterval(_syncJanState866, 400);
   }
 
   // Фильтр личных данных (телефон / почта / @Telegram) в форме созвона
