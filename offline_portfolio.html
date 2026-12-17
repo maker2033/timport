@@ -1088,6 +1088,18 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
     }
   }
   /* === /V869 === */
+
+  /* === V869_1: Мягкие края маскота Января (без резкой прямоугольной рамки) === */
+  .jan-bot-ava-866 {
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    border-radius: 50% !important;
+    -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 56%, rgba(0, 0, 0, 0.45) 78%, transparent 98%) !important;
+    mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 56%, rgba(0, 0, 0, 0.45) 78%, transparent 98%) !important;
+    filter: drop-shadow(0 4px 12px rgba(124, 58, 237, 0.24)) !important;
+  }
+  /* === /V869_1 === */
 </style>
 
 </head>
@@ -4716,6 +4728,7 @@ window.__closeBookingV826 = function(){
         closeBtn.addEventListener('click', function(){
           var w = document.getElementById('january_win_v559');
           if (w) { w.style.removeProperty('display'); w.classList.remove('open'); }
+          _syncJanState866();
           setTimeout(_syncJanState866, 30);
         });
       }
