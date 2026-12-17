@@ -4560,8 +4560,21 @@ window.__closeBookingV826 = function(){
 
     function _syncJanState866(){
       var win = document.getElementById('january_win_v559');
+      var fab = document.getElementById('january_fab_v559');
       var open = _isJanWinOpen(win);
       document.body.classList.toggle('v861-jan-open', open);
+      if (fab) {
+        if (open) {
+          fab.style.setProperty('opacity', '0', 'important');
+          fab.style.setProperty('pointer-events', 'none', 'important');
+        } else {
+          fab.style.setProperty('display', 'inline-flex', 'important');
+          fab.style.setProperty('visibility', 'visible', 'important');
+          fab.style.setProperty('opacity', '1', 'important');
+          fab.style.setProperty('pointer-events', 'auto', 'important');
+          fab.style.setProperty('transform', 'scale(1)', 'important');
+        }
+      }
     }
 
     // Перехватываем клик по кнопке FAB и крестику ✕ максимально чисто (без !important блокировок)
