@@ -988,6 +988,35 @@ img:not([src]), img[src=""], img#lb_i:not([src]), img#lb_i[src=""] { display: no
     display: none !important;
   }
 
+
+  /* === V868: Крупный маскот Января в чатах (74px большой чат, 60px окно) === */
+  .jan-bot-row-866 {
+    gap: 12px !important;
+    align-items: flex-end !important;
+  }
+  .jan-bot-ava-866 {
+    width: 74px !important;
+    height: 74px !important;
+    min-width: 74px !important;
+    flex: 0 0 74px !important;
+    filter: drop-shadow(0 6px 15px rgba(124, 58, 237, 0.42)) !important;
+  }
+  .jan-bot-row-866 > .cmsg.a {
+    max-width: calc(100% - 86px) !important;
+  }
+  #january_win_v559 .jan-bot-row-866 {
+    gap: 10px !important;
+  }
+  #january_win_v559 .jan-bot-ava-866 {
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px !important;
+    flex: 0 0 60px !important;
+  }
+  #january_win_v559 .jan-bot-row-866 > .jan-msg.bot {
+    max-width: calc(100% - 70px) !important;
+  }
+  /* === /V868 === */
 </style>
 
 </head>
