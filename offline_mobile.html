@@ -179,7 +179,10 @@ async function mAsk(preset) {
   log.appendChild(bDiv);
   log.scrollTop = log.scrollHeight;
   try {
-    const r = await fetch('/api/v773/test_january', {
+    window.__mHist869 = window.__mHist869 || [];
+    var _mImg869 = document.querySelector('.jan-mascot-mob');
+    if (_mImg869) _mImg869.src = '/assets/january_mascot/thinking.webp';
+    const r = await fetch('/api/chat', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({q: q, history: mHist.slice(-4)})
@@ -187,6 +190,16 @@ async function mAsk(preset) {
     const d = await r.json();
     const ans = d.reply || d.answer || 'Уточните, пожалуйста, вопрос — расскажу подробнее об опыте Тимура.';
     bDiv.textContent = ans;
+      try {
+        var _ansTxt = String(bDiv.textContent || '');
+        window.__mHist869.push({role:'user', text:q}, {role:'assistant', text:_ansTxt});
+        if (window.__mHist869.length > 10) window.__mHist869 = window.__mHist869.slice(-10);
+        if (_mImg869) {
+          var _tl = _ansTxt.toLowerCase();
+          var _em = /бранн|нецензур|оскорбл|не подтверждаю|не раскрываю|спам/.test(_tl) ? 'angry' : (/опечатк|не совсем понял|уточните|повтор/.test(_tl) ? 'confused' : (/нельзя|к сожалению|не подойд|защищены nda/.test(_tl) ? 'sad' : 'normal'));
+          _mImg869.src = '/assets/january_mascot/' + _em + '.webp';
+        }
+      } catch(_e869){}
     mHist.push({role: 'user', text: q}, {role: 'assistant', text: ans});
   } catch(e) {
     bDiv.textContent = 'Временная ошибка связи. Можно написать боту @jantimbot или напрямую @wos52.';
