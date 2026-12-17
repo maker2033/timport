@@ -64,7 +64,7 @@
 <div class="wrap">
   <header class="card hero">
     <div class="hero-top">
-      <div class="av-ph">ТЕ</div>
+      <img class="ava" src="/media/avatar_1795549930_6ce2ae_909413127.jpg" alt="Тимур Ефремов" style="width:64px;height:64px;border-radius:16px;object-fit:cover;flex:0 0 64px;display:block;">
       <div>
         <h1>Тимур Ефремов</h1>
         <span class="status">● Свободен · выход за 1–2 дня (МСК)</span>
@@ -185,7 +185,7 @@ async function mAsk(preset) {
     const r = await fetch('/api/chat', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({q: q, history: mHist.slice(-4)})
+      body: JSON.stringify({question: q, history: (window.__mHist869 || []).slice(-10), history: mHist.slice(-4)})
     });
     const d = await r.json();
     const ans = d.reply || d.answer || 'Уточните, пожалуйста, вопрос — расскажу подробнее об опыте Тимура.';
@@ -300,11 +300,17 @@ mLoadSlots();
     mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 56%, rgba(0,0,0,0.45) 78%, transparent 98%) !important;
     filter: drop-shadow(0 4px 12px rgba(124, 58, 237, 0.28)) !important;
   }
+  #m-chat-log, .m-chat-log, .chat-log {
+    max-height: 360px !important;
+    overflow-y: auto !important;
+    padding-bottom: 10px !important;
+    scroll-behavior: smooth;
+  }
 </style>
 <script id="v869_1_mob_chat_fix">
 (function(){
-  if (window.__v869_1MobChatReady) return;
-  window.__v869_1MobChatReady = true;
+  if (window.__v871MobChatReady) return;
+  window.__v871MobChatReady = true;
   window.__mHist869 = window.__mHist869 || [];
 
   function _setMobEmo(txt, isWait){
@@ -313,28 +319,36 @@ mLoadSlots();
     if (isWait) { img.src = '/assets/january_mascot/thinking.webp'; return; }
     var t = String(txt || '').toLowerCase();
     var em = 'normal';
-    if (/бранн|нецензур|оскорбл|не подтверждаю|не раскрываю|спам|слишком много/.test(t)) em = 'angry';
+    if (/бранн|нецензур|оскорбл|груб|не подтверждаю|не раскрываю|спам|слишком много|уважительн/.test(t)) em = 'angry';
     else if (/опечатк|не совсем понял|уточните|повтор|случайный набор/.test(t)) em = 'confused';
     else if (/нельзя|к сожалению|не подойд|защищены nda|ошибка/.test(t)) em = 'sad';
     img.src = '/assets/january_mascot/' + em + '.webp';
   }
 
+  function _findMobLog(){
+    return document.querySelector('#m-chat-log, #chat_log, .m-chat-log, .chat-log');
+  }
+
+  function _findMobInp(){
+    return document.querySelector('#m-chat-inp, #chat_inp, input[placeholder*="Тимура"]');
+  }
+
   async function _sendMobQ(preset){
-    var inp = document.querySelector('#m-chat-inp, #chat_inp, input[placeholder*="Тимура"]');
-    var log = document.querySelector('#m-chat-log, #chat_log, .m-chat-log, .chat-log');
+    var inp = _findMobInp();
+    var log = _findMobLog();
     var q = String(preset || (inp ? inp.value : '') || '').trim();
     if (!q || !log) return;
     if (inp && !preset) inp.value = '';
 
     var uDiv = document.createElement('div');
     uDiv.className = 'm-msg usr';
-    uDiv.style.cssText = 'align-self:flex-end;background:rgba(16,185,129,0.22);border:1px solid rgba(16,185,129,0.35);padding:8px 11px;border-radius:12px;margin:5px 0 5px auto;max-width:86%;font-size:13.5px;';
+    uDiv.style.cssText = 'align-self:flex-end;background:rgba(16,185,129,0.22);border:1px solid rgba(16,185,129,0.35);padding:8px 11px;border-radius:12px;margin:5px 0 5px auto;max-width:86%;font-size:13.5px;word-break:break-word;';
     uDiv.textContent = q;
     log.appendChild(uDiv);
 
     var bDiv = document.createElement('div');
     bDiv.className = 'm-msg bot';
-    bDiv.style.cssText = 'align-self:flex-start;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);padding:9px 12px;border-radius:12px;margin:5px auto 5px 0;max-width:92%;font-size:13.5px;white-space:pre-wrap;';
+    bDiv.style.cssText = 'align-self:flex-start;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);padding:9px 12px;border-radius:12px;margin:5px auto 5px 0;max-width:94%;font-size:13.5px;white-space:pre-wrap;word-break:break-word;';
     bDiv.textContent = '⏳ Январь готовит ответ...';
     log.appendChild(bDiv);
     log.scrollTop = log.scrollHeight;
@@ -358,25 +372,58 @@ mLoadSlots();
       bDiv.textContent = 'Временная ошибка связи. Можно написать напрямую Тимуру в Telegram @wos52.';
       _setMobEmo('ошибка', false);
     }
-    log.scrollTop = log.scrollHeight;
+    setTimeout(function(){ log.scrollTop = log.scrollHeight + 200; }, 40);
   }
 
+  // Переопределяем ВСЕ возможные глобальные функции отправки мобильного чата (для чипов и старых onclick)
   window.mAsk = _sendMobQ;
+  window.mSendChat = _sendMobQ;
+  window.sendMobileChat = _sendMobQ;
   window.askMobileJanuary = _sendMobQ;
+  window.askJan = _sendMobQ;
+  window.askJanuary = _sendMobQ;
 
-  document.addEventListener('DOMContentLoaded', function(){
+  function _bindMobUI(){
     var btn = document.querySelector('#m-chat-btn, #m-ask-btn') || Array.from(document.querySelectorAll('button')).find(function(b){ return (b.textContent || '').trim() === 'Спросить'; });
-    if (btn) {
+    if (btn && !btn.__v871Bound) {
       var clone = btn.cloneNode(true);
       clone.removeAttribute('onclick');
+      clone.__v871Bound = true;
       btn.parentNode.replaceChild(clone, btn);
-      clone.addEventListener('click', function(ev){ ev.preventDefault(); _sendMobQ(); });
+      clone.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); _sendMobQ(); });
     }
-    var inp = document.querySelector('#m-chat-inp, #chat_inp, input[placeholder*="Тимура"]');
-    if (inp) {
-      inp.onkeydown = function(ev){ if (ev.key === 'Enter') { ev.preventDefault(); _sendMobQ(); } };
+    var inp = _findMobInp();
+    if (inp && !inp.__v871Bound) {
+      inp.__v871Bound = true;
+      inp.addEventListener('keydown', function(ev){
+        if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); _sendMobQ(); }
+      }, true);
+      if (inp.form && !inp.form.__v871Bound) {
+        inp.form.__v871Bound = true;
+        inp.form.addEventListener('submit', function(ev){ ev.preventDefault(); ev.stopPropagation(); _sendMobQ(); }, true);
+      }
     }
-  });
+    // Переподключаем все чипы внутри карточки Января
+    var janCard = inp ? inp.closest('section, .card') : null;
+    if (janCard) {
+      janCard.querySelectorAll('button').forEach(function(ch){
+        var tx = (ch.textContent || '').trim();
+        if (!tx || tx === 'Спросить' || ch.__v871Bound) return;
+        var oc = ch.getAttribute('onclick') || '';
+        var mq = oc.match(/['"]([^'"]{6,})['"]/);
+        var askText = mq ? mq[1] : tx;
+        var c2 = ch.cloneNode(true);
+        c2.removeAttribute('onclick');
+        c2.__v871Bound = true;
+        ch.parentNode.replaceChild(c2, ch);
+        c2.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); _sendMobQ(askText); });
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _bindMobUI);
+  else _bindMobUI();
+  setTimeout(_bindMobUI, 300);
 })();
 </script>
 
